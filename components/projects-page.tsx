@@ -10,9 +10,7 @@ export function ProjectsPage({ locale }: { locale: Locale }) {
     <a className="skip-link" href="#content">{t("Aller au contenu", "Skip to content")}</a>
     <SiteHeader locale={locale} current="projects" />
     <main id="content">
-      <header className="page-intro"><h1>{t("Projets", "Projects")}</h1>
-        <p>{t("Mes projets en cloud, DevSecOps et IA, avec leur code et leurs tests.", "My cloud, DevSecOps and AI projects, with source code and tests.")}</p>
-      </header>
+      <header className="page-intro"><h1>{t("Mes projets", "My projects")}</h1></header>
       <ProjectCollection locale={locale} />
     </main>
     <footer className="footer"><p>© 2026 Farah Ben Harb</p><Link className="text-link" href={locale === "fr" ? "/" : "/en"}>{t("Retour à l’accueil", "Back to home")}<ArrowUpRight aria-hidden="true" /></Link></footer>

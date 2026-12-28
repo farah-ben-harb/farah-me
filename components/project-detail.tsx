@@ -38,16 +38,13 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
         <section className="project-hero" aria-labelledby="project-title">
           <h1 id="project-title">{project.name}<span>.</span></h1>
           <p className="project-lead">{tr(locale, project.description)}</p>
-          <TechStack tools={project.technologies} />
           <div className="actions">
             <a className="action action-primary" href={project.repository}><GithubLogo aria-hidden="true" />{t("Voir le code sur GitHub", "View code on GitHub")}</a>
             {project.liveDemo && <a className="action action-outline demo-link" href={project.liveDemo}>{t("Démo API · Swagger", "API demo · Swagger")}<ArrowUpRight aria-hidden="true" /></a>}
-            <a className="text-link" href="#architecture">{t("Explorer l’architecture", "Explore the architecture")}<ArrowRight aria-hidden="true" /></a>
           </div>
         </section>
 
         <nav className="detail-toc" aria-label={t("Dans cette fiche", "On this page")}>
-          <span>{t("Dans cette fiche", "On this page")}</span>
           <a href="#architecture">Architecture</a>
           <a href="#features-title">{t("Réalisations", "Implementation")}</a>
           <a href="#deployment-title">{t("Déploiement", "Deployment")}</a>
@@ -62,13 +59,17 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
               <ol className="architecture-flow" aria-label={t("Vue synthétique des composants", "Component overview")}>
                 {project.flow.map((step, index) => <li key={step[1]}><span aria-hidden="true">0{index + 1}</span><strong>{tr(locale, step)}</strong></li>)}
               </ol>
+              <details className="project-tools">
+                <summary>{t("Technologies utilisées", "Technologies used")}</summary>
+                <TechStack tools={project.technologies} />
+              </details>
             </section>
             <section className="detail-section" aria-labelledby="features-title">
-              <h2 id="features-title">{t("Ce qui est implémenté", "What is implemented")}</h2>
+              <h2 id="features-title">{t("Réalisations", "Implementation")}</h2>
               <ul className="feature-list">{project.features.map((feature) => <li key={feature[1]}>{tr(locale, feature)}</li>)}</ul>
             </section>
             <section className="detail-section" aria-labelledby="deployment-title">
-              <h2 id="deployment-title">{t("Exécution & déploiement", "Runtime & deployment")}</h2>
+              <h2 id="deployment-title">{t("Déploiement", "Deployment")}</h2>
               <p>{tr(locale, project.deployment)}</p>
             </section>
             <section className="detail-section" aria-labelledby="validation-title">
@@ -86,15 +87,13 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
           </div>
           <aside className="project-sidebar" aria-label={t("Ressources du projet", "Project resources")}>
             <div className="resource-card">
-              <h2>{project.liveDemo ? t("Code & démonstration", "Code & demonstration") : t("Code & documentation", "Code & documentation")}</h2>
+              <h2>{t("Ressources", "Resources")}</h2>
               <a className="text-link" href={`${project.repository}#readme`}>README<ArrowUpRight aria-hidden="true" /></a>
-              <a className="text-link" href={project.repository}><GithubLogo aria-hidden="true" />{t("Dépôt GitHub", "GitHub repository")}</a>
               {project.resources?.map(resource => (
                 <a className="text-link" key={resource.url} href={resource.url}>
                   {tr(locale, resource.label)}<ArrowUpRight aria-hidden="true" />
                 </a>
               ))}
-              {project.liveDemo && <a className="text-link demo-link" href={project.liveDemo}>{t("Ouvrir la démo API", "Open the API demo")}<ArrowUpRight aria-hidden="true" /></a>}
             </div>
             {!!project.related?.length && <div className="resource-card">
               <h2>{t("Projets liés", "Related projects")}</h2>
@@ -106,7 +105,7 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
           </aside>
         </div>
         <nav className="project-next" aria-label={t("Navigation entre projets", "Project navigation")}>
-          <Link className="text-link" href={`${home}#projects`}><ArrowLeft aria-hidden="true" />{t("Tous les projets", "All projects")}</Link>
+          <Link className="text-link" href={`${home === "/" ? "" : home}/projects`}><ArrowLeft aria-hidden="true" />{t("Tous les projets", "All projects")}</Link>
           <Link href={projectPath(locale, next.slug)}><span className="eyebrow">{t("Projet suivant", "Next project")}</span><strong>{next.name}</strong><ArrowRight aria-hidden="true" /></Link>
         </nav>
       </main>

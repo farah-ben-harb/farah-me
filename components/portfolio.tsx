@@ -1,12 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowDownRight, ArrowUpRight, EnvelopeSimple, FileText,
-  GithubLogo, LinkedinLogo, MapPin, Phone,
+  ArrowUpRight, ChartLineUp, Cloud, EnvelopeSimple, FileText,
+  GithubLogo, LinkedinLogo, MapPin, Phone, SoccerBall, Stack,
 } from "@phosphor-icons/react/dist/ssr";
 import { SiteHeader } from "./site-header";
-import { TechStack } from "./tech-stack";
-import { experience, tr, type Locale } from "@/lib/portfolio-copy";
+import { tr, type Locale } from "@/lib/portfolio-copy";
 import { findCaseStudy, projectPath } from "@/lib/project-details";
 import { siteConfig } from "@/lib/site";
 import platformArt from "@/public/project-media/cloud-platform.webp";
@@ -14,41 +13,36 @@ import platformArt from "@/public/project-media/cloud-platform.webp";
 const selectedProjects = [
   {
     slug: "devorecruiter",
-    focus: ["Cloud & DevSecOps", "Cloud & DevSecOps"],
+    icon: Cloud,
     summary: [
-      "Un assistant de recrutement qui cite ses sources. J’ai automatisé la livraison sur K3s et intégré un serveur MCP pour diagnostiquer le cluster.",
-      "A recruiting assistant that cites its sources. I automated delivery to K3s and integrated an MCP server for cluster diagnostics.",
+      "Un assistant qui répond aux questions des recruteurs à partir de leurs documents.",
+      "A recruiting assistant that finds answers in hiring documents.",
     ],
-    tools: ["Azure", "K3s", "Argo CD", "MCP"],
   },
   {
     slug: "crm-intelligence-mlops",
-    focus: ["MLOps & AWS", "MLOps & AWS"],
+    icon: ChartLineUp,
     summary: [
-      "Un modèle de classification de profils synthétiques. Kubeflow contrôle sa qualité avant l’enregistrement dans MLflow et le test sur une instance EC2.",
-      "A classifier for synthetic profiles. Kubeflow checks model quality before registration in MLflow and a canary test on EC2.",
+      "Un modèle qui classe des profils techniques synthétiques, testé sur AWS.",
+      "A model that classifies synthetic technical profiles, tested on AWS.",
     ],
-    tools: ["Kubeflow Pipelines", "MLflow", "AWS", "Terraform"],
   },
   {
     slug: "footballmatch-ai-platform-mlops",
-    focus: ["Vision par ordinateur", "Computer vision"],
+    icon: SoccerBall,
     summary: [
-      "Une API qui transforme une vidéo de match en séquences annotées. YOLO11 détecte les joueurs et le ballon, puis ByteTrack suit leurs déplacements.",
-      "An API that turns match footage into annotated video. YOLO11 detects players and the ball, and ByteTrack follows their movements.",
+      "Une API qui suit les joueurs et le ballon dans une vidéo de match.",
+      "An API that tracks players and the ball in match footage.",
     ],
-    tools: ["FastAPI", "YOLO11", "ByteTrack", "MLflow"],
   },
   {
     slug: "k8s-cluster-automation",
-    focus: ["Cloud privé & SRE", "Private cloud & SRE"],
+    icon: Stack,
     title: ["OpenStack & Kubernetes", "OpenStack & Kubernetes"],
     summary: [
-      "Un laboratoire cloud privé. Heat décrit les réseaux et les volumes, Ansible configure Kubernetes et Prometheus collecte les métriques des pods.",
-      "A private cloud lab. Heat defines networks and storage, Ansible configures Kubernetes and Prometheus collects pod metrics.",
+      "Un cloud privé où Ansible automatise la configuration d’un cluster Kubernetes.",
+      "A private cloud lab where Ansible automates Kubernetes cluster setup.",
     ],
-    tools: ["OpenStack", "Heat", "Ansible", "Prometheus"],
-    companion: "openstack-heat-infrastructure",
   },
 ] as const;
 
@@ -57,7 +51,6 @@ export function Portfolio({ locale }: { locale: Locale }) {
   const prefix = locale === "fr" ? "" : "/en";
   const cloudResume = `/resumes/farah-ben-harb-cloud-engineering-${locale}.pdf`;
   const resumeLabel = t("Ouvrir mon CV Cloud (PDF, nouvel onglet)", "Open my Cloud resume (PDF, new tab)");
-  const devoteam = experience[0];
   const jsonLd = {
     "@context": "https://schema.org", "@type": "Person", name: siteConfig.name,
     url: siteConfig.url, jobTitle: t("Élève-ingénieure Cloud & DevSecOps", "Cloud & DevSecOps engineering student"),
@@ -71,31 +64,28 @@ export function Portfolio({ locale }: { locale: Locale }) {
     <main id="content">
       <section className="hero" aria-labelledby="hero-title">
         <div className="hero-copy">
-          <p className="eyebrow"><MapPin aria-hidden="true" /> Rouen, France</p>
+          <p className="eyebrow">{t("Élève-ingénieure à ESPRIT", "Engineering student at ESPRIT")}</p>
           <h1 id="hero-title">Farah Ben Harb<span>Cloud & DevSecOps</span></h1>
           <p className="hero-intro">{t(
-            "Élève-ingénieure en dernière année à ESPRIT, je sécurise les déploiements Kubernetes et j’automatise la mise en service de modèles d’IA.",
-            "I’m a final-year computer engineering student at ESPRIT. I secure Kubernetes deployments and automate the delivery of AI models.",
+            "J’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes.",
+            "I automate the deployment of applications and AI models on Kubernetes.",
           )}</p>
           <div className="hero-actions actions">
             <Link className="action action-primary" href={`${prefix}/projects`}>{t("Voir mes projets", "Explore projects")}<ArrowUpRight aria-hidden="true" /></Link>
-            <Link className="action action-outline hero-contact-link" href={`${prefix}/profile`}>{t("Mon parcours", "My profile")}<ArrowDownRight aria-hidden="true" /></Link>
             <a className="icon-link resume-link" id="resumes" href={cloudResume} hrefLang={locale} type="application/pdf" target="_blank" rel="noopener noreferrer" aria-label={resumeLabel} title={resumeLabel}>
-              <FileText aria-hidden="true" /><span aria-hidden="true">{t("CV", "Resume")}</span>
+              <FileText aria-hidden="true" /><span aria-hidden="true">{t("Mon CV", "Resume")}</span>
             </a>
           </div>
         </div>
         <Image className="hero-art" src={platformArt} alt="" sizes="(max-width: 672px) 80vw, (max-width: 896px) 360px, 480px" fetchPriority="high" />
-        <aside className="hero-contact" id="contact" aria-labelledby="contact-title">
+        <aside className="hero-contact" id="contact" aria-label="Contact">
           <div>
-            <h2 id="contact-title">{t("Échangeons.", "Let’s talk.")}</h2>
+            <h2><MapPin aria-hidden="true" /> Rouen, France</h2>
             <p className="hero-contact-note">{t("Stage de fin d’études · 6 mois dès mars 2027", "Final-year internship · 6 months from March 2027")}</p>
           </div>
           <div className="hero-contact-links">
             <a href={`mailto:${siteConfig.email}`}><EnvelopeSimple aria-hidden="true" />{siteConfig.email}</a>
             <a href={`tel:${siteConfig.phone}`} aria-label={`${t("Appeler Farah au", "Call Farah at")} ${siteConfig.phoneDisplay}`}><Phone aria-hidden="true" />{siteConfig.phoneDisplay}</a>
-          </div>
-          <div className="hero-contact-socials">
             <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinLogo aria-hidden="true" /> LinkedIn</a>
             <a href={siteConfig.github} target="_blank" rel="noopener noreferrer"><GithubLogo aria-hidden="true" /> GitHub</a>
           </div>
@@ -109,40 +99,27 @@ export function Portfolio({ locale }: { locale: Locale }) {
         </div>
         <ul className="home-project-list">{selectedProjects.map((entry) => {
           const project = findCaseStudy(entry.slug)!;
+          const Icon = entry.icon;
           return <li key={entry.slug}>
-            <p className="project-focus-label">{tr(locale, entry.focus)}</p>
-            <h3>
-              <Link href={projectPath(locale, entry.slug)} prefetch={false}>
-                {"title" in entry ? tr(locale, entry.title) : project.name}
-                <ArrowUpRight aria-hidden="true" />
-              </Link>
-            </h3>
-            <p className="home-project-summary">{tr(locale, entry.summary)}</p>
-            <TechStack tools={entry.tools} />
-            {project.liveDemo && <a className="text-link home-project-resource" href={project.liveDemo}>{t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" /></a>}
-            {"companion" in entry && <Link className="text-link home-project-resource" href={projectPath(locale, entry.companion)} prefetch={false}>{t("Infrastructure OpenStack", "OpenStack infrastructure")}<ArrowUpRight aria-hidden="true" /></Link>}
+            <Link href={projectPath(locale, entry.slug)} prefetch={false}>
+              <Icon className="project-icon" aria-hidden="true" />
+              <h3>{"title" in entry ? tr(locale, entry.title) : project.name}</h3>
+              <p>{tr(locale, entry.summary)}</p>
+              <ArrowUpRight className="project-arrow" aria-hidden="true" />
+            </Link>
           </li>;
         })}</ul>
       </section>
 
-      <section className="section home-profile" id="experience">
-        <div className="home-section-heading">
-          <h2>{t("Expérience", "Experience")}</h2>
-          <Link className="text-link" href={`${prefix}/profile`}>{t("Voir mon parcours", "View my profile")}<ArrowUpRight aria-hidden="true" /></Link>
-        </div>
-        <div className="home-profile-grid">
-          <div>
-            <p className="eyebrow">{tr(locale, devoteam.period)}</p>
-            <h3>{devoteam.company}</h3>
-            <p className="role">{tr(locale, devoteam.role)}</p>
-          </div>
-          <div>
-            <p className="experience-summary">{tr(locale, devoteam.summary)}</p>
-            <TechStack tools={devoteam.tools} />
-          </div>
-        </div>
+      <section className="home-experience" id="experience">
+        <h2>{t("Chez Devoteam", "At Devoteam")}</h2>
+        <p>{t(
+          "J’ai automatisé les déploiements sur Azure et relié Claude Desktop à Kubernetes pour faciliter le diagnostic des incidents.",
+          "I automated deployments on Azure and connected Claude Desktop to Kubernetes tools to help diagnose incidents.",
+        )}</p>
+        <Link className="text-link" href={`${prefix}/profile`}>{t("Mon parcours", "My background")}<ArrowUpRight aria-hidden="true" /></Link>
       </section>
     </main>
-    <footer className="footer"><p>© 2026 Farah Ben Harb</p><Link className="text-link" href={`${prefix}/profile#education`}>{t("Formation & certifications", "Education & credentials")}<ArrowUpRight aria-hidden="true" /></Link></footer>
+    <footer className="footer"><p>© 2026 Farah Ben Harb</p><a className="text-link" href="#top">{t("Haut de page", "Back to top")}</a></footer>
   </div>;
 }
