@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Space_Grotesk } from "next/font/google";
+import { DM_Sans, Fraunces } from "next/font/google";
 import { type Locale, tr } from "@/lib/portfolio-copy";
 import { siteConfig } from "@/lib/site";
 import "@/app/globals.css";
 
 const bodyFont = DM_Sans({ subsets: ["latin"], weight: "variable", variable: "--font-body", display: "swap" });
-const displayFont = Space_Grotesk({ subsets: ["latin"], weight: "variable", variable: "--font-display", display: "swap" });
+const displayFont = Fraunces({ subsets: ["latin"], weight: "500", variable: "--font-display", display: "swap" });
 
 export function portfolioMetadata(locale: Locale): Metadata {
   const description = tr(locale, [

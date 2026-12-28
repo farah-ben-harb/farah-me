@@ -60,7 +60,9 @@ for (const locale of ["fr", "en"]) {
   }
   console.log(`OK ${locale}: ${skillSet.size} unique skills across nine domains`);
   const education = profile.split('id="education"')[1]?.split('</section>')[0] ?? "";
-  assert.ok(education.includes('class="timeline education-list"'), `${locale}: education follows a readable vertical timeline`);
+  assert.ok(education.includes('<ol class="education-list">'), `${locale}: ordered education timeline`);
+  const periods = [...education.matchAll(/class="education-period">([^<]+)<\/p>/g)].map(match => match[1]);
+  assert.deepEqual(periods, ["2026–2027", "2024–2027", "2022–2024", "2022"], `${locale}: education dates`);
   const expectedEducation = locale === "fr"
     ? ["Cycle d’ingénieur en informatique", "Spécialisation Architecture IT et Cloud Computing.", "Semestre d’échange en dernière année", "Spécialisation Réseaux et Télécommunications."]
     : ["Engineering degree in Computer Science", "Specialization in IT Architecture and Cloud Computing.", "Final-year exchange semester", "Specialization in Networks and Telecommunications."];

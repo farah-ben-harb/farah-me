@@ -11,6 +11,8 @@ const specs = [
   { name: "catalog-desktop", route: "/projects", width: 1440, height: 1100 },
   { name: "catalog-mobile-en", route: "/en/projects", width: 320, height: 900, mobile: true },
   { name: "profile-desktop", route: "/profile", width: 1440, height: 1000 },
+  { name: "profile-education-mobile", route: "/profile", width: 390, height: 900, mobile: true },
+  { name: "profile-education-mobile-en", route: "/en/profile", width: 320, height: 900, mobile: true },
   { name: "profile-mobile", route: "/profile", width: 390, height: 844, mobile: true, selector: "#skills" },
   { name: "detail-desktop", route: "/projects/k8s-cluster-automation", width: 1440, height: 1000 },
   { name: "detail-mobile-en", route: "/en/projects/footballmatch-ai-platform-mlops", width: 320, height: 800, mobile: true },
@@ -42,7 +44,7 @@ async function capture(spec) {
     await sleep(1400);
     await send("Runtime.evaluate", { expression: "document.fonts.ready", awaitPromise: true });
     if (spec.selector) { await evaluate(`document.querySelector(${JSON.stringify(spec.selector)}).scrollIntoView({block:'start'})`); await sleep(500); }
-    const metrics = JSON.parse(await evaluate(`JSON.stringify({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,missingAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash),homeProjects:document.querySelectorAll('.home-project-list > li').length,catalogCards:document.querySelectorAll('.collection-card').length,catalogGroups:document.querySelectorAll('.collection-section').length,skillGroups:document.querySelectorAll('.skills-card').length,experienceCards:document.querySelectorAll('#experience article').length,educationCards:document.querySelectorAll('#education article').length,contactVisible:!!document.querySelector('#contact'),cvCount:document.querySelectorAll('a[href$=".pdf"]').length})`));
+    const metrics = JSON.parse(await evaluate(`JSON.stringify({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,missingAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash),homeProjects:document.querySelectorAll('.home-project-list > li').length,catalogCards:document.querySelectorAll('.collection-card').length,catalogGroups:document.querySelectorAll('.collection-section').length,skillGroups:document.querySelectorAll('.skills-card').length,experienceCards:document.querySelectorAll('#experience article').length,educationCards:document.querySelectorAll('#education li').length,contactVisible:!!document.querySelector('#contact'),cvCount:document.querySelectorAll('a[href$=".pdf"]').length})`));
     const locale = spec.route.startsWith("/en") ? "en" : "fr";
     if (metrics.width !== spec.width || metrics.scrollWidth > spec.width || metrics.lang !== locale || metrics.h1 !== 1 || metrics.missingAnchors.length) throw new Error(`${spec.name}: layout or accessibility failure ${JSON.stringify(metrics)}`);
     if (spec.name.startsWith("home") && (metrics.homeProjects !== 3 || metrics.catalogCards !== 0 || metrics.skillGroups !== 0 || !metrics.contactVisible || metrics.cvCount !== 1)) throw new Error(`${spec.name}: home is not focused ${JSON.stringify(metrics)}`);

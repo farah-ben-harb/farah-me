@@ -17,9 +17,27 @@ export function Profile({ locale }: { locale: Locale }) {
         <header className="page-intro">
           <h1>{t("Mon parcours", "My background")}</h1>
           <nav className="page-jump-links" aria-label={t("Sections du parcours", "Profile sections")}>
-            <a href="#experience">{t("Expérience", "Experience")}</a><a href="#skills">{t("Compétences", "Skills")}</a><a href="#education">{t("Formation", "Education")}</a><a href="#certifications">{t("Certifications", "Credentials")}</a>
+            <a href="#education">{t("Formation", "Education")}</a>
+            <a href="#experience">{t("Expérience", "Experience")}</a>
+            <a href="#skills">{t("Compétences", "Skills")}</a>
+            <a href="#certifications">{t("Certifications", "Credentials")}</a>
           </nav>
         </header>
+        <section className="section" id="education" aria-labelledby="education-title">
+          <div className="section-title"><h2 id="education-title">{t("Formation", "Education")}</h2></div>
+          <ol className="education-list">
+            {education.map(item => (
+              <li key={item.period}>
+                <p className="education-period">{item.period}</p>
+                <div>
+                  <h3>{tr(locale, item.title)}</h3>
+                  <p className="education-school">{item.school}</p>
+                  {"detail" in item && <p className="education-detail">{tr(locale, item.detail)}</p>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
         <section className="section" id="experience">
           <div className="section-title"><h2>{t("Expérience", "Experience")}</h2></div>
           <div className="timeline experience-list">
@@ -48,12 +66,6 @@ export function Profile({ locale }: { locale: Locale }) {
               </div>
             </details>)}
           </div>
-        </section>
-        <section className="section" id="education">
-          <div className="section-title"><h2>{t("Formation", "Education")}</h2></div>
-          <div className="timeline education-list">{education.map(item => <article className="education-card" key={`${item.school}-${item.period[0]}`}>
-            <p className="eyebrow">{tr(locale, item.period)}</p><h3>{tr(locale, item.title)}</h3><p className="education-school">{item.school}</p><p className="education-detail">{tr(locale, item.detail)}</p>
-          </article>)}</div>
         </section>
         <section className="section" id="certifications">
           <div className="section-title"><h2>{t("Certifications & formations", "Certifications & training")}</h2></div>

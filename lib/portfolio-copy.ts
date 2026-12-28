@@ -40,28 +40,30 @@ export const experience = [
 
 export const education = [
   {
-    school: "ESIGELEC · Rouen, France",
+    school: "Rouen",
     title: ["Semestre d’échange en dernière année", "Final-year exchange semester"],
-    period: ["2026–2027", "2026–2027"],
+    period: "2026–2027",
     detail: ["Spécialisation Réseaux et Télécommunications.", "Specialization in Networks and Telecommunications."],
   },
   {
     school: "ESPRIT · Tunis, Tunisie",
     title: ["Cycle d’ingénieur en informatique", "Engineering degree in Computer Science"],
-    period: ["Diplôme prévu en 2027", "Expected graduation in 2027"],
-    detail: ["Spécialisation Architecture IT et Cloud Computing.", "Specialization in IT Architecture and Cloud Computing."],
+    period: "2024–2027",
+    detail: [
+      "Spécialisation Architecture IT et Cloud Computing. Diplôme prévu en 2027.",
+      "Specialization in IT Architecture and Cloud Computing. Expected graduation in 2027.",
+    ],
   },
   {
     school: "ESPRIT · Tunis, Tunisie",
     title: ["Cycle préparatoire", "Preparatory cycle"],
-    period: ["2 ans", "2 years"],
+    period: "2022–2024",
     detail: ["Deux années de formation préparatoire à l’ingénierie.", "Two years of preparatory engineering studies."],
   },
   {
     school: "Lycée Rue El Attarien · Tunis, Tunisie",
     title: ["Baccalauréat scientifique", "Scientific baccalaureate"],
-    period: ["2022", "2022"],
-    detail: ["Diplôme de fin d’études secondaires.", "Secondary school diploma."],
+    period: "2022",
   },
 ] as const;
 
