@@ -13,6 +13,7 @@ type Detail = {
   related?: readonly string[];
   technologies?: string[];
   evidence?: string;
+  resources?: readonly { label: Text; url: string }[];
 };
 
 // Editorial facts come from the repositories and existing validation reports,
@@ -23,21 +24,32 @@ const details: Record<string, Detail> = {
     architecture: ["FastAPI reçoit la vidéo et suit un traitement asynchrone local. OpenCV prépare les images, YOLO11n détecte, ByteTrack suit les objets et K-Means regroupe les couleurs. MLflow conserve paramètres, métriques et artefacts. Le modèle charge yolo11n.pt par défaut : l’alias Registry champion nécessite une configuration explicite.", "FastAPI accepts uploads and tracks process-local asynchronous jobs. OpenCV prepares frames, YOLO11n detects objects, ByteTrack tracks them and K-Means groups colours. MLflow records parameters, metrics and artifacts. Inference loads yolo11n.pt by default; the Registry champion alias requires explicit configuration."],
     flow: [["Vidéo", "Video"], ["FastAPI · jobs", "FastAPI · jobs"], ["YOLO11 · ByteTrack", "YOLO11 · ByteTrack"], ["Résultats · MLflow", "Results · MLflow"]],
     features: [["Upload, statut des traitements, résultats, vidéo annotée et documentation API.", "Upload, job status, results, annotated video and API documentation."], ["Healthchecks, métriques Prometheus et traçabilité des entrées et artefacts MLflow.", "Health checks, Prometheus metrics and input/artifact traceability through MLflow."], ["Registry optionnel : enregistrement candidat, smoke test et promotion explicite.", "Optional Registry: candidate registration, smoke testing and explicit promotion."]],
-    validation: ["Les rapports de validation documentent pytest, Ruff, Gitleaks, Semgrep, Trivy et la validation Compose. Le lien de démonstration donne accès à la documentation API ; ce n’est pas une interface de montage vidéo.", "Validation reports document pytest, Ruff, Gitleaks, Semgrep, Trivy and Compose checks. The demo opens API documentation, not a video-editing interface."],
+    validation: ["J’ai validé le traitement vidéo sur un cluster K3s à un seul nœud. La CI teste l’API et analyse les dépendances et les images Docker. La démo Swagger permet d’explorer les points d’accès de l’API.", "I validated video processing on a single-node K3s cluster. CI tests the API and scans dependencies and Docker images. The Swagger demo lets you explore the API endpoints."],
     deployment: ["Compose : FastAPI, PostgreSQL/pgvector, MLflow et volumes. K3s : API sous Helm, avec MLflow/PostgreSQL/Ollama sur la VM. Azure Container Apps : chemin indépendant depuis GHCR, stockage éphémère et MLflow SQLite. Prometheus/Grafana sont optionnels via un overlay sur la VM ; Azure expose /metrics sans stack de supervision démontrée.", "Compose: FastAPI, PostgreSQL/pgvector, MLflow and volumes. K3s: Helm-managed API, with MLflow/PostgreSQL/Ollama on the VM host. Azure Container Apps: an independent GHCR path with ephemeral storage and SQLite-backed MLflow. Prometheus/Grafana are optional via a VM overlay; Azure exposes /metrics without an evidenced monitoring stack."],
     limits: [["CPU, jobs en mémoire et stockage éphémère sur la démo Azure. Pas de garantie de disponibilité continue.", "CPU inference, in-memory jobs and ephemeral storage on the Azure demo. No continuous-availability guarantee."], ["Les groupes de couleurs ne prouvent pas l’identité des équipes. Une production multi-utilisateur demanderait authentification, file de jobs et stockage durable.", "Colour clusters do not prove team identity. Multi-user production would require authentication, a job queue and durable storage."]],
+    evidence: "https://github.com/farah-ben-harb/footballmatch-ai-platform-mlops/actions/runs/50939993933",
+    resources: [
+      { label: ["Déploiement sur Azure", "Azure deployment"], url: "https://github.com/farah-ben-harb/footballmatch-ai-platform-mlops/blob/main/docs/deployment/azure-container-apps.md" },
+      { label: ["Assistant RAG local", "Local RAG assistant"], url: "https://github.com/farah-ben-harb/footballmatch-ai-platform-mlops/blob/main/docs/phases/phase-08-rag-assistant.md" },
+      { label: ["Tableau de bord Grafana", "Grafana dashboard"], url: "https://github.com/farah-ben-harb/footballmatch-ai-platform-mlops/blob/main/helm/footballmatch-ai-platform/dashboards/footballmatch-api.json" },
+    ],
     technologies: ["Python", "FastAPI", "YOLO11", "ByteTrack", "OpenCV", "MLflow", "Docker", "K3s", "Helm", "Argo CD", "Prometheus", "Grafana"],
   },
   "crm-intelligence-mlops": {
-    description: ["Classer des profils techniques Backend, DevOps et MLOps, avec un parcours reproductible de l’entraînement à l’API de prédiction.", "Classify Backend, DevOps and MLOps profiles through a reproducible path from training to a prediction API."],
+    description: ["Classer des profils techniques synthétiques en trois domaines, du premier entraînement au test de l’API sur AWS.", "Classify synthetic technical profiles into three domains, from initial training to an API test on AWS."],
     architecture: ["TF-IDF et régression logistique transforment les compétences en prédictions. Kubeflow Pipelines sur K3s orchestre les étapes et un seuil F1 macro contrôle l’enregistrement du candidat dans MLflow. FastAPI expose le modèle ; le parcours AWS utilise S3 et un canary EC2 séparé.", "TF-IDF and logistic regression turn skills into predictions. Kubeflow Pipelines on K3s orchestrates the steps and a macro F1 gate controls candidate registration in MLflow. FastAPI serves the model; the AWS path uses S3 and a separate EC2 canary."],
     flow: [["Profils synthétiques", "Synthetic profiles"], ["Kubeflow · entraînement", "Kubeflow · training"], ["MLflow · candidat", "MLflow · candidate"], ["FastAPI · canary", "FastAPI · canary"]],
     features: [["Données synthétiques équilibrées, entraînement, validation et artefact versionné.", "Balanced synthetic data, training, validation and versioned model artifact."], ["API de prédiction, suivi MLflow et pipeline Kubeflow documenté.", "Prediction API, MLflow tracking and a documented Kubeflow pipeline."], ["Parcours de publication S3 et validation canary EC2 via SSM, sans promotion automatique en production.", "S3 release path and EC2 canary validation through SSM, without automatic production promotion."]],
-    validation: ["Les preuves liées couvrent les tests, les scans et le build. Le README documente les validations ML et canary ; aucune nouvelle exécution AWS n’est revendiquée par ce portfolio.", "Linked evidence covers tests, scans and builds. The README documents ML and canary validation; this portfolio does not claim a newly executed AWS deployment."],
+    validation: ["Le pipeline vérifie le score F1 macro avant d’enregistrer le modèle candidat. Sur EC2, j’ai contrôlé via AWS Systems Manager l’intégrité du modèle, les réponses de l’API canari et la disponibilité du service principal. La promotion exige une validation humaine.", "The pipeline checks the macro F1 score before registering a candidate model. On EC2, I used AWS Systems Manager to verify the model checksum, the canary API responses and the health of the primary service. Promotion requires human approval."],
     deployment: ["Docker Compose local, Kubeflow sur K3s et parcours AWS S3/ECR/EC2 documenté. La mise en service d’un modèle reste distincte de son enregistrement.", "Local Docker Compose, Kubeflow on K3s and a documented AWS S3/ECR/EC2 path. Serving a model remains separate from registering it."],
     limits: [["30 profils synthétiques : les scores ne démontrent pas une généralisation à des données RH réelles.", "30 synthetic profiles: scores do not establish generalisation to real recruitment data."], ["Démonstrateur à instance unique, sans démo publique vérifiée ni promotion de production automatique.", "Single-instance demonstration, without a verified public demo or automatic production promotion."]],
     technologies: ["Python", "FastAPI", "scikit-learn", "MLflow", "Kubeflow", "K3s", "AWS", "Terraform", "Ansible", "Docker", "GitHub Actions"],
     evidence: "https://github.com/farah-ben-harb/crm-intelligence-mlops/actions/runs/43736282419",
+    resources: [
+      { label: ["Pipeline Kubeflow", "Kubeflow pipeline"], url: "https://github.com/farah-ben-harb/crm-intelligence-mlops/blob/main/pipelines/kubeflow_pipeline.py" },
+      { label: ["Infrastructure AWS", "AWS infrastructure"], url: "https://github.com/farah-ben-harb/crm-intelligence-mlops/tree/main/infra/aws" },
+      { label: ["Validation du canari EC2", "EC2 canary validation"], url: "https://github.com/farah-ben-harb/crm-intelligence-mlops/blob/main/docs/DEMO.md" },
+    ],
   },
   devorecruiter: {
     description: ["Un assistant de recrutement qui associe interface web, orchestration métier et recherche dans les documents.", "A recruiting assistant combining a web interface, business orchestration and document retrieval."],
@@ -45,8 +57,12 @@ const details: Record<string, Detail> = {
     flow: [["Angular", "Angular"], ["NestJS · BFF", "NestJS · BFF"], ["FastAPI · RAG", "FastAPI · RAG"], ["ChromaDB · documents", "ChromaDB · documents"]],
     features: [["Services frontend, BFF et RAG séparés, ingestion documentaire et réponses avec sources.", "Separate frontend, BFF and RAG services, document ingestion and source-backed responses."], ["Travail de durcissement OAuth, sessions, échanges HMAC et isolation des conversations documenté dans les PR de consolidation.", "OAuth, session, HMAC exchange and conversation-isolation hardening documented in the consolidation PRs."]],
     validation: ["Tests applicatifs, builds, smoke tests et audits sont séparés dans la CI. Le README signale un blocage de publication FastAPI lié aux advisories ChromaDB : une validation applicative ne vaut pas validation de sécurité complète.", "Application tests, builds, smoke tests and audits are separate CI controls. The README flags FastAPI publication as blocked by ChromaDB advisories: passing application tests is not full security approval."],
-    deployment: ["Docker pour les services, Terraform pour le chemin Azure et dépôt Helm/Argo CD complémentaire. Aucun environnement public de bout en bout n’est annoncé.", "Docker services, Terraform for the Azure path and a companion Helm/Argo CD repository. No public end-to-end environment is claimed."],
+    deployment: ["Les services sont conteneurisés avec Docker. Une branche dédiée décrit la VM Azure avec Terraform. Le dépôt GitOps contient les charts Helm et les applications Argo CD pour K3s.", "Docker packages each service. A dedicated branch defines the Azure VM in Terraform. The companion GitOps repository holds Helm charts and Argo CD applications for K3s."],
     limits: [["Les gates de sécurité et les validations OAuth HTTPS/Kubernetes doivent être vérifiés avant une livraison réelle.", "Security gates and HTTPS/Kubernetes OAuth validation must be checked before a real release."], ["Les documents RH et credentials réels ne sont pas publiés comme démonstration.", "Real HR documents and credentials are not published as demo material."]],
+    resources: [
+      { label: ["Pipeline GitHub Actions", "GitHub Actions pipeline"], url: "https://github.com/farah-ben-harb/devorecruiter/blob/main/.github/workflows/pipeline.yml" },
+      { label: ["Terraform sur Azure", "Terraform on Azure"], url: "https://github.com/farah-ben-harb/devorecruiter/tree/codex/publish-terraform-infra/infrastructure/terraform" },
+    ],
     related: ["devorecruiter-gitops"],
   },
   "devorecruiter-gitops": {
@@ -54,9 +70,14 @@ const details: Record<string, Detail> = {
     architecture: ["Cinq charts Helm décrivent Angular, NestJS BFF, FastAPI, n8n et PostgreSQL. Les Applications et AppProjects Argo CD référencent les valeurs d’environnement ; le dépôt comporte aussi un service MCP d’infrastructure.", "Five Helm charts describe Angular, the NestJS BFF, FastAPI, n8n and PostgreSQL. Argo CD Applications and AppProjects reference environment values; the repository also contains an infrastructure MCP service."],
     flow: [["Images applicatives", "Application images"], ["Valeurs Helm", "Helm values"], ["Argo CD", "Argo CD"], ["Kubernetes", "Kubernetes"]],
     features: [["Charts des cinq services, configurations d’environnement et références Argo CD.", "Five service charts, environment configuration and Argo CD references."], ["Configuration des Secrets externes et option de volume persistant Chroma.", "External Secret configuration and an optional persistent Chroma volume."]],
-    validation: ["Les rendus Helm et contrôles de manifests sont des validations de configuration. L’état des Applications Argo CD et des services réels n’est pas attesté par une CI statique.", "Helm rendering and manifest checks validate configuration. Static CI does not establish the state of live Argo CD Applications or services."],
-    deployment: ["Chemin Kubernetes/Helm/Argo CD dépendant de versions applicatives compatibles, des images publiées et des Secrets injectés hors Git.", "Kubernetes/Helm/Argo CD path dependent on compatible application versions, published images and Secrets injected outside Git."],
-    limits: [["Une synchronisation exige de vérifier HTTPS, cookies OAuth, secret HMAC partagé, réseaux et sauvegardes.", "Synchronization requires checking HTTPS, OAuth cookies, the shared HMAC secret, networking and backups."], ["Aucune synchronisation Argo CD réelle n’est revendiquée ici.", "No actual Argo CD synchronization is claimed here."]],
+    validation: ["Le rapport de la branche MCP documente cinq pods et cinq services sur le cluster de développement K3s. Il confirme l’installation de Dynatrace et la réception des métriques Kubernetes.", "The MCP branch report documents five pods and five services on the K3s development cluster. It confirms the Dynatrace installation and ingestion of Kubernetes metrics."],
+    deployment: ["Argo CD applique les charts Helm sur K3s. Le serveur MCP permet à Claude Desktop de consulter les ressources du cluster et de prévisualiser les plans Terraform. Les opérations sensibles exigent une confirmation et sont journalisées.", "Argo CD applies Helm charts to K3s. The MCP server lets Claude Desktop inspect cluster resources and preview Terraform plans. Sensitive operations require confirmation and are logged."],
+    limits: [["Une synchronisation exige de vérifier HTTPS, cookies OAuth, secret HMAC partagé, réseaux et sauvegardes.", "Synchronization requires checking HTTPS, OAuth cookies, the shared HMAC secret, networking and backups."], ["La vérification porte sur le cluster de développement.", "The verification covers the development cluster."]],
+    resources: [
+      { label: ["Serveur MCP", "MCP server"], url: "https://github.com/farah-ben-harb/devorecruiter-gitops/tree/codex/publish-mcp-infra/tools/mcp-infra" },
+      { label: ["Validation K3s", "K3s verification"], url: "https://github.com/farah-ben-harb/devorecruiter-gitops/blob/codex/publish-mcp-infra/docs/final-report/04-k3s-kubernetes.md" },
+      { label: ["Supervision Dynatrace", "Dynatrace monitoring"], url: "https://github.com/farah-ben-harb/devorecruiter-gitops/blob/codex/publish-mcp-infra/docs/final-report/06-dynatrace-observability.md" },
+    ],
     related: ["devorecruiter"],
   },
   "devsecops-incident-platform": {
@@ -79,6 +100,10 @@ const details: Record<string, Detail> = {
     deployment: ["Cluster kind prévu avec images GHCR et Secrets fournis par l’opérateur.", "Intended for kind with GHCR images and operator-supplied Secrets."],
     limits: [["L’état d’une éventuelle instance Argo CD externe n’est pas vérifié. Images, sauvegarde et rollback doivent être validés avant synchronisation.", "The state of any external Argo CD instance is not verified. Images, backup and rollback must be validated before synchronization."]],
     evidence: "https://github.com/farah-ben-harb/gitops-delivery-platform/actions/runs/43032449248",
+    resources: [
+      { label: ["Application Argo CD", "Argo CD application"], url: "https://github.com/farah-ben-harb/gitops-delivery-platform/blob/main/argocd/application.yaml" },
+      { label: ["Dashboard Grafana", "Grafana dashboard"], url: "https://github.com/farah-ben-harb/gitops-delivery-platform/blob/main/base/grafana-dashboard-configmap.yaml" },
+    ],
     related: ["devsecops-incident-platform"],
   },
   "openstack-heat-infrastructure": {

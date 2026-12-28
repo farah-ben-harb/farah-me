@@ -71,7 +71,7 @@ export default function OpenGraphImage() {
               maxWidth: 900,
             }}
           >
-            Cloud · DevOps · MLOps
+            Cloud · DevSecOps · MLOps
           </div>
         </div>
       </div>

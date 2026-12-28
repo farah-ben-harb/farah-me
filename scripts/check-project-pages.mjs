@@ -22,7 +22,8 @@ for (const locale of ["fr", "en"]) {
   const prefix = locale === "fr" ? "" : "/en";
   const profile = await get(`${prefix}/profile`);
   const catalog = await get(`${prefix}/projects`);
-  assert.equal([...home.matchAll(/class="home-project-number"/g)].length, 4, `${locale}: four selected projects on the home page`);
+  const selected = home.split('class="home-project-list"')[1]?.split('</section>')[0] ?? "";
+  assert.equal([...selected.matchAll(/<h3>/g)].length, 4, `${locale}: four selected projects on the home page`);
   assert.ok(!home.includes('class="project-collection"') && !home.includes('id="skills"') && !home.includes('id="certifications"'), `${locale}: full catalog and inventory live on dedicated pages`);
   for (const page of ["projects", "profile"]) {
     assert.ok(home.includes(`href="${prefix}/${page}"`), `${locale}: home links to ${page}`);
@@ -90,8 +91,8 @@ for (const locale of ["fr", "en"]) {
   assert.ok(home.includes(`aria-label="${locale === "fr" ? "Appeler Farah au" : "Call Farah at"} +33 7 75 69 18 67"`), `${locale}: accessible phone label`);
   const collection = catalog.split('class="project-collection"')[1]?.split('</main>')[0] ?? '';
   const categorySlugs = {
-    'featured-projects': ['k8s-cluster-automation', 'kubernetes-anomaly-detection-openstack', 'devsecops-incident-platform', 'gitops-delivery-platform', 'flask-azure-devops-pipeline', 'footballmatch-ai-platform-mlops'],
-    'ai-projects': ['crm-intelligence-mlops', 'devorecruiter'],
+    'featured-projects': ['devorecruiter', 'crm-intelligence-mlops', 'footballmatch-ai-platform-mlops', 'gitops-delivery-platform', 'k8s-cluster-automation', 'kubernetes-anomaly-detection-openstack'],
+    'delivery-projects': ['devsecops-incident-platform', 'flask-azure-devops-pipeline'],
     'application-projects': ['alif-app'],
     'other-projects': ['Application-Airport-Management', 'wefarm-smart-agriculture-platform', 'SmartFarm-Desktop-Application', 'QuantumEscape-Game-2D-SDL', 'CampusIdeas-SPA', 'CryptoCurrency-Project'],
   };

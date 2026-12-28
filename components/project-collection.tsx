@@ -19,32 +19,38 @@ const categories: readonly Category[] = [
   {
     id: "featured-projects", title: ["Projets phares", "Featured projects"],
     navigation: ["Projets phares", "Featured projects"],
-    description: ["Cloud privé, Kubernetes, DevSecOps, GitOps, CI/CD et MLOps : six études de cas à explorer en priorité.", "Private cloud, Kubernetes, DevSecOps, GitOps, CI/CD and MLOps: six case studies to explore first."],
+    description: ["De la livraison d’applications à la supervision de clusters Kubernetes.", "From application delivery to Kubernetes monitoring."],
     featured: true,
     entries: [
       {
+        slug: "devorecruiter",
+        focus: ["Cloud · DevSecOps", "Cloud · DevSecOps"],
+        tools: ["Azure", "K3s", "GitHub Actions", "MCP"],
+        companion: { slug: "devorecruiter-gitops", label: ["Configuration GitOps", "GitOps configuration"] },
+      },
+      {
+        slug: "crm-intelligence-mlops",
+        focus: ["MLOps · AWS", "MLOps · AWS"],
+        tools: ["Kubeflow Pipelines", "MLflow", "AWS", "Terraform"],
+      },
+      { slug: "footballmatch-ai-platform-mlops", focus: ["MLOps · Plateforme IA", "MLOps · AI platform"], tools: ["FastAPI", "YOLO11", "MLflow", "K3s"] },
+      { slug: "gitops-delivery-platform", focus: ["GitOps", "GitOps"], tools: ["Kubernetes", "Kustomize", "Argo CD", "Grafana"] },
+      {
         slug: "k8s-cluster-automation", title: ["OpenStack & Kubernetes", "OpenStack & Kubernetes"],
-        summary: ["Infrastructure OpenStack définie avec Heat ; cluster Kubernetes automatisé avec Ansible et kubeadm.", "OpenStack infrastructure defined with Heat; Kubernetes cluster automated with Ansible and kubeadm."],
+        summary: ["Infrastructure OpenStack définie avec Heat. Configuration du cluster Kubernetes avec Ansible et kubeadm.", "OpenStack infrastructure defined with Heat. Kubernetes cluster setup with Ansible and kubeadm."],
         tools: ["OpenStack", "Heat", "Ansible", "Kubernetes"],
-        companion: { slug: "openstack-heat-infrastructure", label: ["Infrastructure du cloud privé", "Private-cloud infrastructure"] },
+        companion: { slug: "openstack-heat-infrastructure", label: ["Infrastructure du cloud privé", "Private cloud infrastructure"] },
       },
       { slug: "kubernetes-anomaly-detection-openstack", focus: ["SRE · Observabilité", "SRE · Observability"] },
-      { slug: "devsecops-incident-platform", focus: ["DevSecOps", "DevSecOps"], tools: ["FastAPI", "PostgreSQL", "Docker", "Jenkins"] },
-      { slug: "gitops-delivery-platform", focus: ["GitOps", "GitOps"], tools: ["Kubernetes", "Kustomize", "Argo CD", "Grafana"] },
-      { slug: "flask-azure-devops-pipeline", focus: ["CI/CD · Infrastructure as Code", "CI/CD · Infrastructure as Code"], tools: ["Flask", "Terraform", "Azure", "GitHub Actions"] },
-      { slug: "footballmatch-ai-platform-mlops", focus: ["MLOps · Plateforme IA", "MLOps · AI platform"], tools: ["FastAPI", "YOLO11", "MLflow", "K3s"] },
     ],
   },
   {
-    id: "ai-projects", title: ["IA & données", "AI & data"],
-    navigation: ["IA & données", "AI & data"],
-    description: ["Deux autres plateformes applicatives : analyse métier et recrutement assisté par IA.", "Two more application platforms: business analytics and AI-assisted recruiting."],
+    id: "delivery-projects", title: ["Pipelines CI/CD", "CI/CD pipelines"],
+    navigation: ["CI/CD", "CI/CD"],
+    description: ["Contrôles de sécurité avec Jenkins et livraison d’une application Flask sur Azure.", "Security checks with Jenkins and delivery of a Flask application to Azure."],
     entries: [
-      { slug: "crm-intelligence-mlops" },
-      {
-        slug: "devorecruiter",
-        companion: { slug: "devorecruiter-gitops", label: ["Livraison GitOps associée", "Companion GitOps delivery"] },
-      },
+      { slug: "devsecops-incident-platform", focus: ["DevSecOps", "DevSecOps"], tools: ["FastAPI", "PostgreSQL", "Docker", "Jenkins"] },
+      { slug: "flask-azure-devops-pipeline", focus: ["CI/CD · Infrastructure as Code", "CI/CD · Infrastructure as Code"], tools: ["Flask", "Terraform", "Azure", "GitHub Actions"] },
     ],
   },
   {
@@ -85,14 +91,14 @@ export function ProjectCollection({ locale }: { locale: Locale }) {
   return (
     <div className="project-collection" id="selected-projects">
       <nav className="collection-nav" aria-label={t("Parcourir les projets par catégorie", "Browse projects by category")}>
-        {categories.map((category, index) => (
-          <a key={category.id} href={`#${category.id}`}><span aria-hidden="true">0{index + 1}</span><strong>{tr(locale, category.navigation)}</strong><ArrowUpRight aria-hidden="true" /></a>
+        {categories.map((category) => (
+          <a key={category.id} href={`#${category.id}`}><strong>{tr(locale, category.navigation)}</strong></a>
         ))}
       </nav>
-      {categories.map((category, index) => (
+      {categories.map((category) => (
         <section className="collection-section" key={category.id} id={category.id} aria-labelledby={`${category.id}-title`}>
           <div className="collection-heading">
-            <div><p className="eyebrow">0{index + 1} / {category.entries.length} {t("projets", "projects")}</p><h3 id={`${category.id}-title`}>{tr(locale, category.title)}</h3></div>
+            <div><h3 id={`${category.id}-title`}>{tr(locale, category.title)}</h3></div>
             <p>{tr(locale, category.description)}</p>
           </div>
           <ul className={`category-grid${category.featured ? " category-grid-featured" : category.compact ? " category-grid-compact" : category.entries.length === 3 ? " category-grid-three" : category.entries.length === 1 ? " category-grid-single" : ""}`}>
@@ -101,11 +107,14 @@ export function ProjectCollection({ locale }: { locale: Locale }) {
               const companion = entry.companion ? project(entry.companion.slug) : null;
               return (
                 <li className={`collection-card${entry.title ? " collection-card-highlight" : ""}`} key={entry.slug} id={entry.slug}>
-                  {entry.title && <p className="project-pair-label"><GitBranch aria-hidden="true" />{t("Un projet, deux volets liés", "One project, two connected parts")}</p>}
+                  {entry.slug === "crm-intelligence-mlops" && <span id="ai-projects" />}
                   {entry.focus && <p className="project-focus-label">{tr(locale, entry.focus)}</p>}
                   <h4><Link className="project-details-link" href={projectPath(locale, entry.slug)} prefetch={false}>{entry.title ? tr(locale, entry.title) : detail.name}<ArrowUpRight aria-hidden="true" /></Link></h4>
                   <p className="collection-summary">{tr(locale, entry.summary ?? detail.description)}</p>
                   <TechStack tools={entry.tools ?? detail.technologies.slice(0, 4)} />
+                  {detail.liveDemo && <a className="text-link collection-demo" href={detail.liveDemo}>
+                    {t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" />
+                  </a>}
                   {companion && entry.companion && <div className="collection-links">
                     <Link className="companion-link" id={companion.slug} href={projectPath(locale, companion.slug)} prefetch={false}>
                       <GitBranch aria-hidden="true" /><span><small>{tr(locale, entry.companion.label)}</small><strong>{companion.name}</strong></span><ArrowUpRight aria-hidden="true" />

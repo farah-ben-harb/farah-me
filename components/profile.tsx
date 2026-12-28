@@ -15,15 +15,14 @@ export function Profile({ locale }: { locale: Locale }) {
       <SiteHeader locale={locale} current="profile" />
       <main id="content">
         <header className="page-intro">
-          <p className="eyebrow">{t("Parcours", "Profile")}</p>
           <h1>{t("Mon parcours", "My background")}</h1>
-          <p>{t("Mes expériences, mes outils et ma formation, réunis au même endroit.", "My experience, tools and education in one place.")}</p>
+          <p>{t("De la supervision des réseaux télécoms à l’automatisation de plateformes cloud.", "From telecom network operations to cloud platform automation.")}</p>
           <nav className="page-jump-links" aria-label={t("Sections du parcours", "Profile sections")}>
             <a href="#experience">{t("Expérience", "Experience")}</a><a href="#skills">{t("Compétences", "Skills")}</a><a href="#education">{t("Formation", "Education")}</a><a href="#certifications">{t("Certifications", "Credentials")}</a>
           </nav>
         </header>
         <section className="section" id="experience">
-          <div className="section-title"><p className="eyebrow">01 / {t("Parcours professionnel", "Professional background")}</p><h2>{t("Expérience", "Experience")}</h2></div>
+          <div className="section-title"><h2>{t("Expérience", "Experience")}</h2></div>
           <div className="timeline experience-list">
             {experience.map((item) => <article key={item.company}>
               <p className="eyebrow">{tr(locale, item.period)}</p><h3>{item.company}</h3><p className="role">{tr(locale, item.role)}</p>
@@ -32,7 +31,7 @@ export function Profile({ locale }: { locale: Locale }) {
           </div>
         </section>
         <section className="section" id="skills">
-          <div className="section-title"><p className="eyebrow">02 / {t("Outils & pratiques", "Tools & practices")}</p><h2>{t("Compétences", "Skills")}</h2></div>
+          <div className="section-title"><h2>{t("Compétences", "Skills")}</h2></div>
           <p className="skills-intro">{t("Outils utilisés dans mes projets et mes stages. Ouvrez un domaine pour voir les technologies et les réalisations associées.", "Tools used in my projects and internships. Open a domain to see its technologies and related work.")}</p>
           <div className="skills-grid">
             {skillGroups.map((group) => <details className="skills-card" key={group.id} data-skill-group={group.id}>
@@ -49,13 +48,13 @@ export function Profile({ locale }: { locale: Locale }) {
           </div>
         </section>
         <section className="section" id="education">
-          <div className="section-title"><p className="eyebrow">03 / {t("Parcours académique", "Academic path")}</p><h2>{t("Formation", "Education")}</h2></div>
+          <div className="section-title"><h2>{t("Formation", "Education")}</h2></div>
           <div className="timeline education-list">{education.map(item => <article className="education-card" key={`${item.school}-${item.period[0]}`}>
             <p className="eyebrow">{tr(locale, item.period)}</p><h3>{tr(locale, item.title)}</h3><p className="education-school">{item.school}</p><p className="education-detail">{tr(locale, item.detail)}</p>
           </article>)}</div>
         </section>
         <section className="section" id="certifications">
-          <div className="section-title"><p className="eyebrow">04 / {t("Badges & attestations", "Badges & certificates")}</p><h2>{t("Certifications & formations", "Certifications & training")}</h2></div>
+          <div className="section-title"><h2>{t("Certifications & formations", "Certifications & training")}</h2></div>
           <Credentials locale={locale} />
         </section>
       </main>
