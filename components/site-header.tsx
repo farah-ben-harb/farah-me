@@ -17,8 +17,7 @@ export function SiteHeader({ locale, current }: { locale: Locale; current: "home
       <nav className="nav-links" aria-label={tr(locale, ["Navigation principale", "Main navigation"])}>
         {current !== "home" && <Link href={`${prefix}/`}>{tr(locale, ["Accueil", "Home"])}</Link>}
         {links.map(({ id, href, label }) => (
-          current === "home" && id === "projects" ? null :
-            <Link key={href} href={href} aria-current={id === current ? "page" : undefined}>{label}</Link>
+          <Link key={href} href={href} aria-current={id === current ? "page" : undefined}>{label}</Link>
         ))}
         <a className="resume-link" id="resumes" href={`/resumes/farah-ben-harb-cloud-engineering-${locale}.pdf`}
           hrefLang={locale} type="application/pdf" target="_blank" rel="noopener noreferrer"

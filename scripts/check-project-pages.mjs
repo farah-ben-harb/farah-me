@@ -25,6 +25,7 @@ for (const locale of ["fr", "en"]) {
   const selected = [...home.matchAll(/href="((?:\/en)?\/projects\/[^"#?]+)"/g)].map(match => match[1]);
   assert.deepEqual(selected, ["footballmatch-ai-platform-mlops", "devorecruiter", "crm-intelligence-mlops", "k8s-cluster-automation"]
     .map(slug => `${prefix}/projects/${slug}`), `${locale}: featured project followed by three supporting projects`);
+  assert.ok(home.includes('class="home-intro"') && home.includes('Cloud, DevSecOps &amp; MLOps'), `${locale}: introduction before featured projects`);
   assert.ok(home.includes('class="pitch-field"'), `${locale}: pitch illustration`);
   const demo = home.match(/class="text-link demo-link" href="([^"]+)"/)?.[1];
   assert.ok(demo && catalog.includes(`href="${demo}"`), `${locale}: home links to the verified football demo`);
@@ -95,10 +96,10 @@ for (const locale of ["fr", "en"]) {
   assert.ok(home.includes(`aria-label="${locale === "fr" ? "Appeler Farah au" : "Call Farah at"} +33 7 75 69 18 67"`), `${locale}: accessible phone label`);
   const collection = catalog.split('class="project-collection"')[1]?.split('</main>')[0] ?? '';
   const categorySlugs = {
-    'featured-projects': ['devorecruiter', 'crm-intelligence-mlops', 'footballmatch-ai-platform-mlops', 'gitops-delivery-platform', 'k8s-cluster-automation', 'kubernetes-anomaly-detection-openstack'],
-    'delivery-projects': ['devsecops-incident-platform', 'flask-azure-devops-pipeline'],
-    'application-projects': ['alif-app'],
-    'other-projects': ['Application-Airport-Management', 'wefarm-smart-agriculture-platform', 'SmartFarm-Desktop-Application', 'QuantumEscape-Game-2D-SDL', 'CampusIdeas-SPA', 'CryptoCurrency-Project'],
+    'featured-projects': ['footballmatch-ai-platform-mlops', 'devorecruiter', 'crm-intelligence-mlops', 'kubernetes-anomaly-detection-openstack'],
+    'delivery-projects': ['k8s-cluster-automation', 'devsecops-incident-platform', 'gitops-delivery-platform', 'flask-azure-devops-pipeline'],
+    'application-projects': ['alif-app', 'CampusIdeas-SPA', 'wefarm-smart-agriculture-platform'],
+    'other-projects': ['Application-Airport-Management', 'SmartFarm-Desktop-Application', 'QuantumEscape-Game-2D-SDL', 'CryptoCurrency-Project'],
   };
   assert.equal([...collection.matchAll(/<li class="collection-card(?: collection-card-highlight)?"/g)].length, 15, `${locale}: fifteen grouped projects`);
   assert.equal([...collection.matchAll(/class="companion-link"/g)].length, 3, `${locale}: three companion repositories`);
