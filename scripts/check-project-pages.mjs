@@ -22,8 +22,12 @@ for (const locale of ["fr", "en"]) {
   const prefix = locale === "fr" ? "" : "/en";
   const profile = await get(`${prefix}/profile`);
   const catalog = await get(`${prefix}/projects`);
-  const selected = home.split('class="home-project-list"')[1]?.split('</section>')[0] ?? "";
-  assert.equal([...selected.matchAll(/<button /g)].length, 4, `${locale}: four selected projects on the home page`);
+  const selected = [...home.matchAll(/href="((?:\/en)?\/projects\/[^"#?]+)"/g)].map(match => match[1]);
+  assert.deepEqual(selected, ["footballmatch-ai-platform-mlops", "devorecruiter", "crm-intelligence-mlops", "k8s-cluster-automation"]
+    .map(slug => `${prefix}/projects/${slug}`), `${locale}: featured project followed by three supporting projects`);
+  assert.ok(home.includes('class="pitch-field"'), `${locale}: pitch illustration`);
+  const demo = home.match(/class="text-link demo-link" href="([^"]+)"/)?.[1];
+  assert.ok(demo && catalog.includes(`href="${demo}"`), `${locale}: home links to the verified football demo`);
   assert.ok(!home.includes('class="project-collection"') && !home.includes('id="skills"') && !home.includes('id="certifications"'), `${locale}: full catalog and inventory live on dedicated pages`);
   for (const page of ["projects", "profile"]) {
     assert.ok(home.includes(`href="${prefix}/${page}"`), `${locale}: home links to ${page}`);
@@ -62,16 +66,14 @@ for (const locale of ["fr", "en"]) {
     : ["Engineering degree in Computer Science", "Specialization in IT Architecture and Cloud Computing.", "Final-year exchange semester", "Specialization in Networks and Telecommunications."];
   for (const text of expectedEducation) assert.ok(education.includes(text), `${locale}: education includes ${text}`);
   const header = home.split('class="site-header"')[1]?.split('</header>')[0] ?? "";
-  const contact = home.split('class="contact" id="contact"')[1]?.split('</aside>')[0] ?? "";
+  const contact = home.split('class="footer contact" id="contact"')[1]?.split('</footer>')[0] ?? "";
   assert.ok(contact.includes('aria-label="Contact"'), `${locale}: named contact section`);
-  assert.ok(contact.includes("Rouen, France"), `${locale}: location is visible in the contact section`);
-  assert.ok(contact.includes(locale === "fr" ? 'Stage de fin d’études · 6 mois dès mars 2027' : 'Final-year internship · 6 months from March 2027'), `${locale}: internship availability`);
   for (const href of ['mailto:benharbfarah85@gmail.com', 'tel:+33775691867', 'https://www.linkedin.com/in/farah-ben-harb-b26845313/', 'https://github.com/farah-ben-harb']) {
     assert.equal([...contact.matchAll(new RegExp(`href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`, 'g'))].length, 1, `${locale}: one contact link for ${href}`);
   }
-  assert.ok(contact.includes('Rouen, France') && contact.includes('benharbfarah85@gmail.com'), `${locale}: readable location and email`);
+  assert.ok(contact.includes('benharbfarah85@gmail.com'), `${locale}: readable email`);
   assert.ok(!contact.includes('<form'), `${locale}: no nonfunctional contact form`);
-  assert.ok(!home.includes('<section class="section contact"'), `${locale}: no footer contact section`);
+  assert.ok(header.includes(`href="${prefix || "/"}#contact"`), `${locale}: contact shortcut`);
   const resume = `/resumes/farah-ben-harb-cloud-engineering-${locale}.pdf`;
   assert.ok(home.includes(`href="${prefix}/profile"`), `${locale}: direct profile shortcut`);
   const resumeLink = header.match(/<a\b[^>]*class="resume-link"[^>]*>/)?.[0] ?? "";

@@ -6,7 +6,7 @@ Production: [farah-me.vercel.app](https://farah-me.vercel.app)
 
 ## What This Portfolio Shows
 
-- Concise bilingual home pages at `/` and `/en`, with visible contact details, four representative projects, a Devoteam experience summary and a Cloud CV link
+- Concise bilingual home pages at `/` and `/en`, with a FootballMatch showcase, a live API link and three additional projects
 - Dedicated FR/EN project catalogs at `/projects` and `/en/projects`, with six featured Cloud/DevOps/SRE/MLOps cards followed by AI/data, applications and other work
 - Dedicated FR/EN profile pages at `/profile` and `/en/profile`, separating experience, expandable skills, education and credentials
 - Fifteen project cards keep all 18 repository case studies accessible. OpenStack Heat and Kubernetes Cluster Automation share one card with explicit infrastructure/cluster links and reciprocal links between their detail pages. DevoRecruiter and Alif retain their deployment repositories as companion links.
@@ -15,8 +15,8 @@ Production: [farah-me.vercel.app](https://farah-me.vercel.app)
 - separate education chronology (ESIGELEC, ESPRIT preparatory and engineering cycles, and the 2022 scientific baccalaureate) and technical skills section on the profile page
 - Nine skills categories covering project and internship technologies, with links to supporting case studies; inventory and scope are documented in `SKILLS_EVIDENCE.md` and maintained in `lib/skills.ts`
 - Locally hosted Devicon and Simple Icons logos with text labels for branded tools, plus distinct Phosphor pictograms for concepts without an official logo. Sources and licenses are documented in `public/tool-icons/SOURCES.md`.
-- A compact CV icon beside the hero actions opens the matching Cloud Engineering PDF in a new tab, with no separate resume section
-- A compact contact card beside the hero on desktop and beneath the introduction on mobile: internship availability, visible email, click-to-call phone and labeled LinkedIn/GitHub links, fully localized in FR/EN
+- The CV link in the navigation opens the matching Cloud Engineering PDF in a new tab, with no separate resume section
+- The home page footer contains the email, click-to-call phone and LinkedIn and GitHub links
 
 The content follows an evidence-first rule: a deployment or test is described as successful only when a repository, public workflow, validation report, or reachable endpoint supports it. A live-demo button is shown only for a verified public endpoint.
 

@@ -45,29 +45,25 @@ async function capture(spec) {
     const metrics = JSON.parse(await evaluate(`JSON.stringify({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,missingAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash),homeProjects:document.querySelectorAll('.home-project-list > li').length,catalogCards:document.querySelectorAll('.collection-card').length,catalogGroups:document.querySelectorAll('.collection-section').length,skillGroups:document.querySelectorAll('.skills-card').length,experienceCards:document.querySelectorAll('#experience article').length,educationCards:document.querySelectorAll('#education article').length,contactVisible:!!document.querySelector('#contact'),cvCount:document.querySelectorAll('a[href$=".pdf"]').length})`));
     const locale = spec.route.startsWith("/en") ? "en" : "fr";
     if (metrics.width !== spec.width || metrics.scrollWidth > spec.width || metrics.lang !== locale || metrics.h1 !== 1 || metrics.missingAnchors.length) throw new Error(`${spec.name}: layout or accessibility failure ${JSON.stringify(metrics)}`);
-    if (spec.name.startsWith("home") && (metrics.homeProjects !== 4 || metrics.catalogCards !== 0 || metrics.skillGroups !== 0 || !metrics.contactVisible || metrics.cvCount !== 1)) throw new Error(`${spec.name}: home is not focused ${JSON.stringify(metrics)}`);
+    if (spec.name.startsWith("home") && (metrics.homeProjects !== 3 || metrics.catalogCards !== 0 || metrics.skillGroups !== 0 || !metrics.contactVisible || metrics.cvCount !== 1)) throw new Error(`${spec.name}: home is not focused ${JSON.stringify(metrics)}`);
     if (spec.name.startsWith("catalog") && (metrics.catalogCards !== 15 || metrics.catalogGroups !== 4 || metrics.skillGroups !== 0)) throw new Error(`${spec.name}: catalog mismatch ${JSON.stringify(metrics)}`);
     if (spec.name.startsWith("profile") && (metrics.skillGroups !== 9 || metrics.experienceCards !== 3 || metrics.educationCards !== 4 || metrics.catalogCards !== 0)) throw new Error(`${spec.name}: profile mismatch ${JSON.stringify(metrics)}`);
     const screenshot = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
     const output = path.join(outputDir, `${spec.name}.png`);
     await writeFile(output, Buffer.from(screenshot.data, "base64"));
     if (spec.name.startsWith("home")) {
-      const slugs = ["devorecruiter", "footballmatch-ai-platform-mlops", "crm-intelligence-mlops", "k8s-cluster-automation"];
-      for (const [index, slug] of slugs.entries()) {
-        await evaluate(`document.querySelectorAll(".home-project-list button")[${index}].click()`);
-        await sleep(100);
-        const preview = await evaluate(`(() => {
-          const article = document.querySelector(".project-preview");
-          return document.querySelectorAll('button[aria-pressed="true"]').length === 1
-            && article.querySelector("a").pathname === "${locale === "en" ? "/en" : ""}/projects/${slug}"
-            && article.querySelectorAll("li").length === 4
-            && document.documentElement.scrollWidth <= innerWidth;
-        })()`);
-        if (!preview) throw new Error(`${spec.name}: invalid preview for ${slug}`);
-      }
+      const prefix = locale === "en" ? "/en" : "";
+      const valid = await evaluate(`(() => {
+        const pitch = document.querySelector(".pitch-field");
+        return pitch.clientHeight > 0 && pitch.querySelectorAll(".player").length === 8
+          && document.querySelector(".hero .action-primary").pathname === "${prefix}/projects/footballmatch-ai-platform-mlops"
+          && document.querySelector(".hero .demo-link").href.endsWith("/docs")
+          && document.querySelector(".home-heading .text-link").pathname === "${prefix}/projects";
+      })()`);
+      if (!valid) throw new Error(`${spec.name}: incomplete FootballMatch showcase`);
     }
     if (spec.name === "home-desktop") {
-      await evaluate('document.querySelector(".project-menu .text-link").click()'); await sleep(1000);
+      await evaluate('document.querySelector(".home-heading .text-link").click()'); await sleep(1000);
       if (!(await evaluate('location.pathname === "/projects" && document.querySelectorAll(".collection-card").length === 15'))) throw new Error("Home to catalog navigation failed");
     }
     if (spec.name === "catalog-desktop") {

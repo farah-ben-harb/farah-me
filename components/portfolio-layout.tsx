@@ -37,7 +37,7 @@ export function portfolioMetadata(locale: Locale): Metadata {
   };
 }
 
-export const portfolioViewport: Viewport = { themeColor: "#faf9ff", colorScheme: "light" };
+export const portfolioViewport: Viewport = { themeColor: "#fffaf0", colorScheme: "light" };
 
 export function PortfolioLayout({
   children,
