@@ -23,7 +23,7 @@ for (const locale of ["fr", "en"]) {
   const profile = await get(`${prefix}/profile`);
   const catalog = await get(`${prefix}/projects`);
   const selected = home.split('class="home-project-list"')[1]?.split('</section>')[0] ?? "";
-  assert.equal([...selected.matchAll(/<h3>/g)].length, 4, `${locale}: four selected projects on the home page`);
+  assert.equal([...selected.matchAll(/<button /g)].length, 4, `${locale}: four selected projects on the home page`);
   assert.ok(!home.includes('class="project-collection"') && !home.includes('id="skills"') && !home.includes('id="certifications"'), `${locale}: full catalog and inventory live on dedicated pages`);
   for (const page of ["projects", "profile"]) {
     assert.ok(home.includes(`href="${prefix}/${page}"`), `${locale}: home links to ${page}`);
@@ -61,22 +61,22 @@ for (const locale of ["fr", "en"]) {
     ? ["Cycle d’ingénieur en informatique", "Spécialisation Architecture IT et Cloud Computing.", "Semestre d’échange en dernière année", "Spécialisation Réseaux et Télécommunications."]
     : ["Engineering degree in Computer Science", "Specialization in IT Architecture and Cloud Computing.", "Final-year exchange semester", "Specialization in Networks and Telecommunications."];
   for (const text of expectedEducation) assert.ok(education.includes(text), `${locale}: education includes ${text}`);
-  const hero = home.split('class="hero-copy"')[1]?.split('</section>')[0] ?? "";
-  const contact = hero.split('class="hero-contact" id="contact"')[1]?.split('</aside>')[0] ?? "";
-  assert.ok(contact.includes('aria-label="Contact"'), `${locale}: named contact section in the hero`);
+  const header = home.split('class="site-header"')[1]?.split('</header>')[0] ?? "";
+  const contact = home.split('class="contact" id="contact"')[1]?.split('</aside>')[0] ?? "";
+  assert.ok(contact.includes('aria-label="Contact"'), `${locale}: named contact section`);
   assert.ok(contact.includes("Rouen, France"), `${locale}: location is visible in the contact section`);
   assert.ok(contact.includes(locale === "fr" ? 'Stage de fin d’études · 6 mois dès mars 2027' : 'Final-year internship · 6 months from March 2027'), `${locale}: internship availability`);
   for (const href of ['mailto:benharbfarah85@gmail.com', 'tel:+33775691867', 'https://www.linkedin.com/in/farah-ben-harb-b26845313/', 'https://github.com/farah-ben-harb']) {
     assert.equal([...contact.matchAll(new RegExp(`href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`, 'g'))].length, 1, `${locale}: one contact link for ${href}`);
   }
-  assert.ok(hero.includes('Rouen, France') && contact.includes('benharbfarah85@gmail.com'), `${locale}: readable location and email`);
+  assert.ok(contact.includes('Rouen, France') && contact.includes('benharbfarah85@gmail.com'), `${locale}: readable location and email`);
   assert.ok(!contact.includes('<form'), `${locale}: no nonfunctional contact form`);
   assert.ok(!home.includes('<section class="section contact"'), `${locale}: no footer contact section`);
   const resume = `/resumes/farah-ben-harb-cloud-engineering-${locale}.pdf`;
   assert.ok(home.includes(`href="${prefix}/profile"`), `${locale}: direct profile shortcut`);
-  const resumeLink = hero.match(/<a\b[^>]*class="icon-link resume-link"[^>]*>/)?.[0] ?? "";
-  for (const attribute of [`href="${resume}"`, `hrefLang="${locale}"`, 'target="_blank"', 'rel="noopener noreferrer"', 'aria-label=', 'title=']) {
-    assert.ok(resumeLink.includes(attribute), `${locale}: hero CV icon has ${attribute}`);
+  const resumeLink = header.match(/<a\b[^>]*class="resume-link"[^>]*>/)?.[0] ?? "";
+  for (const attribute of [`href="${resume}"`, `hrefLang="${locale}"`, 'target="_blank"', 'rel="noopener noreferrer"', 'aria-label=']) {
+    assert.ok(resumeLink.includes(attribute), `${locale}: header CV link has ${attribute}`);
   }
   assert.ok(!/\sdownload(?:[\s=>])/.test(resumeLink), `${locale}: CV opens rather than forcing a download`);
   assert.equal([...home.matchAll(/href="[^"]+\.pdf"/g)].length, 1, `${locale}: one direct CV link`);
