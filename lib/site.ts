@@ -1,6 +1,6 @@
 export const siteConfig = {
   name: "Farah Ben Harb",
-  title: "Farah Ben Harb | Cloud, DevOps & MLOps Portfolio",
+  title: "Farah Ben Harb | Cloud, DevSecOps & MLOps",
   description:
     "Evidence-first engineering portfolio for Farah Ben Harb, focused on cloud platforms, infrastructure automation, DevSecOps, MLOps, GitOps, and observability.",
   url: "https://farah-me.vercel.app",
@@ -12,6 +12,8 @@ export const siteConfig = {
   keywords: [
     "Farah Ben Harb",
     "Cloud Engineering",
+    "AI Platform Engineering",
+    "LLMOps",
     "DevOps",
     "MLOps",
     "DevSecOps",

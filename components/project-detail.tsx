@@ -12,7 +12,7 @@ export function caseStudyMetadata(project: CaseStudy, locale: Locale): Metadata 
   const description = tr(locale, project.description);
   const url = projectPath(locale, project.slug);
   return {
-    title, description,
+    title, description, metadataBase: new URL(siteConfig.url),
     alternates: { canonical: url, languages: { fr: projectPath("fr", project.slug), en: projectPath("en", project.slug) } },
     openGraph: { title, description, url, type: "article", locale: locale === "fr" ? "fr_FR" : "en_US", images: [{ url: "/opengraph-image", width: 1200, height: 630 }] },
     twitter: { card: "summary_large_image", title, description, images: ["/opengraph-image"] },
@@ -36,7 +36,6 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
       </header>
       <main id="project-content">
         <section className="project-hero" aria-labelledby="project-title">
-          <p className="eyebrow"><span className="signal" />{t("Dans les coulisses du projet", "Inside the project")}</p>
           <h1 id="project-title">{project.name}<span>.</span></h1>
           <p className="project-lead">{tr(locale, project.description)}</p>
           <TechStack tools={project.technologies} />
@@ -58,26 +57,21 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
         <div className="project-body">
           <div className="project-narrative">
             <section className="detail-section" id="architecture" aria-labelledby="architecture-title">
-              <p className="eyebrow">01 / {t("Conception", "Design")}</p>
               <h2 id="architecture-title">Architecture</h2>
               <p>{tr(locale, project.architecture)}</p>
               <ol className="architecture-flow" aria-label={t("Vue synthétique des composants", "Component overview")}>
                 {project.flow.map((step, index) => <li key={step[1]}><span aria-hidden="true">0{index + 1}</span><strong>{tr(locale, step)}</strong></li>)}
               </ol>
-              <p className="detail-caption">{t("Vue de lecture simplifiée. Les dépendances et configurations détaillées sont dans le dépôt.", "Simplified component overview. Detailed dependencies and configuration are in the repository.")}</p>
             </section>
             <section className="detail-section" aria-labelledby="features-title">
-              <p className="eyebrow">02 / {t("Réalisation", "Implementation")}</p>
               <h2 id="features-title">{t("Ce qui est implémenté", "What is implemented")}</h2>
               <ul className="feature-list">{project.features.map((feature) => <li key={feature[1]}>{tr(locale, feature)}</li>)}</ul>
             </section>
             <section className="detail-section" aria-labelledby="deployment-title">
-              <p className="eyebrow">03 / {t("Environnements", "Environments")}</p>
               <h2 id="deployment-title">{t("Exécution & déploiement", "Runtime & deployment")}</h2>
               <p>{tr(locale, project.deployment)}</p>
             </section>
             <section className="detail-section" aria-labelledby="validation-title">
-              <p className="eyebrow">04 / {t("Preuves", "Evidence")}</p>
               <h2 id="validation-title">{t("Tests & validations", "Tests & validation")}</h2>
               <p>{tr(locale, project.validation)}</p>
               <div className="actions">
@@ -92,13 +86,15 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
           </div>
           <aside className="project-sidebar" aria-label={t("Ressources du projet", "Project resources")}>
             <div className="resource-card">
-              <p className="eyebrow">{t("Explorer", "Explore")}</p>
               <h2>{project.liveDemo ? t("Code & démonstration", "Code & demonstration") : t("Code & documentation", "Code & documentation")}</h2>
               <a className="text-link" href={`${project.repository}#readme`}>README<ArrowUpRight aria-hidden="true" /></a>
               <a className="text-link" href={project.repository}><GithubLogo aria-hidden="true" />{t("Dépôt GitHub", "GitHub repository")}</a>
-              {project.liveDemo
-                ? <a className="text-link demo-link" href={project.liveDemo}>{t("Ouvrir la démo API", "Open the API demo")}<ArrowUpRight aria-hidden="true" /></a>
-                : <p className="demo-status">{t("Retrouvez le code source, les instructions et les choix techniques dans le dépôt.", "Explore the source code, instructions and technical decisions in the repository.")}</p>}
+              {project.resources?.map(resource => (
+                <a className="text-link" key={resource.url} href={resource.url}>
+                  {tr(locale, resource.label)}<ArrowUpRight aria-hidden="true" />
+                </a>
+              ))}
+              {project.liveDemo && <a className="text-link demo-link" href={project.liveDemo}>{t("Ouvrir la démo API", "Open the API demo")}<ArrowUpRight aria-hidden="true" /></a>}
             </div>
             {!!project.related?.length && <div className="resource-card">
               <h2>{t("Projets liés", "Related projects")}</h2>

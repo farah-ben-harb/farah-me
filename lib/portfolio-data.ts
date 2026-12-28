@@ -62,7 +62,7 @@ export const projects: Project[] = [
     demoLabel: "Open API demo",
   },
   {
-    name: "CRM Intelligence MLOps",
+    name: "Mini CRM Intelligence",
     repository: `${github}/crm-intelligence-mlops`,
     summary:
       "An educational profile-classification service that exposes a small reproducible ML workflow through FastAPI and MLflow.",
@@ -88,12 +88,12 @@ export const projects: Project[] = [
     validation:
       "Latest inspected CI passed tests, Ruff, Bandit, Gitleaks, Trivy scans, Docker build, and GHCR publication.",
     infrastructure:
-      "Local Docker infrastructure only. The repository does not evidence an AWS deployment.",
+      "Local Docker Compose, Kubeflow Pipelines on K3s and a verified EC2 canary with a versioned S3 artifact.",
     limitations: [
       "The dataset contains only 30 synthetic profiles and is not suitable for production decisions.",
-      "Profiles and MLflow use local/in-memory or SQLite storage; deployment remains manual and local.",
+      "The API uses in-memory profiles and MLflow uses local SQLite storage. Production promotion requires approval.",
     ],
-    status: "CI passing; local only",
+    status: "EC2 canary verified",
   },
   {
     name: "DevoRecruiter",
@@ -144,12 +144,12 @@ export const projects: Project[] = [
     validation:
       "Latest inspected GitHub Actions run for the MCP infrastructure server passed.",
     infrastructure:
-      "Kubernetes and Argo CD configuration is present, but the repository documents this as a Phase 5 preparation state.",
+      "The MCP branch documents the K3s development cluster and Dynatrace monitoring.",
     limitations: [
-      "No Kubernetes deployment, Azure resource, or Argo CD installation is evidenced by the repository.",
+      "The published validation covers the development environment.",
       "The manifests are deployment preparation, not proof of a running environment.",
     ],
-    status: "GitOps prepared; not deployed",
+    status: "K3s development cluster verified",
   },
   {
     name: "DevSecOps Incident Platform",

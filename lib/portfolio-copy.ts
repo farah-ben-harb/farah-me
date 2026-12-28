@@ -11,8 +11,8 @@ export const experience = [
     role: ["Stage Cloud & DevOps", "Cloud & DevOps internship"],
     period: ["Juil. – août 2026", "Jul – Aug 2026"],
     summary: [
-      "Automatisation de l’infrastructure Azure et de la livraison sur K3s. Supervision avec Dynatrace et intégration MCP pour Claude Desktop.",
-      "Automated Azure infrastructure and delivery to K3s. Used Dynatrace for monitoring and built an MCP integration for Claude Desktop.",
+      "J’ai automatisé l’infrastructure Azure avec Terraform et la livraison sur K3s avec Helm et Argo CD. J’ai configuré Dynatrace et intégré un serveur MCP à Claude Desktop pour diagnostiquer le cluster.",
+      "I automated Azure infrastructure with Terraform and delivery to K3s with Helm and Argo CD. I configured Dynatrace and integrated an MCP server with Claude Desktop for cluster diagnostics.",
     ],
     tools: ["Azure", "Terraform", "GitHub Actions", "K3s", "Helm", "Argo CD", "Dynatrace", "MCP"],
   },

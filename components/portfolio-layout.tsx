@@ -9,8 +9,8 @@ const displayFont = Space_Grotesk({ subsets: ["latin"], weight: "variable", vari
 
 export function portfolioMetadata(locale: Locale): Metadata {
   const description = tr(locale, [
-    "Portfolio de Farah Ben Harb : ingénierie cloud, DevOps et MLOps. Projets Kubernetes, GitOps, automatisation d’infrastructure et livraison de modèles.",
-    "Farah Ben Harb’s engineering portfolio: Cloud, DevOps and MLOps projects in Kubernetes, GitOps, infrastructure automation and model delivery.",
+    "Farah Ben Harb, élève-ingénieure à ESPRIT. Projets en Cloud, DevSecOps et MLOps sur Azure, AWS et Kubernetes.",
+    "Farah Ben Harb, computer engineering student at ESPRIT. Explore Cloud, DevSecOps and MLOps projects on Azure, AWS and Kubernetes.",
   ]);
   const canonical = locale === "fr" ? "/" : "/en";
 
@@ -30,9 +30,9 @@ export function portfolioMetadata(locale: Locale): Metadata {
       url: canonical,
       siteName: siteConfig.name,
       locale: locale === "fr" ? "fr_FR" : "en_US",
-      images: [{ url: "/opengraph-image", width: 1200, height: 630, alt: siteConfig.title }],
+      images: [{ url: `${siteConfig.url}/opengraph-image`, width: 1200, height: 630, alt: siteConfig.title }],
     },
-    twitter: { card: "summary_large_image", title: siteConfig.title, description, images: ["/opengraph-image"] },
+    twitter: { card: "summary_large_image", title: siteConfig.title, description, images: [`${siteConfig.url}/opengraph-image`] },
     formatDetection: { address: false, email: false, telephone: false },
   };
 }

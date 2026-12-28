@@ -11,6 +11,7 @@ const repositoryNames = [
 
 const localFiles = [
   "public/project-media/alif-donations.webp",
+  "public/project-media/cloud-platform.webp",
   ...["cloud-engineering", "infrastructure-devops", "mlops"].flatMap((track) =>
     ["en", "fr"].flatMap((language) => [
       `public/resumes/farah-ben-harb-${track}-${language}.pdf`,
@@ -20,7 +21,7 @@ const localFiles = [
 ];
 
 const remoteUrls = [
-  ...new Set([...details.matchAll(/https:\/\/github\.com\/farah-ben-harb\/[^" ]+\/actions\/runs\/\d+/g)].map((match) => match[0])),
+  ...new Set([...details.matchAll(/https:\/\/github\.com\/farah-ben-harb\/[^" ]+/g)].map((match) => match[0])),
   ...repositoryNames.map((name) => `https://github.com/farah-ben-harb/${name}`),
   "https://github.com/farah-ben-harb/crm-intelligence-mlops/blob/main/docs/ARCHITECTURE.md",
   "https://github.com/farah-ben-harb/crm-intelligence-mlops/actions/runs/43736282419",
