@@ -1,21 +1,27 @@
 import Link from "next/link";
+import { ArrowUpRight } from "@phosphor-icons/react/dist/ssr";
 import { tr, type Locale } from "@/lib/portfolio-copy";
 
 export function SiteHeader({ locale, current }: { locale: Locale; current: "home" | "projects" | "profile" }) {
   const prefix = locale === "fr" ? "" : "/en";
   const localized = (language: Locale) => `${language === "fr" ? "" : "/en"}${current === "home" ? "/" : `/${current}`}`;
   const links = [
-    { href: `${prefix}/`, label: tr(locale, ["Accueil", "Home"]) },
-    { href: `${prefix}/projects`, label: tr(locale, ["Projets", "Projects"]) },
-    { href: `${prefix}/profile`, label: tr(locale, ["Parcours", "Profile"]) },
-    { href: `${prefix}/#contact`, label: "Contact" },
+    { id: "projects", href: `${prefix}/projects`, label: tr(locale, ["Projets", "Projects"]) },
+    { id: "profile", href: `${prefix}/profile`, label: tr(locale, ["Parcours", "Profile"]) },
+    { id: "contact", href: `${prefix}/#contact`, label: "Contact" },
   ];
 
   return (
     <header className="site-header">
       <Link className="wordmark" href={`${prefix}/`}><span aria-hidden="true">✳</span> Farah Ben Harb</Link>
       <nav className="nav-links" aria-label={tr(locale, ["Navigation principale", "Main navigation"])}>
-        {links.map(({ href, label }, index) => <Link key={href} href={href} aria-current={index === ["home", "projects", "profile"].indexOf(current) ? "page" : undefined}>{label}</Link>)}
+        {current !== "home" && <Link href={`${prefix}/`}>{tr(locale, ["Accueil", "Home"])}</Link>}
+        {links.map(({ id, href, label }) => <Link key={href} href={href} aria-current={id === current ? "page" : undefined}>{label}</Link>)}
+        <a className="resume-link" id="resumes" href={`/resumes/farah-ben-harb-cloud-engineering-${locale}.pdf`}
+          hrefLang={locale} type="application/pdf" target="_blank" rel="noopener noreferrer"
+          aria-label={tr(locale, ["Ouvrir mon CV Cloud (PDF, nouvel onglet)", "Open my Cloud resume (PDF, new tab)"])}>
+          {tr(locale, ["Mon CV", "Resume"])}<ArrowUpRight aria-hidden="true" />
+        </a>
       </nav>
       <nav className="language-nav" aria-label={tr(locale, ["Langue", "Language"])}>
         <Link aria-current={locale === "fr" ? "page" : undefined} aria-label="Français" href={localized("fr")} hrefLang="fr" lang="fr">FR</Link>

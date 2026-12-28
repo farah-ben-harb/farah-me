@@ -51,8 +51,23 @@ async function capture(spec) {
     const screenshot = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
     const output = path.join(outputDir, `${spec.name}.png`);
     await writeFile(output, Buffer.from(screenshot.data, "base64"));
+    if (spec.name.startsWith("home")) {
+      const slugs = ["devorecruiter", "footballmatch-ai-platform-mlops", "crm-intelligence-mlops", "k8s-cluster-automation"];
+      for (const [index, slug] of slugs.entries()) {
+        await evaluate(`document.querySelectorAll(".home-project-list button")[${index}].click()`);
+        await sleep(100);
+        const preview = await evaluate(`(() => {
+          const article = document.querySelector(".project-preview");
+          return document.querySelectorAll('button[aria-pressed="true"]').length === 1
+            && article.querySelector("a").pathname === "${locale === "en" ? "/en" : ""}/projects/${slug}"
+            && article.querySelectorAll("li").length === 4
+            && document.documentElement.scrollWidth <= innerWidth;
+        })()`);
+        if (!preview) throw new Error(`${spec.name}: invalid preview for ${slug}`);
+      }
+    }
     if (spec.name === "home-desktop") {
-      await evaluate('document.querySelector(".hero .action-primary").click()'); await sleep(1000);
+      await evaluate('document.querySelector(".project-menu .text-link").click()'); await sleep(1000);
       if (!(await evaluate('location.pathname === "/projects" && document.querySelectorAll(".collection-card").length === 15'))) throw new Error("Home to catalog navigation failed");
     }
     if (spec.name === "catalog-desktop") {
