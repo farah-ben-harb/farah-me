@@ -19,10 +19,17 @@ export function Portfolio({ locale }: { locale: Locale }) {
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <SiteHeader locale={locale} current="home" />
     <main id="content">
+      <header className="home-intro">
+        <h1>Cloud, DevSecOps & MLOps</h1>
+        <p>{t(
+          "Élève-ingénieure à ESPRIT, j’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes.",
+          "I’m an engineering student at ESPRIT. I automate the deployment of applications and AI models on Kubernetes.",
+        )}</p>
+      </header>
       <FeaturedProjects locale={locale} />
     </main>
     <footer className="footer contact" id="contact" aria-label="Contact">
-      <p>Farah Ben Harb · Cloud, DevSecOps & MLOps</p>
+      <p>© 2026 Farah Ben Harb</p>
       <div className="contact-links">
         <a href={`mailto:${siteConfig.email}`}><EnvelopeSimple aria-hidden="true" />{siteConfig.email}</a>
         <a href={`tel:${siteConfig.phone}`} aria-label={`${t("Appeler Farah au", "Call Farah at")} ${siteConfig.phoneDisplay}`}><Phone aria-hidden="true" />{siteConfig.phoneDisplay}</a>

@@ -29,7 +29,7 @@ const logos: Record<string, string> = {
   SQLite: "sqlite", SQLAlchemy: "sqlalchemy", pgvector: "postgresql",
   OpenCV: "opencv", PyTorch: "pytorch", YOLO11: "ultralytics",
   MLflow: "mlflow", "MLflow Model Registry": "mlflow",
-  "Kubeflow Pipelines": "kubeflow", LangChain: "langchain",
+  "Kubeflow Pipelines": "kubeflow", Kubeflow: "kubeflow", LangChain: "langchain",
   HuggingFace: "huggingface", "sentence-transformers": "huggingface",
   Ollama: "ollama", n8n: "n8n", "Claude Desktop": "claude", Eureka: "spring",
 };

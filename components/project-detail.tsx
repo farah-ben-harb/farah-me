@@ -27,7 +27,7 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
     <div className="shell" id="top">
       <a className="skip-link" href="#project-content">{t("Aller au contenu", "Skip to content")}</a>
       <header className="site-header detail-header">
-        <Link className="wordmark" href={home}><span aria-hidden="true">✳</span> Farah Ben Harb</Link>
+        <Link className="wordmark" href={home}>Farah Ben Harb</Link>
         <Link className="text-link back-to-projects" href={`${locale === "fr" ? "" : "/en"}/projects`}><ArrowLeft aria-hidden="true" />{t("Tous les projets", "All projects")}</Link>
         <nav className="language-nav" aria-label={t("Langue", "Language")}>
           <Link aria-current={locale === "fr" ? "page" : undefined} href={projectPath("fr", project.slug)} hrefLang="fr" lang="fr" aria-label="Français">FR</Link>
@@ -36,7 +36,7 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
       </header>
       <main id="project-content">
         <section className="project-hero" aria-labelledby="project-title">
-          <h1 id="project-title">{project.name}<span>.</span></h1>
+          <h1 id="project-title">{project.name}</h1>
           <p className="project-lead">{tr(locale, project.description)}</p>
           <div className="actions">
             <a className="action action-primary" href={project.repository}><GithubLogo aria-hidden="true" />{t("Voir le code sur GitHub", "View code on GitHub")}</a>
@@ -45,14 +45,18 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
         </section>
 
         <nav className="detail-toc" aria-label={t("Dans cette fiche", "On this page")}>
-          <a href="#architecture">Architecture</a>
           <a href="#features-title">{t("Réalisations", "Implementation")}</a>
+          <a href="#architecture">Architecture</a>
           <a href="#deployment-title">{t("Déploiement", "Deployment")}</a>
           <a href="#validation-title">{t("Tests", "Tests")}</a>
         </nav>
 
         <div className="project-body">
           <div className="project-narrative">
+            <section className="detail-section" aria-labelledby="features-title">
+              <h2 id="features-title">{t("Réalisations", "Implementation")}</h2>
+              <ul className="feature-list">{project.features.map((feature) => <li key={feature[1]}>{tr(locale, feature)}</li>)}</ul>
+            </section>
             <section className="detail-section" id="architecture" aria-labelledby="architecture-title">
               <h2 id="architecture-title">Architecture</h2>
               <p>{tr(locale, project.architecture)}</p>
@@ -64,10 +68,6 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
                 <TechStack tools={project.technologies} />
               </details>
             </section>
-            <section className="detail-section" aria-labelledby="features-title">
-              <h2 id="features-title">{t("Réalisations", "Implementation")}</h2>
-              <ul className="feature-list">{project.features.map((feature) => <li key={feature[1]}>{tr(locale, feature)}</li>)}</ul>
-            </section>
             <section className="detail-section" aria-labelledby="deployment-title">
               <h2 id="deployment-title">{t("Déploiement", "Deployment")}</h2>
               <p>{tr(locale, project.deployment)}</p>
@@ -76,7 +76,7 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
               <h2 id="validation-title">{t("Tests & validations", "Tests & validation")}</h2>
               <p>{tr(locale, project.validation)}</p>
               <div className="actions">
-                {project.evidence && <a className="text-link" href={project.evidence}>{t("Exécution de référence", "Reference run")}<ArrowUpRight aria-hidden="true" /></a>}
+                {project.evidence && <a className="text-link" href={project.evidence}>{t("Voir les résultats des tests", "View test results")}<ArrowUpRight aria-hidden="true" /></a>}
                 <a className="text-link" href={`${project.repository}/actions`}>{t("Consulter GitHub Actions", "Browse GitHub Actions")}<ArrowUpRight aria-hidden="true" /></a>
               </div>
             </section>

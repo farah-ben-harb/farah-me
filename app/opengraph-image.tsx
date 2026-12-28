@@ -15,8 +15,8 @@ export default function OpenGraphImage() {
       <div
         style={{
           alignItems: "center",
-          background: "linear-gradient(135deg, #f3e8d6 0%, #fffaf0 65%, #f4e6d3 100%)",
-          color: "#2c2523",
+          background: "linear-gradient(135deg, #f1f5fa 0%, #ffffff 65%, #e9eff8 100%)",
+          color: "#11243e",
           display: "flex",
           flexDirection: "column",
           height: "100%",
@@ -27,8 +27,8 @@ export default function OpenGraphImage() {
       >
         <div
           style={{
-            borderBottom: "2px solid #ddd3c4",
-            color: "#b83a24",
+            borderBottom: "2px solid #dce2ec",
+            color: "#2053c6",
             display: "flex",
             fontFamily: "sans-serif",
             fontSize: 32,
@@ -63,7 +63,7 @@ export default function OpenGraphImage() {
           </div>
           <div
             style={{
-            color: "#655651",
+              color: "#4c5c71",
               display: "flex",
               fontFamily: "sans-serif",
               fontSize: 34,

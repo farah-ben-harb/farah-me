@@ -7,65 +7,53 @@ type Text = readonly [string, string];
 type Entry = {
   slug: string;
   title?: Text;
-  summary?: Text;
   companion?: { slug: string; label: Text };
 };
-type Category = { id: string; title: Text; navigation: Text; entries: readonly Entry[]; compact?: boolean };
+type Category = { id: string; title: Text; entries: readonly Entry[]; compact?: boolean };
 
 const categories: readonly Category[] = [
   {
-    id: "featured-projects", title: ["Projets phares", "Featured projects"],
-    navigation: ["Projets phares", "Featured projects"],
+    id: "featured-projects", title: ["IA & MLOps", "AI & MLOps"],
     entries: [
+      { slug: "footballmatch-ai-platform-mlops" },
       {
         slug: "devorecruiter",
         companion: { slug: "devorecruiter-gitops", label: ["Déploiement GitOps", "GitOps deployment"] },
       },
       { slug: "crm-intelligence-mlops" },
-      { slug: "footballmatch-ai-platform-mlops" },
-      {
-        slug: "gitops-delivery-platform",
-        summary: ["Déployer une API de gestion d’incidents sur Kubernetes avec Argo CD.", "Deploy an incident management API on Kubernetes with Argo CD."],
-      },
-      {
-        slug: "k8s-cluster-automation", title: ["OpenStack & Kubernetes", "OpenStack & Kubernetes"],
-        summary: ["Configurer un cluster Kubernetes sur OpenStack avec Ansible.", "Set up a Kubernetes cluster on OpenStack with Ansible."],
-        companion: { slug: "openstack-heat-infrastructure", label: ["Infrastructure du cloud privé", "Private cloud infrastructure"] },
-      },
-      {
-        slug: "kubernetes-anomaly-detection-openstack",
-        summary: ["Repérer les pods Kubernetes qui consomment trop de ressources ou redémarrent anormalement.", "Identify Kubernetes pods with unusual resource use or restart patterns."],
-      },
+      { slug: "kubernetes-anomaly-detection-openstack" },
     ],
   },
   {
-    id: "delivery-projects", title: ["Pipelines CI/CD", "CI/CD pipelines"],
-    navigation: ["CI/CD", "CI/CD"],
+    id: "delivery-projects", title: ["Cloud & DevSecOps", "Cloud & DevSecOps"],
     entries: [
+      {
+        slug: "k8s-cluster-automation", title: ["OpenStack & Kubernetes", "OpenStack & Kubernetes"],
+        companion: { slug: "openstack-heat-infrastructure", label: ["Infrastructure du cloud privé", "Private cloud infrastructure"] },
+      },
       { slug: "devsecops-incident-platform" },
+      { slug: "gitops-delivery-platform" },
       { slug: "flask-azure-devops-pipeline" },
     ],
   },
   {
-    id: "application-projects", title: ["Applications & microservices", "Applications & microservices"],
-    navigation: ["Applications", "Applications"],
+    id: "application-projects", title: ["Applications web", "Web applications"],
     entries: [
       {
         slug: "alif-app",
-        companion: { slug: "Alif.tn-App-k8s", label: ["Déploiement Kubernetes associé", "Companion Kubernetes deployment"] },
+        companion: { slug: "Alif.tn-App-k8s", label: ["Déploiement Kubernetes", "Kubernetes deployment"] },
       },
+      { slug: "CampusIdeas-SPA" },
+      { slug: "wefarm-smart-agriculture-platform" },
     ],
   },
   {
     id: "other-projects", title: ["Autres projets", "Other projects"],
-    navigation: ["Autres projets", "Other projects"],
     compact: true,
     entries: [
       { slug: "Application-Airport-Management" },
-      { slug: "wefarm-smart-agriculture-platform" },
       { slug: "SmartFarm-Desktop-Application" },
       { slug: "QuantumEscape-Game-2D-SDL" },
-      { slug: "CampusIdeas-SPA" },
       { slug: "CryptoCurrency-Project" },
     ],
   },
@@ -83,7 +71,7 @@ export function ProjectCollection({ locale }: { locale: Locale }) {
     <div className="project-collection" id="selected-projects">
       <nav className="collection-nav" aria-label={t("Parcourir les projets par catégorie", "Browse projects by category")}>
         {categories.map((category) => (
-          <a key={category.id} href={`#${category.id}`}><strong>{tr(locale, category.navigation)}</strong></a>
+          <a key={category.id} href={`#${category.id}`}><strong>{tr(locale, category.title)}</strong></a>
         ))}
       </nav>
       {categories.map((category) => (
@@ -100,7 +88,7 @@ export function ProjectCollection({ locale }: { locale: Locale }) {
                       {entry.title ? tr(locale, entry.title) : detail.name}<ArrowUpRight aria-hidden="true" />
                     </Link>
                   </h3>
-                  <p className="collection-summary">{tr(locale, entry.summary ?? detail.description)}</p>
+                  <p className="collection-summary">{tr(locale, detail.description)}</p>
                   {detail.liveDemo && <a className="text-link collection-demo" href={detail.liveDemo}>
                     {t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" />
                   </a>}
