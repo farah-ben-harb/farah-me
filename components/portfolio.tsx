@@ -14,7 +14,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
     sameAs: [siteConfig.github, siteConfig.linkedin],
   };
 
-  return <div className="shell" id="top">
+  return <div className="shell home-shell" id="top">
     <a className="skip-link" href="#content">{t("Aller au contenu", "Skip to content")}</a>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
     <SiteHeader locale={locale} current="home" />
@@ -22,7 +22,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
       <header className="home-intro">
         <h1>Cloud, DevSecOps & MLOps</h1>
         <p>{t(
-          "Élève-ingénieure à ESPRIT, j’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes.",
+          "Je suis élève-ingénieure à ESPRIT. J’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes.",
           "I’m an engineering student at ESPRIT. I automate the deployment of applications and AI models on Kubernetes.",
         )}</p>
       </header>
