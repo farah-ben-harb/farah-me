@@ -63,8 +63,8 @@ for (const locale of ["fr", "en"]) {
   for (const text of expectedEducation) assert.ok(education.includes(text), `${locale}: education includes ${text}`);
   const hero = home.split('class="hero-copy"')[1]?.split('</section>')[0] ?? "";
   const contact = hero.split('class="hero-contact" id="contact"')[1]?.split('</aside>')[0] ?? "";
-  assert.ok(contact.includes('aria-labelledby="contact-title"'), `${locale}: named contact card in the hero`);
-  assert.ok(contact.includes(locale === "fr" ? 'Échangeons.' : 'Let’s talk.'), `${locale}: localized invitation`);
+  assert.ok(contact.includes('aria-label="Contact"'), `${locale}: named contact section in the hero`);
+  assert.ok(contact.includes("Rouen, France"), `${locale}: location is visible in the contact section`);
   assert.ok(contact.includes(locale === "fr" ? 'Stage de fin d’études · 6 mois dès mars 2027' : 'Final-year internship · 6 months from March 2027'), `${locale}: internship availability`);
   for (const href of ['mailto:benharbfarah85@gmail.com', 'tel:+33775691867', 'https://www.linkedin.com/in/farah-ben-harb-b26845313/', 'https://github.com/farah-ben-harb']) {
     assert.equal([...contact.matchAll(new RegExp(`href="${href.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`, 'g'))].length, 1, `${locale}: one contact link for ${href}`);
@@ -73,7 +73,7 @@ for (const locale of ["fr", "en"]) {
   assert.ok(!contact.includes('<form'), `${locale}: no nonfunctional contact form`);
   assert.ok(!home.includes('<section class="section contact"'), `${locale}: no footer contact section`);
   const resume = `/resumes/farah-ben-harb-cloud-engineering-${locale}.pdf`;
-  assert.ok(hero.includes(`class="action action-outline hero-contact-link" href="${prefix}/profile"`), `${locale}: direct profile shortcut`);
+  assert.ok(home.includes(`href="${prefix}/profile"`), `${locale}: direct profile shortcut`);
   const resumeLink = hero.match(/<a\b[^>]*class="icon-link resume-link"[^>]*>/)?.[0] ?? "";
   for (const attribute of [`href="${resume}"`, `hrefLang="${locale}"`, 'target="_blank"', 'rel="noopener noreferrer"', 'aria-label=', 'title=']) {
     assert.ok(resumeLink.includes(attribute), `${locale}: hero CV icon has ${attribute}`);

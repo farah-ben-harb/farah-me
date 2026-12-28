@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight, GitBranch } from "@phosphor-icons/react/dist/ssr";
-import { TechStack } from "./tech-stack";
 import { findCaseStudy, projectPath } from "@/lib/project-details";
 import { tr, type Locale } from "@/lib/portfolio-copy";
 
@@ -9,54 +8,47 @@ type Entry = {
   slug: string;
   title?: Text;
   summary?: Text;
-  tools?: readonly string[];
-  focus?: Text;
   companion?: { slug: string; label: Text };
 };
-type Category = { id: string; title: Text; navigation: Text; description: Text; entries: readonly Entry[]; featured?: boolean; compact?: boolean };
+type Category = { id: string; title: Text; navigation: Text; entries: readonly Entry[]; compact?: boolean };
 
 const categories: readonly Category[] = [
   {
     id: "featured-projects", title: ["Projets phares", "Featured projects"],
     navigation: ["Projets phares", "Featured projects"],
-    description: ["De la livraison d’applications à la supervision de clusters Kubernetes.", "From application delivery to Kubernetes monitoring."],
-    featured: true,
     entries: [
       {
         slug: "devorecruiter",
-        focus: ["Cloud · DevSecOps", "Cloud · DevSecOps"],
-        tools: ["Azure", "K3s", "GitHub Actions", "MCP"],
-        companion: { slug: "devorecruiter-gitops", label: ["Configuration GitOps", "GitOps configuration"] },
+        companion: { slug: "devorecruiter-gitops", label: ["Déploiement GitOps", "GitOps deployment"] },
       },
+      { slug: "crm-intelligence-mlops" },
+      { slug: "footballmatch-ai-platform-mlops" },
       {
-        slug: "crm-intelligence-mlops",
-        focus: ["MLOps · AWS", "MLOps · AWS"],
-        tools: ["Kubeflow Pipelines", "MLflow", "AWS", "Terraform"],
+        slug: "gitops-delivery-platform",
+        summary: ["Déployer une API de gestion d’incidents sur Kubernetes avec Argo CD.", "Deploy an incident management API on Kubernetes with Argo CD."],
       },
-      { slug: "footballmatch-ai-platform-mlops", focus: ["MLOps · Plateforme IA", "MLOps · AI platform"], tools: ["FastAPI", "YOLO11", "MLflow", "K3s"] },
-      { slug: "gitops-delivery-platform", focus: ["GitOps", "GitOps"], tools: ["Kubernetes", "Kustomize", "Argo CD", "Grafana"] },
       {
         slug: "k8s-cluster-automation", title: ["OpenStack & Kubernetes", "OpenStack & Kubernetes"],
-        summary: ["Infrastructure OpenStack définie avec Heat. Configuration du cluster Kubernetes avec Ansible et kubeadm.", "OpenStack infrastructure defined with Heat. Kubernetes cluster setup with Ansible and kubeadm."],
-        tools: ["OpenStack", "Heat", "Ansible", "Kubernetes"],
+        summary: ["Configurer un cluster Kubernetes sur OpenStack avec Ansible.", "Set up a Kubernetes cluster on OpenStack with Ansible."],
         companion: { slug: "openstack-heat-infrastructure", label: ["Infrastructure du cloud privé", "Private cloud infrastructure"] },
       },
-      { slug: "kubernetes-anomaly-detection-openstack", focus: ["SRE · Observabilité", "SRE · Observability"] },
+      {
+        slug: "kubernetes-anomaly-detection-openstack",
+        summary: ["Repérer les pods Kubernetes qui consomment trop de ressources ou redémarrent anormalement.", "Identify Kubernetes pods with unusual resource use or restart patterns."],
+      },
     ],
   },
   {
     id: "delivery-projects", title: ["Pipelines CI/CD", "CI/CD pipelines"],
     navigation: ["CI/CD", "CI/CD"],
-    description: ["Contrôles de sécurité avec Jenkins et livraison d’une application Flask sur Azure.", "Security checks with Jenkins and delivery of a Flask application to Azure."],
     entries: [
-      { slug: "devsecops-incident-platform", focus: ["DevSecOps", "DevSecOps"], tools: ["FastAPI", "PostgreSQL", "Docker", "Jenkins"] },
-      { slug: "flask-azure-devops-pipeline", focus: ["CI/CD · Infrastructure as Code", "CI/CD · Infrastructure as Code"], tools: ["Flask", "Terraform", "Azure", "GitHub Actions"] },
+      { slug: "devsecops-incident-platform" },
+      { slug: "flask-azure-devops-pipeline" },
     ],
   },
   {
     id: "application-projects", title: ["Applications & microservices", "Applications & microservices"],
     navigation: ["Applications", "Applications"],
-    description: ["Application web et déploiement Kubernetes associés.", "Web application and its Kubernetes deployment."],
     entries: [
       {
         slug: "alif-app",
@@ -67,7 +59,6 @@ const categories: readonly Category[] = [
   {
     id: "other-projects", title: ["Autres projets", "Other projects"],
     navigation: ["Autres projets", "Other projects"],
-    description: ["Applications web et desktop, jeu et analyse de données.", "Web and desktop applications, a game, and data analysis."],
     compact: true,
     entries: [
       { slug: "Application-Airport-Management" },
@@ -97,27 +88,25 @@ export function ProjectCollection({ locale }: { locale: Locale }) {
       </nav>
       {categories.map((category) => (
         <section className="collection-section" key={category.id} id={category.id} aria-labelledby={`${category.id}-title`}>
-          <div className="collection-heading">
-            <div><h3 id={`${category.id}-title`}>{tr(locale, category.title)}</h3></div>
-            <p>{tr(locale, category.description)}</p>
-          </div>
-          <ul className={`category-grid${category.featured ? " category-grid-featured" : category.compact ? " category-grid-compact" : category.entries.length === 3 ? " category-grid-three" : category.entries.length === 1 ? " category-grid-single" : ""}`}>
+          <h2 id={`${category.id}-title`}>{tr(locale, category.title)}</h2>
+          <ul className={category.compact ? "category-grid category-grid-compact" : "category-grid"}>
             {category.entries.map((entry) => {
               const detail = project(entry.slug);
-              const companion = entry.companion ? project(entry.companion.slug) : null;
               return (
-                <li className={`collection-card${entry.title ? " collection-card-highlight" : ""}`} key={entry.slug} id={entry.slug}>
+                <li className="collection-card" key={entry.slug} id={entry.slug}>
                   {entry.slug === "crm-intelligence-mlops" && <span id="ai-projects" />}
-                  {entry.focus && <p className="project-focus-label">{tr(locale, entry.focus)}</p>}
-                  <h4><Link className="project-details-link" href={projectPath(locale, entry.slug)} prefetch={false}>{entry.title ? tr(locale, entry.title) : detail.name}<ArrowUpRight aria-hidden="true" /></Link></h4>
+                  <h3>
+                    <Link className="project-details-link" href={projectPath(locale, entry.slug)} prefetch={false}>
+                      {entry.title ? tr(locale, entry.title) : detail.name}<ArrowUpRight aria-hidden="true" />
+                    </Link>
+                  </h3>
                   <p className="collection-summary">{tr(locale, entry.summary ?? detail.description)}</p>
-                  <TechStack tools={entry.tools ?? detail.technologies.slice(0, 4)} />
                   {detail.liveDemo && <a className="text-link collection-demo" href={detail.liveDemo}>
                     {t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" />
                   </a>}
-                  {companion && entry.companion && <div className="collection-links">
-                    <Link className="companion-link" id={companion.slug} href={projectPath(locale, companion.slug)} prefetch={false}>
-                      <GitBranch aria-hidden="true" /><span><small>{tr(locale, entry.companion.label)}</small><strong>{companion.name}</strong></span><ArrowUpRight aria-hidden="true" />
+                  {entry.companion && <div className="collection-links">
+                    <Link className="companion-link" id={entry.companion.slug} href={projectPath(locale, entry.companion.slug)} prefetch={false}>
+                      <GitBranch aria-hidden="true" />{tr(locale, entry.companion.label)}<ArrowUpRight aria-hidden="true" />
                     </Link>
                   </div>}
                 </li>

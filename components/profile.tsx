@@ -16,7 +16,6 @@ export function Profile({ locale }: { locale: Locale }) {
       <main id="content">
         <header className="page-intro">
           <h1>{t("Mon parcours", "My background")}</h1>
-          <p>{t("De la supervision des réseaux télécoms à l’automatisation de plateformes cloud.", "From telecom network operations to cloud platform automation.")}</p>
           <nav className="page-jump-links" aria-label={t("Sections du parcours", "Profile sections")}>
             <a href="#experience">{t("Expérience", "Experience")}</a><a href="#skills">{t("Compétences", "Skills")}</a><a href="#education">{t("Formation", "Education")}</a><a href="#certifications">{t("Certifications", "Credentials")}</a>
           </nav>
@@ -26,13 +25,16 @@ export function Profile({ locale }: { locale: Locale }) {
           <div className="timeline experience-list">
             {experience.map((item) => <article key={item.company}>
               <p className="eyebrow">{tr(locale, item.period)}</p><h3>{item.company}</h3><p className="role">{tr(locale, item.role)}</p>
-              <p className="experience-summary">{tr(locale, item.summary)}</p><TechStack tools={item.tools} />
+              <p className="experience-summary">{tr(locale, item.summary)}</p>
+              <details className="project-tools">
+                <summary>{t("Technologies utilisées", "Technologies used")}</summary>
+                <TechStack tools={item.tools} />
+              </details>
             </article>)}
           </div>
         </section>
         <section className="section" id="skills">
           <div className="section-title"><h2>{t("Compétences", "Skills")}</h2></div>
-          <p className="skills-intro">{t("Outils utilisés dans mes projets et mes stages. Ouvrez un domaine pour voir les technologies et les réalisations associées.", "Tools used in my projects and internships. Open a domain to see its technologies and related work.")}</p>
           <div className="skills-grid">
             {skillGroups.map((group) => <details className="skills-card" key={group.id} data-skill-group={group.id}>
               <summary><span>{tr(locale, group.title)}</span><span aria-hidden="true">+</span></summary>
