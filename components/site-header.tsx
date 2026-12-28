@@ -13,10 +13,13 @@ export function SiteHeader({ locale, current }: { locale: Locale; current: "home
 
   return (
     <header className="site-header">
-      <Link className="wordmark" href={`${prefix}/`}><span aria-hidden="true">✳</span> Farah Ben Harb</Link>
+      <Link className="wordmark" href={`${prefix}/`}>Farah Ben Harb</Link>
       <nav className="nav-links" aria-label={tr(locale, ["Navigation principale", "Main navigation"])}>
         {current !== "home" && <Link href={`${prefix}/`}>{tr(locale, ["Accueil", "Home"])}</Link>}
-        {links.map(({ id, href, label }) => <Link key={href} href={href} aria-current={id === current ? "page" : undefined}>{label}</Link>)}
+        {links.map(({ id, href, label }) => (
+          current === "home" && id === "projects" ? null :
+            <Link key={href} href={href} aria-current={id === current ? "page" : undefined}>{label}</Link>
+        ))}
         <a className="resume-link" id="resumes" href={`/resumes/farah-ben-harb-cloud-engineering-${locale}.pdf`}
           hrefLang={locale} type="application/pdf" target="_blank" rel="noopener noreferrer"
           aria-label={tr(locale, ["Ouvrir mon CV Cloud (PDF, nouvel onglet)", "Open my Cloud resume (PDF, new tab)"])}>
