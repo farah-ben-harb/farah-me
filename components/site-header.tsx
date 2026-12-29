@@ -6,7 +6,7 @@ export function SiteHeader({ locale, current }: { locale: Locale; current: "home
   const prefix = locale === "fr" ? "" : "/en";
   const localized = (language: Locale) => `${language === "fr" ? "" : "/en"}${current === "home" ? "/" : `/${current}`}`;
   const links = [
-    { id: "projects", href: `${prefix}/projects`, label: tr(locale, ["Projets", "Projects"]) },
+    { id: "projects", href: current === "home" ? "#projects" : `${prefix}/projects`, label: tr(locale, ["Projets", "Projects"]) },
     { id: "profile", href: `${prefix}/profile`, label: tr(locale, ["Parcours", "Profile"]) },
     { id: "contact", href: `${prefix}/#contact`, label: "Contact" },
   ];
