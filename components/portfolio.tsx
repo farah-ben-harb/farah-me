@@ -1,7 +1,7 @@
 import {
   EnvelopeSimple, GithubLogo, LinkedinLogo, Phone,
 } from "@phosphor-icons/react/dist/ssr";
-import { FeaturedProjects } from "./featured-projects";
+import { ProjectCollection } from "./project-collection";
 import { SiteHeader } from "./site-header";
 import { tr, type Locale } from "@/lib/portfolio-copy";
 import { siteConfig } from "@/lib/site";
@@ -26,7 +26,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
           "I’m an engineering student at ESPRIT. I automate the deployment of applications and AI models on Kubernetes.",
         )}</p>
       </header>
-      <FeaturedProjects locale={locale} />
+      <ProjectCollection locale={locale} home />
     </main>
     <footer className="footer contact" id="contact" aria-label="Contact">
       <p>© 2026 Farah Ben Harb</p>

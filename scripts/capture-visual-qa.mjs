@@ -44,10 +44,10 @@ async function capture(spec) {
     await sleep(1400);
     await send("Runtime.evaluate", { expression: "document.fonts.ready", awaitPromise: true });
     if (spec.selector) { await evaluate(`document.querySelector(${JSON.stringify(spec.selector)}).scrollIntoView({block:'start'})`); await sleep(500); }
-    const metrics = JSON.parse(await evaluate(`JSON.stringify({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,missingAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash),homeProjects:document.querySelectorAll('.home-project-list > li').length,catalogCards:document.querySelectorAll('.collection-card').length,catalogGroups:document.querySelectorAll('.collection-section').length,skillGroups:document.querySelectorAll('.skills-card').length,experienceCards:document.querySelectorAll('#experience article').length,educationCards:document.querySelectorAll('#education li').length,contactVisible:!!document.querySelector('#contact'),cvCount:document.querySelectorAll('a[href$=".pdf"]').length})`));
+    const metrics = JSON.parse(await evaluate(`JSON.stringify({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,missingAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash),homeProjects:document.querySelectorAll('.home-collection .project-details-link, .home-collection .companion-link, .hero .action-primary').length,catalogCards:document.querySelectorAll('.collection-card').length,catalogGroups:document.querySelectorAll('.collection-section').length,skillGroups:document.querySelectorAll('.skills-card').length,experienceCards:document.querySelectorAll('#experience article').length,educationCards:document.querySelectorAll('#education li').length,contactVisible:!!document.querySelector('#contact'),cvCount:document.querySelectorAll('a[href$=".pdf"]').length})`));
     const locale = spec.route.startsWith("/en") ? "en" : "fr";
     if (metrics.width !== spec.width || metrics.scrollWidth > spec.width || metrics.lang !== locale || metrics.h1 !== 1 || metrics.missingAnchors.length) throw new Error(`${spec.name}: layout or accessibility failure ${JSON.stringify(metrics)}`);
-    if (spec.name.startsWith("home") && (metrics.homeProjects !== 3 || metrics.catalogCards !== 0 || metrics.skillGroups !== 0 || !metrics.contactVisible || metrics.cvCount !== 1)) throw new Error(`${spec.name}: home is not focused ${JSON.stringify(metrics)}`);
+    if (spec.name.startsWith("home") && (metrics.homeProjects !== 18 || metrics.catalogGroups !== 4 || metrics.skillGroups !== 0 || !metrics.contactVisible || metrics.cvCount !== 1)) throw new Error(`${spec.name}: home is not focused ${JSON.stringify(metrics)}`);
     if (spec.name.startsWith("catalog") && (metrics.catalogCards !== 15 || metrics.catalogGroups !== 4 || metrics.skillGroups !== 0)) throw new Error(`${spec.name}: catalog mismatch ${JSON.stringify(metrics)}`);
     if (spec.name.startsWith("profile") && (metrics.skillGroups !== 9 || metrics.experienceCards !== 3 || metrics.educationCards !== 4 || metrics.catalogCards !== 0)) throw new Error(`${spec.name}: profile mismatch ${JSON.stringify(metrics)}`);
     const screenshot = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
@@ -60,13 +60,15 @@ async function capture(spec) {
         return pitch.clientHeight > 0 && pitch.querySelectorAll(".player").length === 8
           && document.querySelector(".hero .action-primary").pathname === "${prefix}/projects/footballmatch-ai-platform-mlops"
           && document.querySelector(".hero .demo-link").href.endsWith("/docs")
-          && document.querySelector(".home-heading .text-link").pathname === "${prefix}/projects";
+          && document.querySelector(".nav-links a[href='#projects']") !== null;
       })()`);
       if (!valid) throw new Error(`${spec.name}: incomplete FootballMatch showcase`);
     }
     if (spec.name === "home-desktop") {
-      await evaluate('document.querySelector(".home-heading .text-link").click()'); await sleep(1000);
-      if (!(await evaluate('location.pathname === "/projects" && document.querySelectorAll(".collection-card").length === 15'))) throw new Error("Home to catalog navigation failed");
+      await evaluate('document.querySelector(".collection-nav a[href=\'#delivery-projects\']").click()'); await sleep(1000);
+      if (!(await evaluate('location.hash === "#delivery-projects" && document.querySelector("#delivery-projects").getBoundingClientRect().top < 160'))) throw new Error("Home category navigation failed");
+      await evaluate('document.querySelector("#k8s-cluster-automation .project-details-link").click()'); await sleep(1000);
+      if (!(await evaluate('location.pathname === "/projects/k8s-cluster-automation"'))) throw new Error("Home to project navigation failed");
     }
     if (spec.name === "catalog-desktop") {
       await evaluate('document.querySelector("#k8s-cluster-automation .project-details-link").click()'); await sleep(1000);

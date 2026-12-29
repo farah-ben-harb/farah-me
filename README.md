@@ -6,10 +6,10 @@ Production: [farah-me.vercel.app](https://farah-me.vercel.app)
 
 ## What This Portfolio Shows
 
-- Concise bilingual home pages at `/` and `/en`, with a short introduction, a FootballMatch showcase, a live API link and three additional projects
+- Concise bilingual home pages at `/` and `/en`, with a short introduction, a FootballMatch showcase, a live API link and direct access to all 18 case studies in four categories
 - Dedicated FR/EN project catalogs at `/projects` and `/en/projects`, grouped by AI and MLOps, Cloud and DevSecOps, web applications and other projects
 - Dedicated FR/EN profile pages at `/profile` and `/en/profile`, separating experience, expandable skills, education and credentials
-- Fifteen project cards keep all 18 repository case studies accessible. OpenStack Heat and Kubernetes Cluster Automation share one card with explicit infrastructure/cluster links and reciprocal links between their detail pages. DevoRecruiter and Alif retain their deployment repositories as companion links.
+- Fifteen main projects and three companion links keep all 18 repository case studies accessible. OpenStack Heat and Kubernetes Cluster Automation share one card with explicit infrastructure/cluster links and reciprocal links between their detail pages. DevoRecruiter and Alif retain their deployment repositories as companion links.
 - Dedicated FR/EN project pages focused on architecture, implementation, environments, evidence and related repositories, without scope or limitations panels
 - professional experience at Devoteam, Ooredoo, and Tunisie Telecom, each with its own verified tool stack
 - separate education chronology (ESIGELEC, ESPRIT preparatory and engineering cycles, and the 2022 scientific baccalaureate) and technical skills section on the profile page
