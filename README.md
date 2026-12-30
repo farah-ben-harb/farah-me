@@ -10,7 +10,7 @@ Production: [farah-me.vercel.app](https://farah-me.vercel.app)
 - Dedicated FR/EN project catalogs at `/projects` and `/en/projects`, grouped by AI and MLOps, Cloud and DevSecOps, web applications and other projects
 - Dedicated FR/EN profile pages at `/profile` and `/en/profile`, separating experience, expandable skills, education and credentials
 - Fifteen main projects and three companion links keep all 18 repository case studies accessible. OpenStack Heat and Kubernetes Cluster Automation share one card with explicit infrastructure/cluster links and reciprocal links between their detail pages. DevoRecruiter and Alif retain their deployment repositories as companion links.
-- Dedicated FR/EN project pages focused on architecture, implementation, environments, evidence and related repositories, without scope or limitations panels
+- Dedicated FR/EN project pages with a video or screenshots, architecture diagrams, visible technology stacks, implementation details and related repositories
 - professional experience at Devoteam, Ooredoo, and Tunisie Telecom, each with its own verified tool stack
 - separate education chronology (ESIGELEC, ESPRIT preparatory and engineering cycles, and the 2022 scientific baccalaureate) and technical skills section on the profile page
 - Nine skills categories covering project and internship technologies, with links to supporting case studies; inventory and scope are documented in `SKILLS_EVIDENCE.md` and maintained in `lib/skills.ts`

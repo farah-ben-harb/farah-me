@@ -12,11 +12,6 @@ export type Project = {
   status: string;
   liveDemo?: string;
   demoLabel?: string;
-  media?: {
-    src: string;
-    alt: string;
-    caption: string;
-  };
 };
 
 const github = "https://github.com/farah-ben-harb";
@@ -330,11 +325,6 @@ export const projects: Project[] = [
       "Automated application test and build evidence is currently missing.",
     ],
     status: "Implemented; no verified deployment",
-    media: {
-      src: "/project-media/alif-donations.webp",
-      alt: "Colourful donations visual from the Alif application repository",
-      caption: "Repository media for the donations module; not a live-deployment screenshot.",
-    },
   },
   {
     name: "Alif Kubernetes Manifests",
@@ -365,13 +355,13 @@ export const otherProjects = [
   {
     name: "Airport Management System",
     repository: `${github}/Application-Airport-Management`,
-    stack: "C# · .NET · n-tier architecture",
+    stack: "C# · .NET · LINQ · Entity Framework Core",
     summary: "Layered airport operations project covering flights, passengers, resources, services, and persistence.",
   },
   {
     name: "WeFarm Smart Agriculture",
     repository: `${github}/wefarm-smart-agriculture-platform`,
-    stack: "Java · web modules · AI/prediction",
+    stack: "Java · JavaFX · MySQL",
     summary: "Agricultural management platform for land, events, jobs, products, equipment, and stakeholder workflows.",
   },
   {
@@ -389,13 +379,13 @@ export const otherProjects = [
   {
     name: "Cryptocurrency Analysis",
     repository: `${github}/CryptoCurrency-Project`,
-    stack: "Python · Jupyter · machine learning",
+    stack: "Python · Jupyter · scikit-learn · XGBoost · CatBoost",
     summary: "Notebook workflow for market exploration, direction classification, price prediction, and model comparison.",
   },
   {
     name: "Campus Ideas SPA",
     repository: `${github}/CampusIdeas-SPA`,
-    stack: "Angular 18 · TypeScript · Bootstrap",
+    stack: "Angular 18 · TypeScript · Bootstrap · JSON Server",
     summary: "Modular SPA for campus suggestions with reactive forms, lazy routing, CRUD, filtering, and REST/JSON Server support.",
   },
 ] as const;

@@ -23,8 +23,8 @@ export const skillGroups = [
   },
   {
     id: "languages", title: ["Langages, desktop & IoT", "Languages, desktop & IoT"],
-    tools: ["Python", "Java", "C", "C++", "C#", "TypeScript", "JavaScript", "YAML", "SQL", "Qt", "SDL", "Arduino", "Bash"],
-    projects: ["SmartFarm-Desktop-Application", "QuantumEscape-Game-2D-SDL", "Application-Airport-Management"],
+    tools: ["Python", "Java", "C", "C++", "C#", "TypeScript", "JavaScript", "YAML", "SQL", "Qt", "JavaFX", "SDL", "Arduino", "Bash"],
+    projects: ["SmartFarm-Desktop-Application", "QuantumEscape-Game-2D-SDL", "Application-Airport-Management", "wefarm-smart-agriculture-platform"],
   },
   {
     id: "applications", title: ["Web & services applicatifs", "Web & application services"],
@@ -33,13 +33,13 @@ export const skillGroups = [
   },
   {
     id: "data", title: ["Données & persistance", "Data & persistence"],
-    tools: ["PostgreSQL", "MySQL", "SQLite", "SQLAlchemy", "pgvector", "ChromaDB", "JSON Server"],
-    projects: ["devorecruiter", "footballmatch-ai-platform-mlops", "CampusIdeas-SPA"],
+    tools: ["PostgreSQL", "MySQL", "SQLite", "SQLAlchemy", "LINQ", "Entity Framework Core", "pgvector", "ChromaDB", "JSON Server"],
+    projects: ["devorecruiter", "footballmatch-ai-platform-mlops", "CampusIdeas-SPA", "Application-Airport-Management"],
   },
   {
     id: "ml", title: ["Machine learning & vision", "Machine learning & vision"],
-    tools: ["scikit-learn", "YOLO11", "ByteTrack", "OpenCV", "K-Means", "Isolation Forest", "TF-IDF", "Régression logistique", "PyTorch"],
-    projects: ["footballmatch-ai-platform-mlops", "crm-intelligence-mlops", "kubernetes-anomaly-detection-openstack"],
+    tools: ["scikit-learn", "CatBoost", "XGBoost", "YOLO11", "ByteTrack", "OpenCV", "K-Means", "Isolation Forest", "TF-IDF", "Régression logistique", "PyTorch"],
+    projects: ["footballmatch-ai-platform-mlops", "crm-intelligence-mlops", "kubernetes-anomaly-detection-openstack", "CryptoCurrency-Project"],
   },
   {
     id: "ai-platforms", title: ["MLOps, RAG & automatisation", "MLOps, RAG & automation"],
