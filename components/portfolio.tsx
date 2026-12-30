@@ -20,10 +20,12 @@ export function Portfolio({ locale }: { locale: Locale }) {
     <SiteHeader locale={locale} current="home" />
     <main id="content">
       <header className="home-intro">
-        <h1>Cloud, DevSecOps & MLOps</h1>
-        <p>{t(
-          "Je suis élève-ingénieure à ESPRIT. J’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes.",
-          "I’m an engineering student at ESPRIT. I automate the deployment of applications and AI models on Kubernetes.",
+        <p className="home-role">{t("Élève-ingénieure à ESPRIT", "Engineering student at ESPRIT")}</p>
+        <h1>{siteConfig.name}</h1>
+        <p className="home-specialty">Cloud, DevSecOps & MLOps</p>
+        <p className="home-summary">{t(
+          "J’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes.",
+          "I automate the deployment of applications and AI models on Kubernetes.",
         )}</p>
       </header>
       <ProjectCollection locale={locale} home />

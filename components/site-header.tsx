@@ -13,7 +13,9 @@ export function SiteHeader({ locale, current }: { locale: Locale; current: "home
 
   return (
     <header className="site-header">
-      <Link className="wordmark" href={`${prefix}/`}>Farah Ben Harb</Link>
+      <Link className="wordmark" href={`${prefix}/`} aria-label="Farah Ben Harb">
+        {current === "home" ? "FBH" : "Farah Ben Harb"}
+      </Link>
       <nav className="nav-links" aria-label={tr(locale, ["Navigation principale", "Main navigation"])}>
         {current !== "home" && <Link href={`${prefix}/`}>{tr(locale, ["Accueil", "Home"])}</Link>}
         {links.map(({ id, href, label }) => (

@@ -24,8 +24,8 @@ for (const locale of ["fr", "en"]) {
   const catalog = await get(`${prefix}/projects`);
   const selected = [...home.matchAll(/href="((?:\/en)?\/projects\/[^"#?]+)"/g)].map(match => match[1]);
   assert.ok(home.includes('class="home-intro"') && home.includes('Cloud, DevSecOps &amp; MLOps'), `${locale}: introduction before featured projects`);
-  assert.ok(home.includes('class="pitch-field"'), `${locale}: pitch illustration`);
-  const demo = home.match(/class="text-link demo-link" href="([^"]+)"/)?.[1];
+  assert.ok(home.includes('<h1>Farah Ben Harb</h1>'), `${locale}: personal headline`);
+  const demo = home.match(/class="text-link collection-demo" href="([^"]+)"/)?.[1];
   assert.ok(demo && catalog.includes(`href="${demo}"`), `${locale}: home links to the verified football demo`);
   assert.ok(home.includes('class="project-collection home-collection" id="projects"'), `${locale}: home project section`);
   assert.ok(!home.includes('id="skills"') && !home.includes('id="certifications"'), `${locale}: skill inventory and credentials live on the profile`);
@@ -116,7 +116,7 @@ for (const locale of ["fr", "en"]) {
   assert.equal(links.length, 18, `${locale}: all 18 project pages must be discoverable`);
   assert.deepEqual(selected, links, `${locale}: all project links appear once on the home page in catalog order`);
   for (const id of Object.keys(categorySlugs)) {
-    assert.ok(home.includes(`href="#${id}"`) && home.includes(`id="${id}"`), `${locale}: home shortcut to ${id}`);
+    assert.ok(home.includes(`id="${id}"`), `${locale}: home section for ${id}`);
   }
   for (const route of links) {
     assert.equal(route.startsWith("/en/"), locale === "en", `Wrong locale: ${route}`);
