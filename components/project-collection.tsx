@@ -1,15 +1,12 @@
 import Link from "next/link";
-import { ArrowDown, ArrowUpRight, Brain, Cloud, GitBranch, Globe, SquaresFour } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, Brain, Cloud, GitBranch, Globe, SquaresFour } from "@phosphor-icons/react/dist/ssr";
 import { findCaseStudy, projectPath } from "@/lib/project-details";
 import { tr, type Locale } from "@/lib/portfolio-copy";
-import { FootballShowcase } from "./featured-projects";
-import { TechStack } from "./tech-stack";
 
 type Text = readonly [string, string];
 type Entry = {
   slug: string;
   title?: Text;
-  tools?: readonly string[];
   companion?: { slug: string; label: Text };
 };
 type Category = {
@@ -26,44 +23,44 @@ const categories: readonly Category[] = [
     entries: [
       { slug: "footballmatch-ai-platform-mlops" },
       {
-        slug: "devorecruiter", tools: ["Angular", "NestJS", "FastAPI"],
+        slug: "devorecruiter",
         companion: { slug: "devorecruiter-gitops", label: ["Déploiement GitOps", "GitOps deployment"] },
       },
-      { slug: "crm-intelligence-mlops", tools: ["Kubeflow", "MLflow", "AWS"] },
-      { slug: "kubernetes-anomaly-detection-openstack", tools: ["Prometheus", "FastAPI", "Isolation Forest"] },
+      { slug: "crm-intelligence-mlops" },
+      { slug: "kubernetes-anomaly-detection-openstack" },
     ],
   },
   {
     id: "delivery-projects", icon: Cloud, title: ["Cloud & DevSecOps", "Cloud & DevSecOps"],
     entries: [
       {
-        slug: "k8s-cluster-automation", tools: ["OpenStack", "Ansible", "Grafana"], title: ["OpenStack & Kubernetes", "OpenStack & Kubernetes"],
+        slug: "k8s-cluster-automation", title: ["OpenStack & Kubernetes", "OpenStack & Kubernetes"],
         companion: { slug: "openstack-heat-infrastructure", label: ["Infrastructure du cloud privé", "Private cloud infrastructure"] },
       },
-      { slug: "devsecops-incident-platform", tools: ["Jenkins", "Gitleaks", "Trivy"] },
-      { slug: "gitops-delivery-platform", tools: ["Kustomize", "Argo CD", "Kubernetes"] },
-      { slug: "flask-azure-devops-pipeline", tools: ["Flask", "Terraform", "Azure"] },
+      { slug: "devsecops-incident-platform" },
+      { slug: "gitops-delivery-platform" },
+      { slug: "flask-azure-devops-pipeline" },
     ],
   },
   {
     id: "application-projects", icon: Globe, title: ["Applications web", "Web applications"],
     entries: [
       {
-        slug: "alif-app", tools: ["Angular", "Spring Boot", "MySQL"],
+        slug: "alif-app",
         companion: { slug: "Alif.tn-App-k8s", label: ["Déploiement Kubernetes", "Kubernetes deployment"] },
       },
-      { slug: "CampusIdeas-SPA", tools: ["Angular", "TypeScript", "Bootstrap"] },
-      { slug: "wefarm-smart-agriculture-platform", tools: ["Java"] },
+      { slug: "CampusIdeas-SPA" },
+      { slug: "wefarm-smart-agriculture-platform" },
     ],
   },
   {
     id: "other-projects", icon: SquaresFour, title: ["Autres projets", "Other projects"],
     compact: true,
     entries: [
-      { slug: "Application-Airport-Management", tools: ["C#", ".NET"] },
-      { slug: "SmartFarm-Desktop-Application", tools: ["C++", "Qt", "Arduino"] },
-      { slug: "QuantumEscape-Game-2D-SDL", tools: ["C", "SDL"] },
-      { slug: "CryptoCurrency-Project", tools: ["Python", "Jupyter"] },
+      { slug: "Application-Airport-Management" },
+      { slug: "SmartFarm-Desktop-Application" },
+      { slug: "QuantumEscape-Game-2D-SDL" },
+      { slug: "CryptoCurrency-Project" },
     ],
   },
 ];
@@ -79,35 +76,37 @@ export function ProjectCollection({ locale, home = false }: { locale: Locale; ho
   return (
     <div className={home ? "project-collection home-collection" : "project-collection"}
       id={home ? "projects" : "selected-projects"}>
-      <nav className="collection-nav" aria-label={t("Parcourir les projets par catégorie", "Browse projects by category")}>
-        {categories.map((category) => (
-          <a key={category.id} href={`#${category.id}`}>
-            {home && <category.icon aria-hidden="true" />}
-            <strong>{tr(locale, category.title)}</strong>
-            {home && <ArrowDown aria-hidden="true" />}
-          </a>
-        ))}
-      </nav>
+      {home ? (
+        <h2 className="home-project-title">{t("Mes projets", "My projects")}</h2>
+      ) : (
+        <nav className="collection-nav" aria-label={t("Parcourir les projets par catégorie", "Browse projects by category")}>
+          {categories.map((category) => (
+            <a key={category.id} href={`#${category.id}`}><strong>{tr(locale, category.title)}</strong></a>
+          ))}
+        </nav>
+      )}
       {categories.map((category) => {
-        const showcase = home && category.entries.find(entry => entry.slug === "footballmatch-ai-platform-mlops");
-        const entries = category.entries.filter(entry => entry !== showcase);
+        const Heading = home ? "h3" : "h2";
         return (
           <section className="collection-section" key={category.id} id={category.id} aria-labelledby={`${category.id}-title`}>
-            <h2 id={`${category.id}-title`}>{tr(locale, category.title)}</h2>
-            {showcase && <FootballShowcase locale={locale} football={project(showcase.slug)} />}
+            <Heading id={`${category.id}-title`}>
+              {home && <category.icon aria-hidden="true" />}
+              {tr(locale, category.title)}
+            </Heading>
             <ul className={category.compact ? "category-grid category-grid-compact" : "category-grid"}>
-              {entries.map((entry) => {
+              {category.entries.map((entry) => {
                 const detail = project(entry.slug);
+                const name = entry.title ? tr(locale, entry.title) : detail.name;
+                const link = (
+                  <Link className="project-details-link" href={projectPath(locale, entry.slug)} prefetch={false}>
+                    {name}<ArrowUpRight aria-hidden="true" />
+                  </Link>
+                );
                 return (
                   <li className="collection-card" key={entry.slug} id={entry.slug}>
                     {entry.slug === "crm-intelligence-mlops" && <span id="ai-projects" />}
-                    <h3>
-                      <Link className="project-details-link" href={projectPath(locale, entry.slug)} prefetch={false}>
-                        {entry.title ? tr(locale, entry.title) : detail.name}<ArrowUpRight aria-hidden="true" />
-                      </Link>
-                    </h3>
-                    <p className="collection-summary">{tr(locale, detail.description)}</p>
-                    {home && entry.tools && <TechStack tools={entry.tools} />}
+                    {home ? link : <h3>{link}</h3>}
+                    {!home && <p className="collection-summary">{tr(locale, detail.description)}</p>}
                     {detail.liveDemo && <a className="text-link collection-demo" href={detail.liveDemo}>
                       {t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" />
                     </a>}
