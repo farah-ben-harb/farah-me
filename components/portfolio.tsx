@@ -1,8 +1,8 @@
 import {
   ArrowDown, EnvelopeSimple, GithubLogo, LinkedinLogo, Phone,
 } from "@phosphor-icons/react/dist/ssr";
-import { featuredProjects, HomeProjects } from "./project-collection";
-import { FocusMap } from "./focus-map";
+import { terminalProjects, HomeProjects } from "./project-collection";
+import { ProjectTerminal } from "./project-terminal";
 import { ProfileSections } from "./profile";
 import { SiteHeader } from "./site-header";
 import { tr, type Locale } from "@/lib/portfolio-copy";
@@ -34,7 +34,7 @@ export function Portfolio({ locale }: { locale: Locale }) {
             {t("Découvrir mes projets", "Explore my projects")}<ArrowDown aria-hidden="true" />
           </a>
         </div>
-        <FocusMap locale={locale} projects={featuredProjects(locale)} />
+        <ProjectTerminal locale={locale} projects={terminalProjects(locale)} />
       </header>
       <HomeProjects locale={locale} />
       <ProfileSections locale={locale} home />

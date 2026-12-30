@@ -79,11 +79,11 @@ const featured = [
   { slug: "kubernetes-anomaly-detection-openstack", icon: Pulse, domain: ["Observabilité", "Observability"], tools: "Prometheus · Isolation Forest" },
 ] as const;
 
-export function featuredProjects(locale: Locale) {
-  return featured.map(({ slug, tools }) => {
-    const detail = project(slug);
-    return { name: detail.name, tools, href: projectPath(locale, slug), description: tr(locale, detail.description) };
-  });
+export function terminalProjects(locale: Locale) {
+  return ["devorecruiter", "footballmatch-ai-platform-mlops", "crm-intelligence-mlops"].map(slug => ({
+    name: slug === "footballmatch-ai-platform-mlops" ? "FootballMatch AI" : project(slug).name,
+    href: projectPath(locale, slug),
+  }));
 }
 
 export function HomeProjects({ locale }: { locale: Locale }) {
