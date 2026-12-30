@@ -1,7 +1,9 @@
 import {
-  EnvelopeSimple, GithubLogo, LinkedinLogo, Phone,
+  ArrowDown, EnvelopeSimple, GithubLogo, LinkedinLogo, Phone,
 } from "@phosphor-icons/react/dist/ssr";
-import { ProjectCollection } from "./project-collection";
+import { HomeProjects } from "./project-collection";
+import { FocusMap } from "./focus-map";
+import { ProfileSections } from "./profile";
 import { SiteHeader } from "./site-header";
 import { tr, type Locale } from "@/lib/portfolio-copy";
 import { siteConfig } from "@/lib/site";
@@ -20,24 +22,35 @@ export function Portfolio({ locale }: { locale: Locale }) {
     <SiteHeader locale={locale} current="home" />
     <main id="content">
       <header className="home-intro">
-        <p className="home-role">{t("Élève-ingénieure à ESPRIT", "Engineering student at ESPRIT")}</p>
-        <h1>{siteConfig.name}</h1>
-        <p className="home-specialty">Cloud, DevSecOps & MLOps</p>
-        <p className="home-summary">{t(
-          "J’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes.",
-          "I automate the deployment of applications and AI models on Kubernetes.",
-        )}</p>
+        <div>
+          <p className="home-role">{t("Élève-ingénieure à ESPRIT", "Engineering student at ESPRIT")}</p>
+          <h1>Farah <em>Ben Harb</em></h1>
+          <p className="home-specialty">Cloud, DevSecOps & MLOps</p>
+          <p className="home-summary">{t(
+            "Je déploie des applications et des modèles d’IA sur Kubernetes. Chez Devoteam, j’ai automatisé la création d’infrastructures Azure avec Terraform.",
+            "I deploy applications and AI models on Kubernetes. At Devoteam, I automated Azure infrastructure provisioning with Terraform.",
+          )}</p>
+          <a className="action action-primary" href="#projects">
+            {t("Découvrir mes projets", "Explore my projects")}<ArrowDown aria-hidden="true" />
+          </a>
+        </div>
+        <FocusMap locale={locale} />
       </header>
-      <ProjectCollection locale={locale} home />
+      <HomeProjects locale={locale} />
+      <ProfileSections locale={locale} home />
+      <section id="contact" className="section home-contact" aria-label="Contact">
+        <h2>{t("Me contacter", "Get in touch")}</h2>
+        <div className="contact-links">
+          <a href={`mailto:${siteConfig.email}`}><EnvelopeSimple aria-hidden="true" />{siteConfig.email}</a>
+          <a href={`tel:${siteConfig.phone}`} aria-label={`${t("Appeler Farah au", "Call Farah at")} ${siteConfig.phoneDisplay}`}><Phone aria-hidden="true" />{siteConfig.phoneDisplay}</a>
+          <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinLogo aria-hidden="true" /> LinkedIn</a>
+          <a href={siteConfig.github} target="_blank" rel="noopener noreferrer"><GithubLogo aria-hidden="true" /> GitHub</a>
+        </div>
+      </section>
     </main>
-    <footer className="footer contact" id="contact" aria-label="Contact">
+    <footer className="footer">
       <p>© 2026 Farah Ben Harb</p>
-      <div className="contact-links">
-        <a href={`mailto:${siteConfig.email}`}><EnvelopeSimple aria-hidden="true" />{siteConfig.email}</a>
-        <a href={`tel:${siteConfig.phone}`} aria-label={`${t("Appeler Farah au", "Call Farah at")} ${siteConfig.phoneDisplay}`}><Phone aria-hidden="true" />{siteConfig.phoneDisplay}</a>
-        <a href={siteConfig.linkedin} target="_blank" rel="noopener noreferrer"><LinkedinLogo aria-hidden="true" /> LinkedIn</a>
-        <a href={siteConfig.github} target="_blank" rel="noopener noreferrer"><GithubLogo aria-hidden="true" /> GitHub</a>
-      </div>
+      <a className="text-link" href="#top">{t("Haut de page", "Back to top")}</a>
     </footer>
   </div>;
 }

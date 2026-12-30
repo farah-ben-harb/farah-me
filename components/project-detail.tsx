@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, GithubLogo, ArrowRight } from "@phosphor-icons/react/dist/ssr";
 import { TechStack } from "./tech-stack";
+import { ThemeToggle } from "./theme-toggle";
 import { tr, type Locale } from "@/lib/portfolio-copy";
 import { caseStudies, findCaseStudy, projectPath, type CaseStudy } from "@/lib/project-details";
 import { siteConfig } from "@/lib/site";
@@ -30,6 +31,7 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
         <Link className="wordmark" href={home}>Farah Ben Harb</Link>
         <Link className="text-link back-to-projects" href={`${locale === "fr" ? "" : "/en"}/projects`}><ArrowLeft aria-hidden="true" />{t("Tous les projets", "All projects")}</Link>
         <nav className="language-nav" aria-label={t("Langue", "Language")}>
+          <ThemeToggle locale={locale} />
           <Link aria-current={locale === "fr" ? "page" : undefined} href={projectPath("fr", project.slug)} hrefLang="fr" lang="fr" aria-label="Français">FR</Link>
           <Link aria-current={locale === "en" ? "page" : undefined} href={projectPath("en", project.slug)} hrefLang="en" lang="en" aria-label="English">EN</Link>
         </nav>

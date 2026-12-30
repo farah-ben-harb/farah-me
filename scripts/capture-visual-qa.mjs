@@ -47,7 +47,7 @@ async function capture(spec) {
     const metrics = JSON.parse(await evaluate(`JSON.stringify({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,lang:document.documentElement.lang,h1:document.querySelectorAll('h1').length,missingAnchors:[...document.querySelectorAll('a[href^="#"]')].filter(a=>!document.getElementById(a.hash.slice(1))).map(a=>a.hash),homeProjects:document.querySelectorAll('.home-collection .project-details-link, .home-collection .companion-link').length,catalogCards:document.querySelectorAll('.collection-card').length,catalogGroups:document.querySelectorAll('.collection-section').length,skillGroups:document.querySelectorAll('.skills-card').length,experienceCards:document.querySelectorAll('#experience article').length,educationCards:document.querySelectorAll('#education li').length,contactVisible:!!document.querySelector('#contact'),cvCount:document.querySelectorAll('a[href$=".pdf"]').length})`));
     const locale = spec.route.startsWith("/en") ? "en" : "fr";
     if (metrics.width !== spec.width || metrics.scrollWidth > spec.width || metrics.lang !== locale || metrics.h1 !== 1 || metrics.missingAnchors.length) throw new Error(`${spec.name}: layout or accessibility failure ${JSON.stringify(metrics)}`);
-    if (spec.name.startsWith("home") && (metrics.homeProjects !== 18 || metrics.catalogGroups !== 4 || metrics.skillGroups !== 0 || !metrics.contactVisible || metrics.cvCount !== 1)) throw new Error(`${spec.name}: home is not focused ${JSON.stringify(metrics)}`);
+    if (spec.name.startsWith("home") && (metrics.homeProjects !== 18 || metrics.skillGroups !== 9 || metrics.educationCards !== 4 || !metrics.contactVisible || metrics.cvCount !== 1)) throw new Error(`${spec.name}: home is not focused ${JSON.stringify(metrics)}`);
     if (spec.name.startsWith("catalog") && (metrics.catalogCards !== 15 || metrics.catalogGroups !== 4 || metrics.skillGroups !== 0)) throw new Error(`${spec.name}: catalog mismatch ${JSON.stringify(metrics)}`);
     if (spec.name.startsWith("profile") && (metrics.skillGroups !== 9 || metrics.experienceCards !== 3 || metrics.educationCards !== 4 || metrics.catalogCards !== 0)) throw new Error(`${spec.name}: profile mismatch ${JSON.stringify(metrics)}`);
     const screenshot = await send("Page.captureScreenshot", { format: "png", fromSurface: true, captureBeyondViewport: false });
@@ -57,13 +57,26 @@ async function capture(spec) {
       const prefix = locale === "en" ? "/en" : "";
       const valid = await evaluate(`(() => {
         return document.querySelector(".home-intro h1").textContent === "Farah Ben Harb"
+          && document.querySelector(".lab-scene img").naturalWidth > 0
           && document.querySelector("#footballmatch-ai-platform-mlops .project-details-link").pathname === "${prefix}/projects/footballmatch-ai-platform-mlops"
           && document.querySelector(".home-collection .collection-demo").href.endsWith("/docs")
           && document.querySelector(".nav-links a[href='#projects']") !== null;
       })()`);
       if (!valid) throw new Error(`${spec.name}: incomplete introduction or project links`);
     }
+    if (spec.name.startsWith("home")) {
+      await evaluate('document.querySelector(".focus-controls button:last-child").click()');
+      if (!(await evaluate('document.querySelector("#focus-tools").textContent.includes("MLflow")'))) throw new Error("MLOps selection failed");
+      await evaluate('document.querySelector(".more-projects summary").click()');
+      if (!(await evaluate('document.querySelector(".more-projects").open && document.querySelectorAll(".more-projects li").length === 12'))) throw new Error("Project list expansion failed");
+    }
     if (spec.name === "home-desktop") {
+      await evaluate('document.querySelector(".theme-toggle").click()');
+      await sleep(200);
+      if (!(await evaluate('document.documentElement.dataset.theme === "light"'))) throw new Error("Light theme failed");
+      await evaluate('document.querySelector(".theme-toggle").click()');
+      await sleep(200);
+      if (!(await evaluate('document.documentElement.dataset.theme === "dark"'))) throw new Error("Dark theme failed");
       await evaluate('document.querySelector(".nav-links a[href=\'#projects\']").click()'); await sleep(1000);
       if (!(await evaluate('location.hash === "#projects" && document.querySelector("#projects").getBoundingClientRect().top < innerHeight'))) throw new Error("Home project navigation failed");
       await evaluate('document.querySelector("#k8s-cluster-automation .project-details-link").click()'); await sleep(1000);
