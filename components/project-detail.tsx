@@ -1,10 +1,11 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, GithubLogo, ArrowRight, PlayCircle, Plus } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, GithubLogo, ArrowRight, PlayCircle } from "@phosphor-icons/react/dist/ssr";
+import { ProjectGallery } from "./project-gallery";
 import { TechStack } from "./tech-stack";
 import { ThemeToggle } from "./theme-toggle";
 import { tr, type Locale } from "@/lib/portfolio-copy";
-import { caseStudies, findCaseStudy, projectPath, type CaseStudy } from "@/lib/project-details";
+import { projectPath, type CaseStudy } from "@/lib/project-details";
 import { siteConfig } from "@/lib/site";
 
 export function caseStudyMetadata(project: CaseStudy, locale: Locale): Metadata {
@@ -22,7 +23,8 @@ export function caseStudyMetadata(project: CaseStudy, locale: Locale): Metadata 
 export function ProjectDetail({ project, locale }: { project: CaseStudy; locale: Locale }) {
   const t = (fr: string, en: string) => tr(locale, [fr, en]);
   const home = locale === "fr" ? "/" : "/en";
-  const next = caseStudies[(caseStudies.findIndex((p) => p.slug === project.slug) + 1) % caseStudies.length];
+  const { linkedIn, video, captures } = project.media;
+  const hasPreview = Boolean(video || captures);
   return (
     <div className="shell" id="top">
       <a className="skip-link" href="#project-content">{t("Aller au contenu", "Skip to content")}</a>
@@ -36,21 +38,26 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
         </nav>
       </header>
       <main id="project-content">
-        <section className="project-hero" aria-labelledby="project-title">
+        <section className={hasPreview ? "project-hero with-preview" : "project-hero"} aria-labelledby="project-title">
           <div>
             <h1 id="project-title">{project.name}</h1>
             <p className="project-lead">{tr(locale, project.description)}</p>
             <div className="actions">
-              {project.linkedIn && (
-                <a className="action action-primary linkedin-video" href={project.linkedIn.url}
+              {linkedIn && (
+                <a className="action action-primary linkedin-video" href={linkedIn.url}
                   target="_blank" rel="noopener noreferrer">
                   <PlayCircle aria-hidden="true" />
-                  {t("Vidéo sur LinkedIn", "Video on LinkedIn")} · {project.linkedIn.duration}
+                  {t("Vidéo sur LinkedIn", "Video on LinkedIn")} · {linkedIn.duration}
                 </a>
               )}
               <a className="action action-outline" href={project.repository}><GithubLogo aria-hidden="true" />{t("Code sur GitHub", "Code on GitHub")}</a>
             </div>
           </div>
+          {video && (
+            <video className="project-video" controls playsInline muted preload="metadata"
+              src={video.src} aria-label={tr(locale, video.caption)} />
+          )}
+          {captures && <ProjectGallery captures={captures} locale={locale} />}
           <section className="project-tools" aria-labelledby="stack-title">
             <h2 id="stack-title">{t("Technologies utilisées", "Technologies used")}</h2>
             <TechStack tools={project.technologies} />
@@ -69,52 +76,8 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
           </ol>
           <p>{tr(locale, project.architecture)}</p>
         </section>
-
-        <div className="project-body">
-          <div className="project-narrative">
-            <details className="detail-section">
-              <summary><h2 id="features-title">{t("Réalisations", "Implementation")}</h2><Plus aria-hidden="true" /></summary>
-              {project.localVideo && (
-                <video className="project-video" controls playsInline muted preload="metadata" src={project.localVideo}
-                  aria-label={t("Recherche et filtrage des incidents", "Searching and filtering incidents")} />
-              )}
-              <ul className="feature-list">{project.features.map((feature) => <li key={feature[1]}>{tr(locale, feature)}</li>)}</ul>
-            </details>
-            <details className="detail-section">
-              <summary><h2 id="deployment-title">{t("Déploiement", "Deployment")}</h2><Plus aria-hidden="true" /></summary>
-              <p>{tr(locale, project.deployment)}</p>
-            </details>
-            <details className="detail-section">
-              <summary><h2 id="validation-title">{t("Tests et validation", "Tests and validation")}</h2><Plus aria-hidden="true" /></summary>
-              <p>{tr(locale, project.validation)}</p>
-              {project.evidence && <a className="text-link" href={project.evidence}>{t("Résultats sur GitHub Actions", "GitHub Actions results")}<ArrowUpRight aria-hidden="true" /></a>}
-            </details>
-          </div>
-          <aside className="project-sidebar" aria-label={t("Ressources du projet", "Project resources")}>
-            <div className="resource-card">
-              <h2>{t("Ressources", "Resources")}</h2>
-              <a className="text-link" href={`${project.repository}#readme`}>README<ArrowUpRight aria-hidden="true" /></a>
-              {project.resources?.map(resource => (
-                <a className="text-link" key={resource.url} href={resource.url}>
-                  {tr(locale, resource.label)}<ArrowUpRight aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-            {!!project.related?.length && <div className="resource-card">
-              <h2>{t("Projets liés", "Related projects")}</h2>
-              {project.related.map((slug) => {
-                const related = findCaseStudy(slug);
-                return related ? <Link className="text-link" key={slug} href={projectPath(locale, slug)}>{related.name}<ArrowRight aria-hidden="true" /></Link> : null;
-              })}
-            </div>}
-          </aside>
-        </div>
-        <nav className="project-next" aria-label={t("Navigation entre projets", "Project navigation")}>
-          <Link className="text-link" href={`${home === "/" ? "" : home}/projects`}><ArrowLeft aria-hidden="true" />{t("Tous les projets", "All projects")}</Link>
-          <Link href={projectPath(locale, next.slug)}><span className="eyebrow">{t("Projet suivant", "Next project")}</span><strong>{next.name}</strong><ArrowRight aria-hidden="true" /></Link>
-        </nav>
       </main>
-      <footer className="footer"><p>© 2026 {siteConfig.name}</p><Link className="text-link" href={`${home}#contact`}>{t("Me contacter", "Get in touch")}<ArrowUpRight aria-hidden="true" /></Link></footer>
+      <footer className="footer"><p>© 2026 {siteConfig.name}</p></footer>
     </div>
   );
 }
