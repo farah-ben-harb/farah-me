@@ -1,7 +1,7 @@
-import Image from "next/image";
+import { ProjectGallery } from "./project-gallery";
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowLeft, ArrowUpRight, GithubLogo, ArrowRight } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, ArrowUpRight, GithubLogo, ArrowRight, PlayCircle, Plus } from "@phosphor-icons/react/dist/ssr";
 import { TechStack } from "./tech-stack";
 import { ThemeToggle } from "./theme-toggle";
 import { tr, type Locale } from "@/lib/portfolio-copy";
@@ -38,54 +38,53 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
       </header>
       <main id="project-content">
         <section className="project-hero" aria-labelledby="project-title">
-          <h1 id="project-title">{project.name}</h1>
-          <p className="project-lead">{tr(locale, project.description)}</p>
-          <div className="actions">
-            <a className="action action-primary" href={project.repository}><GithubLogo aria-hidden="true" />{t("Voir le code sur GitHub", "View code on GitHub")}</a>
-            {project.liveDemo && <a className="action action-outline demo-link" href={project.liveDemo}>{t("Démo API · Swagger", "API demo · Swagger")}<ArrowUpRight aria-hidden="true" /></a>}
+          <div>
+            <h1 id="project-title">{project.name}</h1>
+            <p className="project-lead">{tr(locale, project.description)}</p>
+            <div className="actions">
+              {project.liveDemo && <a className="action action-outline demo-link" href={project.liveDemo}>{t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" /></a>}
+              {project.media.teamVideo && <a className="action action-primary" href={project.media.teamVideo}>
+                <PlayCircle aria-hidden="true" />{t("Vidéo SkySync sur LinkedIn", "SkySync video on LinkedIn")}
+              </a>}
+              <a className="action action-outline" href={project.repository}><GithubLogo aria-hidden="true" />{t("Code sur GitHub", "Code on GitHub")}</a>
+            </div>
           </div>
+          <ProjectGallery media={project.media} locale={locale} />
         </section>
 
-        <nav className="detail-toc" aria-label={t("Dans cette fiche", "On this page")}>
-          <a href="#features-title">{t("Réalisations", "Implementation")}</a>
-          <a href="#architecture">Architecture</a>
-          <a href="#deployment-title">{t("Déploiement", "Deployment")}</a>
-          <a href="#validation-title">{t("Tests", "Tests")}</a>
-        </nav>
+        <section className="project-architecture" id="architecture" aria-labelledby="architecture-title">
+          <h2 id="architecture-title">Architecture</h2>
+          <ol className="architecture-flow" aria-label={t("Schéma d’architecture", "Architecture diagram")}>
+            {project.flow.map((step, index) => (
+              <li key={step[1]}>
+                <strong>{tr(locale, step)}</strong>
+                {index < project.flow.length - 1 && <ArrowRight aria-hidden="true" />}
+              </li>
+            ))}
+          </ol>
+          <p>{tr(locale, project.architecture)}</p>
+        </section>
+
+        <section className="project-tools" aria-labelledby="stack-title">
+          <h2 id="stack-title">{t("Technologies utilisées", "Technologies used")}</h2>
+          <TechStack tools={project.technologies} />
+        </section>
 
         <div className="project-body">
           <div className="project-narrative">
-            <section className="detail-section" aria-labelledby="features-title">
-              <h2 id="features-title">{t("Réalisations", "Implementation")}</h2>
+            <details className="detail-section">
+              <summary><h2 id="features-title">{t("Réalisations", "Implementation")}</h2><Plus aria-hidden="true" /></summary>
               <ul className="feature-list">{project.features.map((feature) => <li key={feature[1]}>{tr(locale, feature)}</li>)}</ul>
-            </section>
-            <section className="detail-section" id="architecture" aria-labelledby="architecture-title">
-              <h2 id="architecture-title">Architecture</h2>
-              <p>{tr(locale, project.architecture)}</p>
-              <ol className="architecture-flow" aria-label={t("Vue synthétique des composants", "Component overview")}>
-                {project.flow.map((step, index) => <li key={step[1]}><span aria-hidden="true">0{index + 1}</span><strong>{tr(locale, step)}</strong></li>)}
-              </ol>
-              <details className="project-tools">
-                <summary>{t("Technologies utilisées", "Technologies used")}</summary>
-                <TechStack tools={project.technologies} />
-              </details>
-            </section>
-            <section className="detail-section" aria-labelledby="deployment-title">
-              <h2 id="deployment-title">{t("Déploiement", "Deployment")}</h2>
+            </details>
+            <details className="detail-section">
+              <summary><h2 id="deployment-title">{t("Déploiement", "Deployment")}</h2><Plus aria-hidden="true" /></summary>
               <p>{tr(locale, project.deployment)}</p>
-            </section>
-            <section className="detail-section" aria-labelledby="validation-title">
-              <h2 id="validation-title">{t("Tests & validations", "Tests & validation")}</h2>
+            </details>
+            <details className="detail-section">
+              <summary><h2 id="validation-title">{t("Tests et validation", "Tests and validation")}</h2><Plus aria-hidden="true" /></summary>
               <p>{tr(locale, project.validation)}</p>
-              <div className="actions">
-                {project.evidence && <a className="text-link" href={project.evidence}>{t("Voir les résultats des tests", "View test results")}<ArrowUpRight aria-hidden="true" /></a>}
-                <a className="text-link" href={`${project.repository}/actions`}>{t("Consulter GitHub Actions", "Browse GitHub Actions")}<ArrowUpRight aria-hidden="true" /></a>
-              </div>
-            </section>
-            {project.media && <figure className="project-media">
-              <div className="project-media-frame"><Image src={project.media.src} alt={t("Visuel du module de dons Alif issu du dépôt", "Alif donation-module artwork from the repository")} fill sizes="(max-width: 900px) 100vw, 750px" /></div>
-              <figcaption>{t("Média du dépôt Alif, pas une capture de déploiement en direct.", "Media from the Alif repository, not a live-deployment screenshot.")}</figcaption>
-            </figure>}
+              {project.evidence && <a className="text-link" href={project.evidence}>{t("Résultats sur GitHub Actions", "GitHub Actions results")}<ArrowUpRight aria-hidden="true" /></a>}
+            </details>
           </div>
           <aside className="project-sidebar" aria-label={t("Ressources du projet", "Project resources")}>
             <div className="resource-card">

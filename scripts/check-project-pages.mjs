@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 const base = process.env.SITE_URL ?? "http://127.0.0.1:3100";
 const assets = new Set();
 const pages = new Set();
+const media = new Set();
 const normalizeTool = (tool) => ({
   "angular 18": "angular", kubeflow: "kubeflow pipelines", routage: "routing",
   "régression logistique": "logistic regression",
@@ -124,6 +125,11 @@ for (const locale of ["fr", "en"]) {
     pages.add(route);
     assert.match(html, new RegExp(`<html[^>]+lang="${locale}"`));
     assert.equal([...html.matchAll(/<h1[ >]/g)].length, 1, route);
+    assert.ok(html.includes('class="project-media"') && html.includes('class="project-lead"'), `${route}: visual and summary`);
+    assert.ok(html.includes('class="architecture-flow"') && toolTags(html).length > 0, `${route}: architecture and stack`);
+    const visuals = [...html.matchAll(/(?:src|poster)="(\/project-media\/[^"]+)"/g)];
+    assert.ok(visuals.length, `${route}: local visual`);
+    for (const match of visuals) media.add(match[1]);
     assert.ok(!html.includes('class="limits-card"'), `${route}: no limitations panel`);
     assert.ok(html.includes(`aria-label="${locale === "fr" ? "Ressources du projet" : "Project resources"}"`), `${route}: resource-only sidebar`);
     assert.doesNotMatch(html, /<h[2-6][^>]*>[^<]*(?:Limites actuelles|Current limitations|Périmètre|Scope)[^<]*<\/h[2-6]>/i, `${route}: no scope or limitations headings`);
@@ -145,10 +151,16 @@ for (const locale of ["fr", "en"]) {
   }
 }
 for (const asset of assets) await get(asset);
+for (const file of media) {
+  const response = await fetch(new URL(file, base));
+  assert.equal(response.status, 200, file);
+  assert.match(response.headers.get("content-type") ?? "", /^(image\/webp|video\/mp4)/, file);
+  await response.arrayBuffer();
+}
 const sitemap = await get("/sitemap.xml");
 for (const route of pages) assert.ok(sitemap.includes(`https://farah-me.vercel.app${route}</loc>`), `Missing sitemap: ${route}`);
 for (const route of ["/projects", "/profile", "/en/projects", "/en/profile"]) assert.ok(sitemap.includes(`https://farah-me.vercel.app${route}</loc>`), `Missing sitemap: ${route}`);
 for (const route of ["/projects/not-a-project", "/en/projects/not-a-project"]) {
   assert.equal((await fetch(new URL(route, base))).status, 404, `${route}: should be 404`);
 }
-console.log(`Validated ${pages.size} bilingual pages, ${assets.size} local logos, sitemap, demos, locale switches and unknown-project 404s.`);
+console.log(`Validated ${pages.size} bilingual pages, ${assets.size} local logos, ${media.size} project visuals, sitemap, demos, locale switches and unknown-project 404s.`);
