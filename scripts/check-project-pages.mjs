@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 const base = process.env.SITE_URL ?? "http://127.0.0.1:3100";
 const assets = new Set();
 const pages = new Set();
+const linkedInVideos = new Set();
 const media = new Set();
 const normalizeTool = (tool) => ({
   "angular 18": "angular", kubeflow: "kubeflow pipelines", routage: "routing",
@@ -138,6 +139,8 @@ for (const locale of ["fr", "en"]) {
     assert.ok(html.includes(`property="og:url" content="https://farah-me.vercel.app${route}"`), `${route}: Open Graph URL`);
     assert.ok(html.includes('property="og:image" content="https://farah-me.vercel.app/opengraph-image"'), `${route}: Open Graph image`);
     const slug = route.split("/").at(-1);
+    const video = html.match(/class="action action-primary linkedin-video" href="(https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:\d+\/)"/)?.[1];
+    if (video) linkedInVideos.add(video);
     const relatedSlug = { 'k8s-cluster-automation': 'openstack-heat-infrastructure', 'openstack-heat-infrastructure': 'k8s-cluster-automation' }[slug];
     if (relatedSlug) {
       const sidebar = html.split('class="project-sidebar"')[1]?.split('</aside>')[0] ?? '';
@@ -150,6 +153,7 @@ for (const locale of ["fr", "en"]) {
     console.log(`OK ${locale} ${route}`);
   }
 }
+assert.equal(linkedInVideos.size, 5, "Five distinct LinkedIn videos");
 for (const asset of assets) await get(asset);
 for (const file of media) {
   const response = await fetch(new URL(file, base));
