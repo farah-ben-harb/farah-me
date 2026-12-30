@@ -1,7 +1,7 @@
 import {
   ArrowDown, EnvelopeSimple, GithubLogo, LinkedinLogo, Phone,
 } from "@phosphor-icons/react/dist/ssr";
-import { HomeProjects } from "./project-collection";
+import { featuredProjects, HomeProjects } from "./project-collection";
 import { FocusMap } from "./focus-map";
 import { ProfileSections } from "./profile";
 import { SiteHeader } from "./site-header";
@@ -24,17 +24,17 @@ export function Portfolio({ locale }: { locale: Locale }) {
       <header className="home-intro">
         <div>
           <p className="home-role">{t("Élève-ingénieure à ESPRIT", "Engineering student at ESPRIT")}</p>
-          <h1>Farah <em>Ben Harb</em></h1>
+          <h1>Farah <span>Ben Harb</span></h1>
           <p className="home-specialty">Cloud, DevSecOps & MLOps</p>
           <p className="home-summary">{t(
-            "Je déploie des applications et des modèles d’IA sur Kubernetes. Chez Devoteam, j’ai automatisé la création d’infrastructures Azure avec Terraform.",
-            "I deploy applications and AI models on Kubernetes. At Devoteam, I automated Azure infrastructure provisioning with Terraform.",
+            "J’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes. Chez Devoteam, j’ai créé des infrastructures Azure avec Terraform.",
+            "I automate application and AI model deployments on Kubernetes. At Devoteam, I built Azure infrastructure with Terraform.",
           )}</p>
-          <a className="action action-primary" href="#projects">
+          <a className="action" href="#projects">
             {t("Découvrir mes projets", "Explore my projects")}<ArrowDown aria-hidden="true" />
           </a>
         </div>
-        <FocusMap locale={locale} />
+        <FocusMap locale={locale} projects={featuredProjects(locale)} />
       </header>
       <HomeProjects locale={locale} />
       <ProfileSections locale={locale} home />

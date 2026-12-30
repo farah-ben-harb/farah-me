@@ -79,6 +79,13 @@ const featured = [
   { slug: "kubernetes-anomaly-detection-openstack", icon: Pulse, domain: ["Observabilité", "Observability"], tools: "Prometheus · Isolation Forest" },
 ] as const;
 
+export function featuredProjects(locale: Locale) {
+  return featured.map(({ slug, tools }) => {
+    const detail = project(slug);
+    return { name: detail.name, tools, href: projectPath(locale, slug), description: tr(locale, detail.description) };
+  });
+}
+
 export function HomeProjects({ locale }: { locale: Locale }) {
   const t = (fr: string, en: string) => tr(locale, [fr, en]);
   const remaining = categories.flatMap(({ entries }) => entries.flatMap(({ slug, companion }) =>
