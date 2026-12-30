@@ -59,7 +59,7 @@ async function capture(spec) {
         return document.querySelector(".home-intro h1").textContent === "Farah Ben Harb"
           && document.querySelectorAll(".project-terminal a").length === 3
           && document.querySelector("#footballmatch-ai-platform-mlops .project-details-link").pathname === "${prefix}/projects/footballmatch-ai-platform-mlops"
-          && document.querySelector(".home-collection .collection-demo").href.endsWith("/docs")
+          && !document.querySelector(".home-collection .collection-demo")
           && document.querySelector(".nav-links a[href='#projects']") !== null;
       })()`);
       if (!valid) throw new Error(`${spec.name}: incomplete introduction or project links`);

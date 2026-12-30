@@ -10,8 +10,7 @@ const repositoryNames = [
 ].map((match) => match[1]);
 
 const localFiles = [
-  "public/project-media/alif-donations.webp",
-  "public/project-media/cloud-platform.webp",
+  "public/project-media/incidents.mp4",
   ...["cloud-engineering", "infrastructure-devops", "mlops"].flatMap((track) =>
     ["en", "fr"].flatMap((language) => [
       `public/resumes/farah-ben-harb-${track}-${language}.pdf`,
@@ -25,8 +24,6 @@ const remoteUrls = [
   ...repositoryNames.map((name) => `https://github.com/farah-ben-harb/${name}`),
   "https://github.com/farah-ben-harb/crm-intelligence-mlops/blob/main/docs/ARCHITECTURE.md",
   "https://github.com/farah-ben-harb/crm-intelligence-mlops/actions/runs/43736282419",
-  "https://footballmatch-api-demo2.nicewater-00626e15.francecentral.azurecontainerapps.io/health",
-  "https://footballmatch-api-demo2.nicewater-00626e15.francecentral.azurecontainerapps.io/docs",
 ];
 
 const localResults = await Promise.all(

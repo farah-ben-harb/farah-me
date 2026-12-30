@@ -1,4 +1,3 @@
-import { ProjectGallery } from "./project-gallery";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowUpRight, GithubLogo, ArrowRight, PlayCircle, Plus } from "@phosphor-icons/react/dist/ssr";
@@ -42,18 +41,20 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
             <h1 id="project-title">{project.name}</h1>
             <p className="project-lead">{tr(locale, project.description)}</p>
             <div className="actions">
-              {project.media.linkedIn && (
-                <a className="action action-primary linkedin-video" href={project.media.linkedIn.url}
+              {project.linkedIn && (
+                <a className="action action-primary linkedin-video" href={project.linkedIn.url}
                   target="_blank" rel="noopener noreferrer">
                   <PlayCircle aria-hidden="true" />
-                  {t("Vidéo sur LinkedIn", "Video on LinkedIn")} · {project.media.linkedIn.duration}
+                  {t("Vidéo sur LinkedIn", "Video on LinkedIn")} · {project.linkedIn.duration}
                 </a>
               )}
-              {project.liveDemo && <a className="action action-outline demo-link" href={project.liveDemo}>{t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" /></a>}
               <a className="action action-outline" href={project.repository}><GithubLogo aria-hidden="true" />{t("Code sur GitHub", "Code on GitHub")}</a>
             </div>
           </div>
-          <ProjectGallery media={project.media} locale={locale} />
+          <section className="project-tools" aria-labelledby="stack-title">
+            <h2 id="stack-title">{t("Technologies utilisées", "Technologies used")}</h2>
+            <TechStack tools={project.technologies} />
+          </section>
         </section>
 
         <section className="project-architecture" id="architecture" aria-labelledby="architecture-title">
@@ -69,15 +70,14 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
           <p>{tr(locale, project.architecture)}</p>
         </section>
 
-        <section className="project-tools" aria-labelledby="stack-title">
-          <h2 id="stack-title">{t("Technologies utilisées", "Technologies used")}</h2>
-          <TechStack tools={project.technologies} />
-        </section>
-
         <div className="project-body">
           <div className="project-narrative">
             <details className="detail-section">
               <summary><h2 id="features-title">{t("Réalisations", "Implementation")}</h2><Plus aria-hidden="true" /></summary>
+              {project.localVideo && (
+                <video className="project-video" controls playsInline muted preload="metadata" src={project.localVideo}
+                  aria-label={t("Recherche et filtrage des incidents", "Searching and filtering incidents")} />
+              )}
               <ul className="feature-list">{project.features.map((feature) => <li key={feature[1]}>{tr(locale, feature)}</li>)}</ul>
             </details>
             <details className="detail-section">

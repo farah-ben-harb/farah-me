@@ -10,8 +10,6 @@ export type Project = {
   infrastructure: string;
   limitations: string[];
   status: string;
-  liveDemo?: string;
-  demoLabel?: string;
 };
 
 const github = "https://github.com/farah-ben-harb";
@@ -51,10 +49,7 @@ export const projects: Project[] = [
       "The live demo is CPU-only, scales to zero, stores job state in-process, and uses ephemeral output storage.",
       "A production deployment still needs durable PostgreSQL, object storage, queue workers, authentication, and a defined TLS policy.",
     ],
-    status: "Live API verified",
-    liveDemo:
-      "https://footballmatch-api-demo2.nicewater-00626e15.francecentral.azurecontainerapps.io/docs",
-    demoLabel: "Open API demo",
+    status: "Validated on K3s and Azure Container Apps",
   },
   {
     name: "Mini CRM Intelligence",

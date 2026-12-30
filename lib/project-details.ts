@@ -1,5 +1,5 @@
 import { otherProjects, projects } from "./portfolio-data";
-import { projectMedia } from "./project-media";
+import { projectVideos } from "./project-media";
 import type { Locale } from "./portfolio-copy";
 
 type Text = readonly [string, string];
@@ -14,6 +14,7 @@ type Detail = {
   related?: readonly string[];
   technologies?: string[];
   evidence?: string;
+  localVideo?: string;
   resources?: readonly { label: Text; url: string }[];
 };
 
@@ -21,12 +22,12 @@ type Detail = {
 // not from the presence of a deployment configuration alone.
 const details: Record<string, Detail> = {
   "footballmatch-ai-platform-mlops": {
-    description: ["Mon API suit les joueurs et le ballon dans une vidéo de match et renvoie une vidéo annotée. J’ai testé le traitement sur K3s et déployé la démo sur Azure.", "My API tracks players and the ball in match footage and returns an annotated video. I tested video processing on K3s and deployed the demo on Azure."],
-    architecture: ["FastAPI reçoit la vidéo et lance l’analyse en arrière-plan. OpenCV extrait les images, YOLO11 détecte les joueurs et le ballon, puis ByteTrack suit leurs déplacements. MLflow conserve les résultats.", "FastAPI starts the analysis in the background. OpenCV extracts frames, YOLO11 detects players and the ball, and ByteTrack follows their movements. MLflow records the results."],
+    description: ["À partir d’une vidéo de match, ma plateforme suit les joueurs et le ballon, puis renvoie une vidéo annotée et un bilan des détections. Le traitement fonctionne sur CPU.", "My platform tracks players and the ball in match footage, then returns an annotated video and a detection summary. It runs on a CPU."],
+    architecture: ["FastAPI lance une tâche en arrière-plan. OpenCV extrait les images, YOLO11 détecte les joueurs et le ballon, puis ByteTrack attribue un identifiant à chaque trajectoire. MLflow conserve les paramètres, les métriques et la vidéo annotée pour comparer les analyses.", "FastAPI starts a background job. OpenCV samples frames, YOLO11 detects players and the ball, and ByteTrack assigns an ID to each track. MLflow stores parameters, metrics and annotated footage so runs can be compared."],
     flow: [["Vidéo", "Video"], ["FastAPI · OpenCV", "FastAPI · OpenCV"], ["YOLO11 · ByteTrack", "YOLO11 · ByteTrack"], ["Vidéo annotée", "Annotated video"]],
-    features: [["Upload, statut des traitements, résultats, vidéo annotée et documentation API.", "Upload, job status, results, annotated video and API documentation."], ["Healthchecks, métriques Prometheus et traçabilité des entrées et artefacts MLflow.", "Health checks, Prometheus metrics and input/artifact traceability through MLflow."], ["Registry optionnel : enregistrement candidat, smoke test et promotion explicite.", "Optional Registry: candidate registration, smoke testing and explicit promotion."]],
-    validation: ["J’ai validé le traitement vidéo sur un cluster K3s à un seul nœud. La CI teste l’API et analyse les dépendances et les images Docker. La démo Swagger permet d’explorer les points d’accès de l’API.", "I validated video processing on a single-node K3s cluster. CI tests the API and scans dependencies and Docker images. The Swagger demo lets you explore the API endpoints."],
-    deployment: ["Compose : FastAPI, PostgreSQL/pgvector, MLflow et volumes. K3s : API sous Helm, avec MLflow/PostgreSQL/Ollama sur la VM. Azure Container Apps : chemin indépendant depuis GHCR, stockage éphémère et MLflow SQLite. Prometheus/Grafana sont optionnels via un overlay sur la VM ; Azure expose /metrics sans stack de supervision démontrée.", "Compose: FastAPI, PostgreSQL/pgvector, MLflow and volumes. K3s: Helm-managed API, with MLflow/PostgreSQL/Ollama on the VM host. Azure Container Apps: an independent GHCR path with ephemeral storage and SQLite-backed MLflow. Prometheus/Grafana are optional via a VM overlay; Azure exposes /metrics without an evidenced monitoring stack."],
+    features: [["Le client peut suivre l’analyse, puis télécharger la vidéo annotée et le résumé JSON.", "Clients can track the analysis and download the annotated video and JSON summary."], ["K-Means regroupe les joueurs selon la couleur de leur maillot pour explorer la composition des équipes.", "K-Means groups players by jersey colour to explore team composition."], ["Un assistant RAG local permet d’interroger les résumés des analyses terminées.", "A local RAG assistant answers questions about completed analysis summaries."]],
+    validation: ["Sur Azure Container Apps, j’ai traité un extrait de 44 images. Le résultat contient 318 détections de personnes, 63 détections de ballon et l’identifiant de l’expérience MLflow. J’ai également testé le traitement sur un cluster K3s à un seul nœud.", "On Azure Container Apps, I processed a 44-frame clip. The result included 318 person detections, 63 ball detections and the MLflow run ID. I also tested video processing on a single-node K3s cluster."],
+    deployment: ["GitHub Actions teste le code et analyse les images Docker avec Trivy avant publication sur GHCR. Sur K3s, Helm déploie l’API et Prometheus alimente les tableaux de bord Grafana. La démo Azure Container Apps utilise la même image avec un stockage temporaire.", "GitHub Actions runs tests and scans Docker images with Trivy before publishing to GHCR. On K3s, Helm deploys the API and Prometheus feeds Grafana dashboards. The Azure Container Apps demo uses the same image with temporary storage."],
     limits: [["CPU, jobs en mémoire et stockage éphémère sur la démo Azure. Pas de garantie de disponibilité continue.", "CPU inference, in-memory jobs and ephemeral storage on the Azure demo. No continuous-availability guarantee."], ["Les groupes de couleurs ne prouvent pas l’identité des équipes. Une production multi-utilisateur demanderait authentification, file de jobs et stockage durable.", "Colour clusters do not prove team identity. Multi-user production would require authentication, a job queue and durable storage."]],
     evidence: "https://github.com/farah-ben-harb/footballmatch-ai-platform-mlops/actions/runs/50939993933",
     resources: [
@@ -34,17 +35,17 @@ const details: Record<string, Detail> = {
       { label: ["Assistant RAG local", "Local RAG assistant"], url: "https://github.com/farah-ben-harb/footballmatch-ai-platform-mlops/blob/main/docs/phases/phase-08-rag-assistant.md" },
       { label: ["Tableau de bord Grafana", "Grafana dashboard"], url: "https://github.com/farah-ben-harb/footballmatch-ai-platform-mlops/blob/main/helm/footballmatch-ai-platform/dashboards/footballmatch-api.json" },
     ],
-    technologies: ["Python", "FastAPI", "YOLO11", "ByteTrack", "OpenCV", "MLflow", "Docker", "K3s", "Helm", "Argo CD", "Prometheus", "Grafana"],
+    technologies: ["Python", "FastAPI", "OpenCV", "YOLO11", "ByteTrack", "K-Means", "MLflow", "GitHub Actions", "Docker", "Trivy", "GHCR", "K3s", "Helm", "Argo CD", "Azure Container Apps", "Prometheus", "Grafana"],
   },
   "crm-intelligence-mlops": {
-    description: ["À partir d’une liste de compétences, mon API classe un profil fictif en DevOps, Backend ou MLOps. J’ai testé le service sur AWS EC2.", "My API uses a list of skills to classify a synthetic profile as DevOps, Backend or MLOps. I tested the service on AWS EC2."],
-    architecture: ["TF-IDF transforme les compétences en vecteurs. Une régression logistique prédit le domaine et FastAPI renvoie le résultat. Kubeflow orchestre l’entraînement et MLflow conserve les versions du modèle.", "TF-IDF turns skills into vectors. Logistic regression predicts the field and FastAPI returns the result. Kubeflow orchestrates training and MLflow tracks model versions."],
+    description: ["Mini CRM suggère un domaine technique à partir des compétences d’un profil. Par exemple, Python, Airflow et MLflow orientent la prédiction vers le MLOps.", "Mini CRM suggests a technical specialisation based on a profile’s skills. For example, Python, Airflow and MLflow lead to an MLOps prediction."],
+    architecture: ["Le modèle transforme les compétences en vecteurs TF-IDF et classe chaque profil parmi trois domaines, Backend, DevOps et MLOps. Kubeflow Pipelines orchestre l’entraînement sur 30 profils fictifs. MLflow conserve les versions du modèle que FastAPI peut charger.", "The model converts skills into TF-IDF vectors and classifies each profile as Backend, DevOps or MLOps. Kubeflow Pipelines orchestrates training on 30 synthetic profiles. MLflow tracks the model versions that FastAPI can load."],
     flow: [["Compétences", "Skills"], ["TF-IDF", "TF-IDF"], ["Régression logistique", "Logistic regression"], ["Domaine prédit", "Predicted field"]],
     features: [["Données synthétiques équilibrées, entraînement, validation et artefact versionné.", "Balanced synthetic data, training, validation and versioned model artifact."], ["API de prédiction, suivi MLflow et pipeline Kubeflow documenté.", "Prediction API, MLflow tracking and a documented Kubeflow pipeline."], ["Parcours de publication S3 et validation canary EC2 via SSM, sans promotion automatique en production.", "S3 release path and EC2 canary validation through SSM, without automatic production promotion."]],
     validation: ["Le pipeline vérifie le score F1 macro avant d’enregistrer le modèle candidat. Sur EC2, j’ai contrôlé via AWS Systems Manager l’intégrité du modèle, les réponses de l’API canari et la disponibilité du service principal. La promotion exige une validation humaine.", "The pipeline checks the macro F1 score before registering a candidate model. On EC2, I used AWS Systems Manager to verify the model checksum, the canary API responses and the health of the primary service. Promotion requires human approval."],
     deployment: ["Docker Compose local, Kubeflow sur K3s et parcours AWS S3/ECR/EC2 documenté. La mise en service d’un modèle reste distincte de son enregistrement.", "Local Docker Compose, Kubeflow on K3s and a documented AWS S3/ECR/EC2 path. Serving a model remains separate from registering it."],
     limits: [["30 profils synthétiques : les scores ne démontrent pas une généralisation à des données RH réelles.", "30 synthetic profiles: scores do not establish generalisation to real recruitment data."], ["Démonstrateur à instance unique, sans démo publique vérifiée ni promotion de production automatique.", "Single-instance demonstration, without a verified public demo or automatic production promotion."]],
-    technologies: ["Python", "FastAPI", "scikit-learn", "TF-IDF", "MLflow", "Kubeflow", "K3s", "AWS", "Terraform", "Ansible", "Docker", "GitHub Actions"],
+    technologies: ["Python", "FastAPI", "scikit-learn", "TF-IDF", "Kubeflow Pipelines", "MLflow Model Registry", "K3s", "AWS S3", "AWS ECR", "AWS EC2", "AWS SSM", "Terraform", "Ansible", "Docker", "GitHub Actions"],
     evidence: "https://github.com/farah-ben-harb/crm-intelligence-mlops/actions/runs/43736282419",
     resources: [
       { label: ["Pipeline Kubeflow", "Kubeflow pipeline"], url: "https://github.com/farah-ben-harb/crm-intelligence-mlops/blob/main/pipelines/kubeflow_pipeline.py" },
@@ -53,10 +54,10 @@ const details: Record<string, Detail> = {
     ],
   },
   devorecruiter: {
-    description: ["DevoRecruiter répond aux questions des recruteurs à partir de leurs documents et cite les sources de chaque réponse.", "DevoRecruiter answers recruiters’ questions using their documents and cites its sources."],
+    description: ["DevoRecruiter aide les recruteurs à consulter leurs documents. L’assistant retrouve les passages utiles et cite les sources de chaque réponse.", "DevoRecruiter helps recruiters navigate their documents. The assistant finds relevant passages and cites its sources in each answer."],
     architecture: ["Angular transmet la question à NestJS, qui appelle le service FastAPI. Celui-ci recherche les passages pertinents dans ChromaDB avant de générer une réponse avec Groq.", "Angular sends the question to NestJS, which calls FastAPI. The service retrieves relevant passages from ChromaDB before generating an answer with Groq."],
     flow: [["Angular", "Angular"], ["NestJS · BFF", "NestJS · BFF"], ["FastAPI · RAG", "FastAPI · RAG"], ["ChromaDB · Groq", "ChromaDB · Groq"]],
-    technologies: ["Angular", "NestJS", "FastAPI", "RAG", "ChromaDB", "Groq", "HuggingFace", "LangChain", "PostgreSQL", "n8n", "Terraform", "Docker", "GitHub Actions"],
+    technologies: ["Angular", "TypeScript", "NestJS", "FastAPI", "RAG", "ChromaDB", "Groq", "HuggingFace", "LangChain", "PostgreSQL", "n8n", "Terraform", "Azure", "Docker", "GitHub Actions", "Trivy"],
     features: [["Services frontend, BFF et RAG séparés, ingestion documentaire et réponses avec sources.", "Separate frontend, BFF and RAG services, document ingestion and source-backed responses."], ["Travail de durcissement OAuth, sessions, échanges HMAC et isolation des conversations documenté dans les PR de consolidation.", "OAuth, session, HMAC exchange and conversation-isolation hardening documented in the consolidation PRs."]],
     validation: ["Tests applicatifs, builds, smoke tests et audits sont séparés dans la CI. Le README signale un blocage de publication FastAPI lié aux advisories ChromaDB : une validation applicative ne vaut pas validation de sécurité complète.", "Application tests, builds, smoke tests and audits are separate CI controls. The README flags FastAPI publication as blocked by ChromaDB advisories: passing application tests is not full security approval."],
     deployment: ["Les services sont conteneurisés avec Docker. Une branche dédiée décrit la VM Azure avec Terraform. Le dépôt GitOps contient les charts Helm et les applications Argo CD pour K3s.", "Docker packages each service. A dedicated branch defines the Azure VM in Terraform. The companion GitOps repository holds Helm charts and Argo CD applications for K3s."],
@@ -68,10 +69,10 @@ const details: Record<string, Detail> = {
     related: ["devorecruiter-gitops"],
   },
   "devorecruiter-gitops": {
-    description: ["J’ai préparé les cinq services de DevoRecruiter pour Kubernetes avec Helm et Argo CD. Le dépôt GitOps sépare leur configuration du code applicatif.", "I prepared five DevoRecruiter services for Kubernetes using Helm and Argo CD. The GitOps repository separates deployment settings from application code."],
+    description: ["J’ai automatisé le déploiement des cinq services de DevoRecruiter sur K3s. Depuis Claude Desktop, je peux consulter l’état du cluster grâce à un serveur MCP.", "I automated deployment of DevoRecruiter’s five services on K3s. An MCP server lets me inspect the cluster from Claude Desktop."],
     architecture: ["Cinq charts Helm décrivent Angular, NestJS BFF, FastAPI, n8n et PostgreSQL. Les Applications et AppProjects Argo CD référencent les valeurs d’environnement ; le dépôt comporte aussi un service MCP d’infrastructure.", "Five Helm charts describe Angular, the NestJS BFF, FastAPI, n8n and PostgreSQL. Argo CD Applications and AppProjects reference environment values; the repository also contains an infrastructure MCP service."],
     flow: [["Images applicatives", "Application images"], ["Valeurs Helm", "Helm values"], ["Argo CD", "Argo CD"], ["Kubernetes", "Kubernetes"]],
-    technologies: ["Helm", "Argo CD", "Kubernetes", "K3s", "GitOps", "MCP", "Dynatrace", "PostgreSQL", "n8n"],
+    technologies: ["Helm", "Argo CD", "Kubernetes", "K3s", "GitOps", "MCP", "Claude Desktop", "Terraform", "Dynatrace", "PostgreSQL", "n8n"],
     features: [["Charts des cinq services, configurations d’environnement et références Argo CD.", "Five service charts, environment configuration and Argo CD references."], ["Configuration des Secrets externes et option de volume persistant Chroma.", "External Secret configuration and an optional persistent Chroma volume."]],
     validation: ["Le rapport de la branche MCP documente cinq pods et cinq services sur le cluster de développement K3s. Il confirme l’installation de Dynatrace et la réception des métriques Kubernetes.", "The MCP branch report documents five pods and five services on the K3s development cluster. It confirms the Dynatrace installation and ingestion of Kubernetes metrics."],
     deployment: ["Argo CD applique les charts Helm sur K3s. Le serveur MCP permet à Claude Desktop de consulter les ressources du cluster et de prévisualiser les plans Terraform. Les opérations sensibles exigent une confirmation et sont journalisées.", "Argo CD applies Helm charts to K3s. The MCP server lets Claude Desktop inspect cluster resources and preview Terraform plans. Sensitive operations require confirmation and are logged."],
@@ -84,21 +85,23 @@ const details: Record<string, Detail> = {
     related: ["devorecruiter"],
   },
   "devsecops-incident-platform": {
-    description: ["Le tableau de bord permet de repérer les incidents prioritaires et de les filtrer par service, gravité ou statut. L’API expose aussi ses métriques à Prometheus.", "The dashboard helps teams prioritise incidents and filter them by service, severity or status. The API also exposes metrics to Prometheus."],
+    description: ["Le tableau de bord aide à repérer les incidents urgents par service, gravité et statut. J’ai conçu une chaîne de livraison qui contrôle les dépendances et l’image Docker de l’API.", "The dashboard helps teams find urgent incidents by service, severity and status. I designed a delivery pipeline that checks the API’s dependencies and Docker image."],
     architecture: ["Le tableau de bord interroge FastAPI. SQLAlchemy gère la persistance dans PostgreSQL et Prometheus collecte les métriques de l’API.", "The dashboard calls FastAPI. SQLAlchemy handles persistence in PostgreSQL and Prometheus collects API metrics."],
     flow: [["Tableau de bord", "Dashboard"], ["FastAPI", "FastAPI"], ["SQLAlchemy", "SQLAlchemy"], ["PostgreSQL", "PostgreSQL"]],
-    technologies: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "Pytest", "Docker", "Jenkins", "Gitleaks", "Trivy", "Prometheus"],
+    technologies: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "pytest", "Docker Compose", "Jenkins", "Gitleaks", "pip-audit", "Trivy", "GHCR", "Prometheus"],
     features: [["API d’incidents, persistance PostgreSQL, healthchecks et métriques.", "Incident API, PostgreSQL persistence, health checks and metrics."], ["Image non-root, tests pytest et contrôles de secrets/analyse statique.", "Non-root image, pytest tests, secret scanning and static analysis."]],
-    validation: ["Les 14 tests locaux ont réussi. La vidéo montre la recherche et les filtres sur trois incidents fictifs dans une base SQLite de test.", "All 14 local tests passed. The video shows search and filters with three sample incidents in a SQLite test database."],
-    deployment: ["Stack Docker Compose locale ; chaîne Jenkins/GHCR/GitOps configurée, sans endpoint public vérifié.", "Local Docker Compose stack; configured Jenkins/GHCR/GitOps path without a verified public endpoint."],
+    validation: ["Les 14 tests locaux ont réussi. J’ai vérifié la recherche et les filtres du tableau de bord sur trois incidents fictifs dans une base SQLite de test.", "All 14 local tests passed. I checked dashboard search and filters against three sample incidents in a SQLite test database."],
+    deployment: ["Le pipeline Jenkins prévoit les tests, la recherche de secrets avec Gitleaks, l’audit des dépendances avec pip-audit et les scans Trivy. Après validation, il publie l’image sur GHCR et met à jour sa référence dans le dépôt GitOps.", "The Jenkins pipeline defines tests, Gitleaks secret scans, pip-audit dependency checks and Trivy scans. After the checks pass, it publishes the image to GHCR and updates its reference in the GitOps repository."],
     limits: [["Les étapes Jenkins et la livraison GitOps restent à vérifier dans un environnement réel.", "Jenkins stages and GitOps delivery still require validation in a real environment."]],
     evidence: "https://github.com/farah-ben-harb/devsecops-incident-platform/actions/runs/43032437149",
+    localVideo: "/project-media/incidents.mp4",
     related: ["gitops-delivery-platform"],
   },
   "gitops-delivery-platform": {
-    description: ["J’ai configuré Argo CD et Kustomize pour livrer ensemble l’API d’incidents, PostgreSQL et la supervision sur Kubernetes.", "I configured Argo CD and Kustomize to deliver the incident API, PostgreSQL and monitoring together on Kubernetes."],
-    architecture: ["Une base Kustomize et un overlay kind alimentent les ressources Argo CD. PostgreSQL utilise un PVC ; les Secrets ne sont pas fournis en clair dans le rendu. Un ServiceMonitor et un dashboard Grafana complètent les manifests.", "A Kustomize base and kind overlay feed Argo CD resources. PostgreSQL uses a PVC; plaintext Secrets are not supplied in the rendered manifests. A ServiceMonitor and Grafana dashboard complement the stack."],
+    description: ["Une nouvelle version de l’API d’incidents se déploie en changeant sa référence dans Git. Argo CD synchronise le cluster Kubernetes avec cette configuration.", "A new incident API release starts with an image reference change in Git. Argo CD synchronises the Kubernetes cluster with that configuration."],
+    architecture: ["Jenkins met à jour la référence de l’image GHCR dans Git. Kustomize adapte les manifestes au cluster kind. Argo CD synchronise l’API, PostgreSQL et les ressources de supervision. Prometheus collecte les métriques que Grafana affiche.", "Jenkins updates the GHCR image reference in Git. Kustomize adapts the manifests for the kind cluster. Argo CD synchronises the API, PostgreSQL and monitoring resources. Prometheus collects the metrics displayed in Grafana."],
     flow: [["Git", "Git"], ["Kustomize", "Kustomize"], ["Argo CD", "Argo CD"], ["API · PostgreSQL", "API · PostgreSQL"]],
+    technologies: ["Git", "Jenkins", "GHCR", "Kustomize", "Argo CD", "Kubernetes", "kind", "PostgreSQL", "PVC", "Prometheus", "Grafana"],
     features: [["Base/overlay, ressources Argo CD, persistance PostgreSQL et contextes de sécurité des Pods.", "Base/overlay, Argo CD resources, PostgreSQL persistence and Pod security contexts."], ["Rendu automatique et assertions sur les images, PVC, Secrets et références Argo CD.", "Automated rendering and assertions on images, PVCs, Secrets and Argo CD references."]],
     validation: ["Le run de référence valide Kustomize, les assertions de configuration et Gitleaks. Il n’exécute pas de synchronisation Argo CD ni de restauration de base.", "The reference run validates Kustomize, configuration assertions and Gitleaks. It does not execute Argo CD synchronization or database restoration."],
     deployment: ["Cluster kind prévu avec images GHCR et Secrets fournis par l’opérateur.", "Intended for kind with GHCR images and operator-supplied Secrets."],
@@ -111,7 +114,7 @@ const details: Record<string, Detail> = {
     related: ["devsecops-incident-platform"],
   },
   "openstack-heat-infrastructure": {
-    description: ["Un modèle Heat décrit deux réseaux, quatre machines virtuelles et deux volumes pour un laboratoire OpenStack. Le réseau d’administration est paramétrable.", "A Heat template defines two networks, four virtual machines and two volumes for an OpenStack lab. The administration network is configurable."],
+    description: ["J’ai décrit un laboratoire OpenStack dans un modèle Heat réutilisable. Il sépare le réseau frontal du réseau interne et prévoit quatre machines virtuelles et deux volumes.", "I defined a reusable OpenStack lab in a Heat template. It separates frontend and internal networks and provisions four virtual machines and two volumes."],
     architecture: ["Heat orchestre réseaux et sous-réseaux Neutron, routeur, instances Nova, volumes Cinder, floating IPs et groupes de sécurité. Les paramètres d’environnement adaptent le template au cloud cible.", "Heat orchestrates Neutron networks/subnets, a router, Nova instances, Cinder volumes, floating IPs and security groups. Environment parameters adapt the template to the target cloud."],
     flow: [["Modèle YAML", "YAML template"], ["Heat", "Heat"], ["Réseaux Neutron", "Neutron networks"], ["VM Nova · Cinder", "Nova VMs · Cinder"]],
     features: [["Templates réseau, calcul et stockage avec dépendances explicites.", "Network, compute and storage templates with explicit dependencies."], ["Accès d’administration restreint par admin_cidr et suppression de l’exposition publique MySQL.", "Administrative access restricted through admin_cidr and removal of public MySQL exposure."]],
@@ -122,20 +125,21 @@ const details: Record<string, Detail> = {
     related: ["k8s-cluster-automation"],
   },
   "k8s-cluster-automation": {
-    description: ["J’ai écrit des playbooks Ansible pour configurer un cluster Kubernetes sur OpenStack et préparer sa supervision avec Prometheus et Grafana.", "I wrote Ansible playbooks to configure a Kubernetes cluster on OpenStack and set up monitoring with Prometheus and Grafana."],
-    architecture: ["Heat décrit les VM et réseaux. Ansible configure les prérequis, containerd et kubeadm, initialise le control plane et joint les workers. Calico fournit le réseau ; Helm et les manifests installent Prometheus, Grafana et Alertmanager.", "Heat defines VMs and networks. Ansible configures prerequisites, containerd and kubeadm, initializes the control plane and joins workers. Calico provides networking; Helm and manifests install Prometheus, Grafana and Alertmanager."],
+    description: ["Avec l’équipe SkySync, j’ai automatisé la création d’un cluster Kubernetes sur OpenStack. Ansible configure les trois nœuds et installe la supervision.", "With the SkySync team, I automated Kubernetes cluster setup on OpenStack. Ansible configures all three nodes and installs monitoring."],
+    architecture: ["Heat prépare une machine pour le plan de contrôle et deux pour les applications. Ansible configure containerd et utilise kubeadm pour réunir les trois nœuds. Calico relie les pods. Prometheus surveille le CPU et la mémoire, Grafana affiche les métriques et Alertmanager relaie les alertes par e-mail.", "Heat provisions one control plane and two workers. Ansible configures containerd and uses kubeadm to join the three nodes. Calico connects the pods. Prometheus monitors CPU and memory, Grafana displays metrics and Alertmanager routes email alerts."],
     flow: [["OpenStack · Heat", "OpenStack · Heat"], ["Ansible · kubeadm", "Ansible · kubeadm"], ["Kubernetes · Calico", "Kubernetes · Calico"], ["Monitoring", "Monitoring"]],
     technologies: ["OpenStack", "Heat", "Ansible", "containerd", "kubeadm", "Kubernetes", "Calico", "Helm", "Prometheus", "Grafana", "Alertmanager"],
     features: [["Automatisation du control plane et des workers, réseau Calico et distribution contrôlée du kubeconfig.", "Control-plane and worker automation, Calico networking and controlled kubeconfig distribution."], ["Durcissement des accès réseau, injection SMTP hors Git et documentation des versions actuelles/proposées.", "Network-access hardening, SMTP injection outside Git and documentation of current/proposed versions."]],
-    validation: ["La CI statique couvre les configurations Heat, Ansible, YAML et shell ainsi que le scan de secrets. Elle ne prouve pas un bootstrap réussi sur un cluster neuf.", "Static CI covers Heat, Ansible, YAML and shell configuration plus secret scanning. It does not prove a successful fresh-cluster bootstrap."],
+    validation: ["L’équipe a testé les alertes sous charge. La CI vérifie aussi la syntaxe des modèles Heat, des playbooks Ansible et des scripts shell, ainsi que la configuration d’Alertmanager.", "The team tested alerts under load. CI also checks Heat templates, Ansible playbooks, shell scripts and the Alertmanager configuration."],
     deployment: ["Lab OpenStack Ubuntu avec Kubernetes/containerd ; versions et compatibilité détaillées dans le dépôt.", "OpenStack Ubuntu lab with Kubernetes/containerd; versions and compatibility are detailed in the repository."],
     limits: [["Un déploiement OpenStack/Kubernetes complet reste à revalider.", "A complete OpenStack/Kubernetes deployment still requires revalidation."], ["La révocation effective de l’ancien identifiant SMTP reste non confirmée par son propriétaire.", "Actual revocation of the historical SMTP credential remains unconfirmed by its owner."]],
     related: ["openstack-heat-infrastructure"],
   },
   "kubernetes-anomaly-detection-openstack": {
-    description: ["L’API attribue un score d’anomalie à chaque pod Kubernetes à partir de sa consommation CPU, de sa mémoire et de ses redémarrages.", "The API scores each Kubernetes pod for anomalies based on CPU usage, memory and restarts."],
+    description: ["Quels pods montrent un comportement inhabituel ? Mon API croise les mesures de CPU, de mémoire et de redémarrages pour signaler les anomalies sur Kubernetes.", "Which pods are behaving unusually? My API combines CPU, memory and restart metrics to flag anomalies on Kubernetes."],
     architecture: ["FastAPI interroge Prometheus, normalise l’historique avec StandardScaler et entraîne Isolation Forest. Les endpoints /detect et /metrics exposent les résultats et la télémétrie du service.", "FastAPI queries Prometheus, normalises historical metrics with StandardScaler and trains Isolation Forest. The /detect and /metrics endpoints expose results and service telemetry."],
     flow: [["Prometheus", "Prometheus"], ["StandardScaler", "StandardScaler"], ["Isolation Forest", "Isolation Forest"], ["FastAPI · scores", "FastAPI · scores"]],
+    technologies: ["Python", "FastAPI", "Prometheus", "scikit-learn", "Isolation Forest", "Docker", "Kubernetes", "OpenStack"],
     features: [["Collecte Prometheus, entraînement/détection et export de métriques.", "Prometheus collection, training/detection and metrics export."], ["Docker non-root, probes Kubernetes, ressources bornées et erreurs génériques.", "Non-root Docker, Kubernetes probes, bounded resources and generic errors."]],
     validation: ["Les quatre tests pytest ont réussi en local. J’ai également testé /detect avec 120 échantillons simulés et un pod présentant un pic de consommation.", "All four pytest tests passed locally. I also tested /detect with 120 simulated samples and a pod with a spike in resource usage."],
     deployment: ["Conteneur Docker et manifeste Kubernetes dépendant d’un endpoint Prometheus accessible.", "Docker container and Kubernetes manifest dependent on a reachable Prometheus endpoint."],
@@ -143,29 +147,32 @@ const details: Record<string, Detail> = {
     evidence: "https://github.com/farah-ben-harb/kubernetes-anomaly-detection-openstack/actions/runs/43030635364",
   },
   "flask-azure-devops-pipeline": {
-    description: ["GitHub Actions teste l’application Flask et vérifie la construction de son image Docker. Terraform décrit la machine virtuelle Azure prévue pour l’héberger.", "GitHub Actions tests the Flask app and checks its Docker build. Terraform defines the Azure virtual machine intended to host it."],
-    architecture: ["GitHub Actions teste l’application et contrôle le build Docker. Terraform décrit une VM Linux Azure. Prometheus, Grafana et Alertmanager constituent la stack de supervision Docker Compose.", "GitHub Actions tests the application and checks the Docker build. Terraform defines an Azure Linux VM. Prometheus, Grafana and Alertmanager form the Docker Compose monitoring stack."],
+    description: ["J’ai construit une chaîne CI/CD pour une application Flask, des tests automatiques à la livraison sur une VM Azure. Un tableau de bord Grafana permet de suivre le trafic et la santé du serveur.", "I built a CI/CD pipeline for a Flask app, from automated testing to delivery on an Azure VM. A Grafana dashboard tracks traffic and server health."],
+    architecture: ["GitHub Actions lance pytest et construit l’image Docker. Terraform décrit la VM Linux sur Azure. Prometheus collecte les métriques de l’application, de la machine et des conteneurs. Grafana affiche la latence et le trafic, et Alertmanager relaie les alertes.", "GitHub Actions runs pytest and builds the Docker image. Terraform defines the Azure Linux VM. Prometheus collects metrics from the app, host and containers. Grafana shows latency and traffic, and Alertmanager routes alerts."],
     flow: [["Flask · pytest", "Flask · pytest"], ["GitHub Actions", "GitHub Actions"], ["Docker · scans", "Docker · scans"], ["Terraform · Azure", "Terraform · Azure"]],
+    technologies: ["Python", "Flask", "pytest", "Docker", "Docker Compose", "GitHub Actions", "Terraform", "Azure", "Linux", "Prometheus", "Grafana", "Alertmanager"],
     features: [["Application Flask, tests, image non-root et métriques Prometheus.", "Flask application, tests, non-root image and Prometheus metrics."], ["Validation Terraform statique, credentials externalisés et publication/déploiement sous contrôle manuel.", "Static Terraform validation, externalised credentials and manually controlled publication/deployment."]],
     validation: ["Les trois tests pytest ont réussi en local. Les endpoints /health et /metrics répondent avec le statut HTTP 200.", "All three pytest tests passed locally. The /health and /metrics endpoints return HTTP 200."],
-    deployment: ["Exécution Docker locale et chemin Terraform vers une VM Azure. Aucun lien d’application déployée n’est confirmé.", "Local Docker execution and a Terraform path to an Azure VM. No deployed application URL is confirmed."],
+    deployment: ["La publication sur Docker Hub et le déploiement Azure se déclenchent manuellement depuis la branche principale. Le pipeline vérifie le plan Terraform avant son application dans un environnement protégé.", "Docker Hub publication and Azure deployment require manual triggers from the main branch. The pipeline checks the Terraform plan before applying it in a protected environment."],
     limits: [["L’ancien secret SMTP reste à révoquer par le propriétaire ; sa suppression du code ne suffit pas.", "The historical SMTP credential still requires owner revocation; removing it from source is insufficient."], ["La livraison Azure et les alertes réelles restent à valider dans un environnement autorisé.", "Azure delivery and real alerting still require validation in an authorised environment."]],
     evidence: "https://github.com/farah-ben-harb/flask-azure-devops-pipeline/actions/runs/43025881321",
   },
   "alif-app": {
-    description: ["Alif centralise les dons, les stocks et le suivi vétérinaire pour aider les associations à coordonner la prise en charge des animaux.", "Alif brings donations, inventory and veterinary records together to help animal welfare organisations coordinate care."],
-    architecture: ["Angular accède à des microservices Spring Boot via une passerelle Spring Cloud. Eureka fournit la découverte des services ; MySQL conserve les données métier. Le dépôt comprend aussi des modules Python orientés IA.", "Angular accesses Spring Boot microservices through a Spring Cloud gateway. Eureka provides service discovery; MySQL stores business data. The repository also includes AI-oriented Python modules."],
+    description: ["Avec l’équipe SkySync, j’ai développé Alif pour relier refuges, donateurs et vétérinaires. Les associations peuvent suivre les dons, anticiper leurs besoins en nourriture et organiser les rendez-vous.", "With the SkySync team, I built Alif to connect shelters, donors and vets. Organisations can track donations, forecast food needs and schedule appointments."],
+    architecture: ["L’interface Angular passe par une passerelle Spring Cloud qui vérifie les jetons d’accès. Eureka localise les microservices Spring Boot. MySQL conserve les données des associations et un service Python recommande des produits selon les stocks.", "The Angular frontend calls a Spring Cloud gateway that checks access tokens. Eureka locates the Spring Boot services. MySQL stores organisation data, and a Python service recommends products based on stock levels."],
     flow: [["Angular", "Angular"], ["Gateway · Eureka", "Gateway · Eureka"], ["Spring Boot", "Spring Boot"], ["MySQL", "MySQL"]],
-    features: [["Modules frontend, services métier, gateway et découverte de services.", "Frontend modules, domain services, gateway and service discovery."]],
+    technologies: ["Angular", "Java", "Spring Boot", "Spring Cloud", "Eureka", "API Gateway", "MySQL", "Python", "Docker"],
+    features: [["Les donateurs peuvent proposer de l’argent ou du matériel et suivre leur contribution.", "Donors can offer money or supplies and track their contribution."], ["Les associations peuvent rapprocher les signalements d’animaux perdus et planifier les consultations vétérinaires.", "Organisations can match lost animal reports and schedule veterinary appointments."]],
     validation: ["L’interface Angular a été compilée et ouverte en local pour vérifier la page d’accueil.", "The Angular frontend was built and opened locally to check the homepage."],
     deployment: ["Stack microservices locale ; manifests Kubernetes disponibles dans le dépôt complémentaire.", "Local microservice stack; Kubernetes manifests are available in the companion repository."],
     limits: [["Pas de démonstration publique de bout en bout vérifiée. Le visuel du dépôt n’est pas une preuve de déploiement.", "No verified public end-to-end demo. Repository artwork is not deployment evidence."]],
     related: ["Alif.tn-App-k8s"],
   },
   "Alif.tn-App-k8s": {
-    description: ["Les manifestes Kubernetes décrivent les services Alif et leur base MySQL. MetalLB permet de les exposer sur un cloud privé.", "The Kubernetes manifests define Alif’s services and MySQL database. MetalLB provides external access on a private cloud."],
+    description: ["J’ai préparé les manifestes Kubernetes pour héberger Alif sur un cloud privé. MetalLB attribue une adresse à l’interface web et la passerelle dirige les requêtes vers les services métier.", "I prepared Kubernetes manifests for hosting Alif on a private cloud. MetalLB assigns an address to the web frontend and the gateway routes requests to the application services."],
     architecture: ["Deployments et Services décrivent les composants Alif et MySQL. MetalLB fournit un chemin d’exposition adapté à un cluster sans load balancer cloud managé.", "Deployments and Services describe Alif components and MySQL. MetalLB provides an exposure path for a cluster without a managed cloud load balancer."],
     flow: [["MetalLB", "MetalLB"], ["Service HTTP", "HTTP service"], ["Frontend Angular", "Angular frontend"], ["API Gateway", "API Gateway"]],
+    technologies: ["Kubernetes", "MetalLB", "YAML", "Docker", "Angular", "API Gateway", "MySQL"],
     features: [["Manifests applicatifs, ressources MySQL et exemples de configuration MetalLB.", "Application manifests, MySQL resources and MetalLB configuration examples."]],
     validation: ["Preuves disponibles : manifests et documentation. Aucune exécution de cluster ou CI applicative complète n’est attestée.", "Available evidence: manifests and documentation. No cluster execution or complete application CI is established."],
     deployment: ["Kubernetes privé, dépendant des images Alif et de la configuration réseau du cluster.", "Private Kubernetes, dependent on Alif images and cluster networking configuration."],
@@ -230,15 +237,18 @@ const details: Record<string, Detail> = {
 
 const identities = [
   ...projects.map((p) => ({ ...p, slug: p.repository.split("/").at(-1)! })),
-  ...otherProjects.map((p) => ({ ...p, technologies: p.stack.split(" · "), slug: p.repository.split("/").at(-1)!, liveDemo: undefined })),
+  ...otherProjects.map((p) => ({ ...p, technologies: p.stack.split(" · "), slug: p.repository.split("/").at(-1)! })),
 ];
 
 export const caseStudies = identities.map((project) => {
   const content = details[project.slug];
   if (!content) throw new Error(`Missing project case study: ${project.slug}`);
-  const media = projectMedia[project.slug];
-  if (!media?.captures.length) throw new Error(`Missing project visuals: ${project.slug}`);
-  return { ...project, ...content, media, technologies: content.technologies ?? project.technologies };
+  return {
+    ...project,
+    ...content,
+    linkedIn: projectVideos[project.slug],
+    technologies: content.technologies ?? project.technologies,
+  };
 });
 export type CaseStudy = (typeof caseStudies)[number];
 export const findCaseStudy = (slug: string) => caseStudies.find((project) => project.slug === slug);
