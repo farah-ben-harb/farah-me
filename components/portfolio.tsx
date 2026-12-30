@@ -23,12 +23,11 @@ export function Portfolio({ locale }: { locale: Locale }) {
     <main id="content">
       <header className="home-intro">
         <div>
-          <p className="home-role">{t("Élève-ingénieure à ESPRIT", "Engineering student at ESPRIT")}</p>
           <h1>Farah <span>Ben Harb</span></h1>
-          <p className="home-specialty">Cloud, DevSecOps & MLOps</p>
+          <p className="home-specialty">Cloud · DevSecOps · MLOps</p>
           <p className="home-summary">{t(
-            "J’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes. Chez Devoteam, j’ai créé des infrastructures Azure avec Terraform.",
-            "I automate application and AI model deployments on Kubernetes. At Devoteam, I built Azure infrastructure with Terraform.",
+            "J’automatise le déploiement d’applications et de modèles d’IA sur Kubernetes. J’intègre les tests et les contrôles de sécurité dès la mise en ligne du code.",
+            "I automate the deployment of applications and AI models on Kubernetes. I run tests and security checks as soon as I push code.",
           )}</p>
           <a className="action" href="#projects">
             {t("Découvrir mes projets", "Explore my projects")}<ArrowDown aria-hidden="true" />
