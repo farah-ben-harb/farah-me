@@ -126,18 +126,13 @@ section, article, details { scroll-margin-top: 1rem; }
   min-height: min(48rem, calc(100svh - 5.6rem));
   padding-block: clamp(2.5rem, 5vw, 4.5rem);
 }
-.home-role {
-  display: flex;
-  align-items: center;
-  gap: .8rem;
-  color: var(--muted);
-  font: .78rem/1.5 ui-monospace, monospace;
-  text-transform: uppercase;
-  letter-spacing: .09em;
+.wordmark span {
+  color: var(--accent);
+  font-family: ui-monospace, Consolas, monospace;
+  letter-spacing: -.08em;
 }
-.home-role::before { content: ""; width: 1.6rem; height: 1px; background: var(--accent); }
 .home-intro h1 {
-  margin-block: 1.55rem 1.5rem;
+  margin-bottom: 1.5rem;
   font-size: clamp(4.25rem, 6.85vw, 6.25rem);
   line-height: .96;
   letter-spacing: -.065em;
@@ -530,9 +525,8 @@ section, article, details { scroll-margin-top: 1rem; }
   .site-header { gap: .5rem; padding-bottom: .65rem; }
   .nav-links a { padding-inline: .43rem; }
   .home-intro { grid-template-columns: 1fr; gap: 1.65rem; padding-block: 2.25rem; }
-  .home-intro h1 { font-size: clamp(2.1rem, 10.4vw, 4.2rem); margin-block: 1rem; }
+  .home-intro h1 { font-size: clamp(2.1rem, 10.4vw, 4.2rem); margin-bottom: 1rem; }
   .home-intro h1 span { display: inline; }
-  .home-role { font-size: .72rem; }
   .home-specialty { font-size: 1.05rem; }
   .home-summary { font-size: .98rem; }
   .home-intro .action { margin-top: 1.3rem; }

@@ -23,7 +23,7 @@ for (const locale of ["fr", "en"]) {
   const profile = await get(`${prefix}/profile`);
   const catalog = await get(`${prefix}/projects`);
   const selected = [...home.split('id="projects"')[1].split('</section>')[0].matchAll(/href="((?:\/en)?\/projects\/[^"#?]+)"/g)].map(match => match[1]);
-  assert.ok(home.includes('class="home-intro"') && home.includes('Cloud, DevSecOps &amp; MLOps'), `${locale}: introduction before featured projects`);
+  assert.ok(home.includes('class="home-intro"') && home.includes('Cloud · DevSecOps · MLOps'), `${locale}: introduction before featured projects`);
   assert.ok(home.includes('<h1>Farah <span>Ben Harb</span></h1>'), `${locale}: personal headline`);
   const demo = home.match(/class="text-link collection-demo" href="([^"]+)"/)?.[1];
   assert.ok(demo && catalog.includes(`href="${demo}"`), `${locale}: home links to the verified football demo`);
