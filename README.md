@@ -6,7 +6,7 @@ Production: [farah-me.vercel.app](https://farah-me.vercel.app)
 
 ## What This Portfolio Shows
 
-- Concise bilingual home pages at `/` and `/en`, with an interactive retro computer, six featured projects, twelve expandable project links, skills, education, experience and credentials
+- Concise bilingual home pages at `/` and `/en`, with a keyboard-accessible project terminal, six featured projects, twelve expandable project links, skills, education, experience and credentials
 - Dedicated FR/EN project catalogs at `/projects` and `/en/projects`, grouped by AI and MLOps, Cloud and DevSecOps, web applications and other projects
 - Dedicated FR/EN profile pages at `/profile` and `/en/profile`, separating experience, expandable skills, education and credentials
 - Fifteen main projects and three companion links keep all 18 repository case studies accessible. OpenStack Heat and Kubernetes Cluster Automation share one card with explicit infrastructure/cluster links and reciprocal links between their detail pages. DevoRecruiter and Alif retain their deployment repositories as companion links.

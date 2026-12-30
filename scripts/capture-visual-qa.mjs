@@ -57,7 +57,7 @@ async function capture(spec) {
       const prefix = locale === "en" ? "/en" : "";
       const valid = await evaluate(`(() => {
         return document.querySelector(".home-intro h1").textContent === "Farah Ben Harb"
-          && document.querySelector(".computer img").naturalWidth > 0
+          && document.querySelectorAll(".project-terminal a").length === 3
           && document.querySelector("#footballmatch-ai-platform-mlops .project-details-link").pathname === "${prefix}/projects/footballmatch-ai-platform-mlops"
           && document.querySelector(".home-collection .collection-demo").href.endsWith("/docs")
           && document.querySelector(".nav-links a[href='#projects']") !== null;
@@ -66,13 +66,14 @@ async function capture(spec) {
     }
     if (spec.name.startsWith("home")) {
       const prefix = spec.route === "/en" ? "/en" : "";
-      await evaluate('document.querySelector(".computer .screen-controls button:last-child").click()');
-      if (!(await evaluate(`document.querySelector(".computer .screen-controls a").pathname === "${prefix}/projects/k8s-cluster-automation"`))) throw new Error("Project selection failed");
-      await evaluate('document.querySelector(".computer .screen-bar button").click()');
-      if (!(await evaluate('document.querySelector(".project-monitor").open && document.querySelector(".screen-description").textContent.length > 0'))) throw new Error("Project monitor failed");
-      await evaluate('document.querySelector(".project-monitor .screen-controls button:first-child").click()');
-      await evaluate('document.querySelector(".project-monitor .screen-bar button").click()');
-      if (!(await evaluate('!document.querySelector(".project-monitor").open && document.querySelector(".computer .screen-title").textContent === "DevoRecruiter"'))) throw new Error("Monitor close or selection failed");
+      const paths = await evaluate('[...document.querySelectorAll(".project-terminal a")].map(link => link.pathname)');
+      const expected = ["devorecruiter", "footballmatch-ai-platform-mlops", "crm-intelligence-mlops"];
+      if (!expected.every((slug, index) => paths[index] === `${prefix}/projects/${slug}`)) throw new Error("Terminal project links failed");
+      await evaluate('document.querySelector(".project-terminal a").focus()');
+      for (const [key, index] of [["ArrowDown", 1], ["ArrowUp", 0], ["ArrowUp", 2]]) {
+        await send("Input.dispatchKeyEvent", { type: "keyDown", key, code: key, windowsVirtualKeyCode: key === "ArrowDown" ? 40 : 38 });
+        if (await evaluate("document.activeElement.pathname") !== paths[index]) throw new Error("Terminal keyboard navigation failed");
+      }
       await evaluate('document.querySelector(".more-projects summary").click()');
       if (!(await evaluate('document.querySelector(".more-projects").open && document.querySelectorAll(".more-projects li").length === 12'))) throw new Error("Project list expansion failed");
     }
