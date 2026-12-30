@@ -42,10 +42,14 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
             <h1 id="project-title">{project.name}</h1>
             <p className="project-lead">{tr(locale, project.description)}</p>
             <div className="actions">
+              {project.media.linkedIn && (
+                <a className="action action-primary linkedin-video" href={project.media.linkedIn.url}
+                  target="_blank" rel="noopener noreferrer">
+                  <PlayCircle aria-hidden="true" />
+                  {t("Vidéo sur LinkedIn", "Video on LinkedIn")} · {project.media.linkedIn.duration}
+                </a>
+              )}
               {project.liveDemo && <a className="action action-outline demo-link" href={project.liveDemo}>{t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" /></a>}
-              {project.media.teamVideo && <a className="action action-primary" href={project.media.teamVideo}>
-                <PlayCircle aria-hidden="true" />{t("Vidéo SkySync sur LinkedIn", "SkySync video on LinkedIn")}
-              </a>}
               <a className="action action-outline" href={project.repository}><GithubLogo aria-hidden="true" />{t("Code sur GitHub", "Code on GitHub")}</a>
             </div>
           </div>
