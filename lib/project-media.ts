@@ -49,37 +49,37 @@ export const projectMedia: Record<string, ProjectMedia> = {
   },
   "devorecruiter-gitops": {
     captures: [
-      capture("gitops-services", ["Applications", "Applications"], "Les cinq applications Argo CD et leurs fichiers Helm, d’après les manifestes de développement.", "Five Argo CD applications and their Helm files, based on the development manifests."),
-      capture("gitops-bootstrap", ["Initialisation", "Bootstrap"], "Le manifeste Kustomize regroupe le projet Argo CD et les cinq applications de développement.", "Kustomize groups the Argo CD project and its five development applications."),
-      capture("gitops-frontend", ["Frontend", "Frontend"], "Configuration Helm du frontend en développement, avec le service Kubernetes et les deux sondes de santé.", "Development Helm settings for the frontend, including its Kubernetes service and both health probes."),
+      capture("gitops-services", ["Applications", "Applications"], "Vue des cinq applications Argo CD reconstituée à partir des manifestes Helm de développement.", "Five Argo CD applications visualized from the development Helm manifests."),
+      capture("gitops-bootstrap", ["Initialisation", "Bootstrap"], "Schéma d’initialisation d’après les manifestes. Kustomize regroupe le projet Argo CD et cinq applications.", "Bootstrap diagram based on the manifests. Kustomize groups the Argo CD project and five applications."),
+      capture("gitops-frontend", ["Frontend", "Frontend"], "Synthèse des valeurs Helm du frontend en développement, dont les sondes de santé et les limites de ressources.", "Summary of the frontend Helm settings for development, including health probes and resource limits."),
     ],
   },
   "Application-Airport-Management": {
     captures: [
-      capture("airport-departures", ["Départs", "Departures"], "Résultat de FlightService sur quatre vols fictifs vers Paris. Trois départs sont prévus du 1ᵉʳ au 7 juin.", "FlightService results for four sample flights to Paris. Three depart between 1 and 7 June."),
-      capture("airport-plane", ["Planning", "Schedule"], "Planning de trois vols fictifs affectés au même Boeing dans FlightService.", "Three sample flights assigned to the same Boeing in FlightService."),
-      capture("airport-delay", ["Retard", "Delay"], "Sur le vol Tunis–Paris de l’exemple C#, GetDelay calcule 30 minutes de retard à l’arrivée.", "GetDelay calculates a 30-minute arrival delay for the sample Tunis–Paris flight in the C# console."),
+      capture("airport-departures", ["Départs", "Departures"], "Visualisation des résultats de FlightService sur quatre vols fictifs. Trois départs ont lieu du 1ᵉʳ au 7 juin.", "FlightService results visualized for four sample flights. Three depart between 1 and 7 June."),
+      capture("airport-plane", ["Planning", "Schedule"], "Planning de démonstration pour trois vols fictifs affectés au même Boeing dans FlightService.", "Sample schedule for three flights assigned to the same Boeing in FlightService."),
+      capture("airport-delay", ["Retard", "Delay"], "Visualisation du calcul C# de GetDelay. Le vol Tunis–Paris de l’exemple arrive avec 30 minutes de retard.", "Visualization of the C# GetDelay calculation. The sample Tunis–Paris flight arrives 30 minutes late."),
     ],
   },
   "wefarm-smart-agriculture-platform": {
     captures: [
       capture("wefarm-plots", ["Terrains", "Land listings"], "Aperçu de la liste des terrains avec les photos de WeFarm et trois parcelles fictives.", "Land listings using WeFarm’s photos and three sample plots."),
-      capture("wefarm-equipment", ["Équipement", "Equipment"], "Exemple de fiche d’équipement avec une photo de WeFarm, un stock et un prix fictifs.", "Sample equipment listing with a WeFarm photo and illustrative stock and pricing."),
-      capture("wefarm-events", ["Événements", "Events"], "Aperçu de la réservation d’un atelier fictif à partir de la vue des événements de WeFarm.", "Sample workshop booking based on WeFarm’s events view."),
+      capture("wefarm-equipment", ["Équipement", "Equipment"], "Fiche de démonstration avec une photo de WeFarm. Le stock et le prix sont fictifs.", "Demo listing with a WeFarm photo and sample stock and pricing."),
+      capture("wefarm-events", ["Événements", "Events"], "Vue de démonstration de la réservation d’un atelier fictif à partir des photos de WeFarm.", "Sample workshop booking based on WeFarm’s event view and photos."),
     ],
   },
   "QuantumEscape-Game-2D-SDL": {
     captures: [
-      capture("quantum-cover", ["Menu", "Menu"], "Décor du menu et vaisseau issus des fichiers du jeu.", "Menu artwork and spacecraft from the game assets."),
+      capture("quantum-cover", ["Menu", "Menu"], "Menu reconstitué avec les boutons, le vaisseau et le décor du jeu.", "Menu reconstructed from the game’s buttons, spacecraft and background."),
       capture("quantum-level", ["Niveau 1", "Level 1"], "Vue du premier niveau à partir du décor utilisé par SDL.", "First level using the background loaded by SDL."),
       capture("quantum-passed", ["Réussite", "Victory"], "Écran de réussite chargé par SDL à partir du fichier passed.png du jeu.", "Success screen loaded by SDL from the game’s passed.png asset."),
     ],
   },
   "SmartFarm-Desktop-Application": {
     captures: [
-      capture("smartfarm-events", ["Calendrier", "Calendar"], "Calendrier Qt de SmartFarm avec quatre événements fictifs liés aux fournisseurs.", "SmartFarm’s Qt calendar with four sample supplier events."),
-      capture("smartfarm-entry", ["Ajout", "New supplier"], "Formulaire Qt de création d’un fournisseur avec des coordonnées fictives.", "Qt form for adding a supplier with sample contact details."),
-      capture("smartfarm-suppliers", ["Fournisseurs", "Suppliers"], "Liste Qt de quatre fournisseurs fictifs avec recherche par nom et tri par produit.", "Qt list of four sample suppliers with name search and product sorting."),
+      capture("smartfarm-events", ["Calendrier", "Calendar"], "Calendrier Qt restylé pour la démonstration avec quatre événements fictifs liés aux fournisseurs.", "Restyled Qt calendar with four sample supplier events."),
+      capture("smartfarm-entry", ["Ajout", "New supplier"], "Formulaire Qt de démonstration pour ajouter un fournisseur avec des coordonnées fictives.", "Qt demo form for adding a supplier with sample contact details."),
+      capture("smartfarm-suppliers", ["Fournisseurs", "Suppliers"], "Vue de démonstration de quatre fournisseurs fictifs avec recherche par nom et tri par produit.", "Demo view of four sample suppliers with name search and product sorting."),
     ],
   },
   "CryptoCurrency-Project": {
@@ -91,9 +91,9 @@ export const projectMedia: Record<string, ProjectMedia> = {
   },
   "CampusIdeas-SPA": {
     captures: [
-      capture("campus-suggestion", ["Détail", "Details"], "Fiche Angular d’une suggestion fictive de potager partagé sur le campus.", "Angular detail view for a sample campus garden proposal."),
-      capture("campus-list", ["Suggestions", "Suggestions"], "Liste Angular de trois suggestions fictives avec leur statut et leurs votes.", "Angular list of three sample suggestions showing their status and votes."),
-      capture("campus-entry", ["Formulaire", "Form"], "Saisie d’une idée de potager dans le formulaire Angular avec validation des champs obligatoires.", "A campus garden proposal in the Angular form with required fields validated."),
+      capture("campus-suggestion", ["Détail", "Details"], "Fiche Angular restylée pour la démonstration. La proposition fictive de potager a reçu dix votes.", "Restyled Angular demo showing a sample campus garden proposal with ten votes."),
+      capture("campus-list", ["Suggestions", "Suggestions"], "Vue de démonstration de la liste Angular. Trois suggestions fictives affichent leur statut et leurs votes.", "Angular list demo showing the status and votes for three sample suggestions."),
+      capture("campus-entry", ["Formulaire", "Form"], "Formulaire Angular restylé pour la démonstration, avec les champs obligatoires renseignés.", "Restyled Angular demo form with all required fields filled in."),
     ],
   },
 };
