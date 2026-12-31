@@ -79,13 +79,14 @@ const featured = [
   { slug: "kubernetes-anomaly-detection-openstack", icon: Pulse, domain: ["Observabilité", "Observability"], tools: "Prometheus · Isolation Forest" },
 ] as const;
 
+const terminalSelection = ["devorecruiter", "footballmatch-ai-platform-mlops", "crm-intelligence-mlops"];
+
 const remaining = categories.flatMap(({ entries }) => entries.flatMap(({ slug, companion }) =>
   companion ? [slug, companion.slug] : [slug]
 )).filter(slug => !featured.some(item => item.slug === slug));
 
 export function terminalProjects(locale: Locale) {
-  const order = [...featured.map(item => item.slug), ...remaining];
-  return order.map(slug => {
+  return terminalSelection.map(slug => {
     const detail = project(slug);
     const highlight = featured.find(item => item.slug === slug);
     return {

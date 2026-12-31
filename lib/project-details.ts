@@ -5,17 +5,20 @@ import type { Locale } from "./portfolio-copy";
 type Text = readonly [string, string];
 type Detail = {
   description: Text;
-  architecture: Text;
+  goals: readonly [Text, Text, Text];
   flow: readonly Text[];
   paths?: readonly { label: Text; steps: readonly Text[] }[];
-  diagram?: string;
   technologies?: string[];
 };
 
 const details: Record<string, Detail> = {
   "footballmatch-ai-platform-mlops": {
-    description: ["À partir d’une vidéo de match, ma plateforme suit les joueurs et le ballon, puis renvoie une vidéo annotée et un bilan des détections. Le traitement fonctionne sur CPU.", "My platform tracks players and the ball in match footage, then returns an annotated video and a detection summary. It runs on a CPU."],
-    architecture: ["FastAPI lance une tâche en arrière-plan. OpenCV extrait les images, YOLO11 détecte les joueurs et le ballon, puis ByteTrack attribue un identifiant à chaque trajectoire. MLflow conserve les paramètres, les métriques et la vidéo annotée pour comparer les analyses.", "FastAPI starts a background job. OpenCV samples frames, YOLO11 detects players and the ball, and ByteTrack assigns an ID to each track. MLflow stores parameters, metrics and annotated footage so runs can be compared."],
+    description: ["Ma plateforme transforme une vidéo de match en séquences annotées et en données de suivi pour les analystes. Le traitement fonctionne sur CPU.", "I built a platform that turns match footage into annotated video and structured data for analysts. It runs on a CPU."],
+    goals: [
+      ["Détecter les joueurs et le ballon avec YOLO11, puis suivre leurs trajectoires avec ByteTrack.", "Detect players and the ball with YOLO11, then track their movements with ByteTrack."],
+      ["Utiliser K-Means pour regrouper les joueurs par couleur de maillot.", "Group players by jersey colour using K-Means."],
+      ["Comparer les analyses grâce aux métriques et aux vidéos enregistrées dans MLflow.", "Compare runs using the metrics and video clips stored in MLflow."],
+    ],
     flow: [["Vidéo", "Video"], ["FastAPI · OpenCV", "FastAPI · OpenCV"], ["YOLO11 · ByteTrack", "YOLO11 · ByteTrack"], ["Vidéo annotée", "Annotated video"]],
     paths: [
       { label: ["Expériences", "Experiments"], steps: [["Résultats", "Results"], ["MLflow", "MLflow"], ["Métriques et vidéo", "Metrics and video"]] },
@@ -25,8 +28,12 @@ const details: Record<string, Detail> = {
     technologies: ["Python", "FastAPI", "OpenCV", "YOLO11", "ByteTrack", "K-Means", "MLflow", "GitHub Actions", "Docker", "Trivy", "GHCR", "K3s", "Helm", "Argo CD", "Azure Container Apps", "Prometheus", "Grafana"],
   },
   "crm-intelligence-mlops": {
-    description: ["Mini CRM suggère un domaine technique à partir des compétences d’un profil. Par exemple, Python, Airflow et MLflow orientent la prédiction vers le MLOps.", "Mini CRM suggests a technical specialisation based on a profile’s skills. For example, Python, Airflow and MLflow lead to an MLOps prediction."],
-    architecture: ["Le modèle transforme les compétences en vecteurs TF-IDF et classe chaque profil parmi trois domaines, Backend, DevOps et MLOps. Kubeflow Pipelines orchestre l’entraînement sur 30 profils fictifs. MLflow conserve les versions du modèle que FastAPI peut charger.", "The model converts skills into TF-IDF vectors and classifies each profile as Backend, DevOps or MLOps. Kubeflow Pipelines orchestrates training on 30 synthetic profiles. MLflow tracks the model versions that FastAPI can load."],
+    description: ["Mini CRM suggère une spécialité à partir des compétences d’un profil fictif. J’ai construit le pipeline qui permet de suivre chaque version du modèle, de l’entraînement au test sur AWS.", "Mini CRM suggests a specialisation based on a sample profile’s skills. I built a pipeline to track each model version from training to testing on AWS."],
+    goals: [
+      ["Distinguer les profils Backend, DevOps et MLOps à partir de leurs compétences.", "Classify profiles as Backend, DevOps or MLOps based on their skills."],
+      ["Automatiser l’entraînement avec Kubeflow et enregistrer les modèles candidats dans MLflow.", "Automate training with Kubeflow and register candidate models in MLflow."],
+      ["Tester une nouvelle version sur EC2 avant de la proposer pour la production.", "Test a new version on EC2 before proposing it for production."],
+    ],
     flow: [["Compétences", "Skills"], ["TF-IDF", "TF-IDF"], ["Régression logistique", "Logistic regression"], ["FastAPI", "FastAPI"]],
     paths: [
       { label: ["Entraînement", "Training"], steps: [["Profils fictifs", "Synthetic profiles"], ["Kubeflow Pipelines", "Kubeflow Pipelines"], ["MLflow Model Registry", "MLflow Model Registry"]] },
@@ -35,9 +42,12 @@ const details: Record<string, Detail> = {
     technologies: ["Python", "FastAPI", "scikit-learn", "TF-IDF", "Kubeflow Pipelines", "MLflow Model Registry", "K3s", "AWS S3", "AWS ECR", "AWS EC2", "AWS SSM", "Terraform", "Ansible", "Docker", "GitHub Actions"],
   },
   devorecruiter: {
-    diagram: "/architecture/devorecruiter.png",
-    description: ["DevoRecruiter aide les recruteurs à consulter leurs documents. L’assistant retrouve les passages utiles et cite les sources de chaque réponse.", "DevoRecruiter helps recruiters navigate their documents. The assistant finds relevant passages and cites its sources in each answer."],
-    architecture: ["Angular transmet la question à NestJS, qui appelle le service FastAPI. Celui-ci recherche les passages pertinents dans ChromaDB avant de générer une réponse avec Groq.", "Angular sends the question to NestJS, which calls FastAPI. The service retrieves relevant passages from ChromaDB before generating an answer with Groq."],
+    description: ["J’ai développé un assistant qui répond aux questions des recruteurs à partir de leurs documents. Il cite les passages qui permettent de vérifier chaque réponse.", "I built an assistant that lets recruiters ask questions about their documents in natural language. Each answer points to the passages used so recruiters can verify the information."],
+    goals: [
+      ["Retrouver les passages pertinents dans ChromaDB et générer une réponse avec Groq.", "Retrieve relevant passages from ChromaDB and generate an answer with Groq."],
+      ["Automatiser le traitement des fiches de poste avec n8n.", "Automate job description processing with n8n."],
+      ["Tester chaque service et analyser ses dépendances avant de publier son image Docker.", "Test each service and scan its dependencies before publishing its Docker image."],
+    ],
     flow: [["Angular", "Angular"], ["NestJS · BFF", "NestJS · BFF"], ["FastAPI · RAG", "FastAPI · RAG"], ["ChromaDB · Groq", "ChromaDB · Groq"]],
     paths: [
       { label: ["Livraison", "Delivery"], steps: [["GitHub Actions", "GitHub Actions"], ["Docker", "Docker"], ["Argo CD", "Argo CD"], ["K3s", "K3s"]] },
@@ -46,8 +56,12 @@ const details: Record<string, Detail> = {
     technologies: ["Angular", "TypeScript", "NestJS", "FastAPI", "RAG", "ChromaDB", "Groq", "HuggingFace", "LangChain", "PostgreSQL", "n8n", "Terraform", "Azure", "Docker", "GitHub Actions", "Trivy"],
   },
   "devorecruiter-gitops": {
-    description: ["J’ai automatisé le déploiement des cinq services de DevoRecruiter sur K3s. Depuis Claude Desktop, je peux consulter l’état du cluster grâce à un serveur MCP.", "I automated deployment of DevoRecruiter’s five services on K3s. An MCP server lets me inspect the cluster from Claude Desktop."],
-    architecture: ["Cinq charts Helm décrivent Angular, NestJS BFF, FastAPI, n8n et PostgreSQL. Les Applications et AppProjects Argo CD référencent les valeurs d’environnement ; le dépôt comporte aussi un service MCP d’infrastructure.", "Five Helm charts describe Angular, the NestJS BFF, FastAPI, n8n and PostgreSQL. Argo CD Applications and AppProjects reference environment values; the repository also contains an infrastructure MCP service."],
+    description: ["J’ai regroupé la configuration des cinq services de DevoRecruiter dans un dépôt GitOps. L’équipe peut ainsi suivre les changements sur K3s et diagnostiquer le cluster depuis Claude Desktop.", "I brought the deployment configuration for DevoRecruiter’s five services into one GitOps repository. The team can track changes on K3s and inspect the cluster from Claude Desktop."],
+    goals: [
+      ["Définir les versions des images et les paramètres de chaque environnement avec Helm.", "Define image versions and environment settings with Helm."],
+      ["Synchroniser les services sur K3s avec Argo CD.", "Synchronise services on K3s with Argo CD."],
+      ["Consulter l’état des pods via MCP et suivre les métriques dans Dynatrace.", "Inspect pod status through MCP and monitor metrics in Dynatrace."],
+    ],
     flow: [["Images applicatives", "Application images"], ["Valeurs Helm", "Helm values"], ["Argo CD", "Argo CD"], ["Kubernetes", "Kubernetes"]],
     paths: [
       { label: ["Diagnostic", "Diagnostics"], steps: [["Claude Desktop", "Claude Desktop"], ["MCP", "MCP"], ["K3s", "K3s"]] },
@@ -56,8 +70,12 @@ const details: Record<string, Detail> = {
     technologies: ["Helm", "Argo CD", "Kubernetes", "K3s", "GitOps", "MCP", "Claude Desktop", "Terraform", "Dynatrace", "PostgreSQL", "n8n"],
   },
   "devsecops-incident-platform": {
-    description: ["Le tableau de bord aide à repérer les incidents urgents par service, gravité et statut. J’ai conçu une chaîne de livraison qui contrôle les dépendances et l’image Docker de l’API.", "The dashboard helps teams find urgent incidents by service, severity and status. I designed a delivery pipeline that checks the API’s dependencies and Docker image."],
-    architecture: ["Le tableau de bord interroge FastAPI. SQLAlchemy gère la persistance dans PostgreSQL et Prometheus collecte les métriques de l’API.", "The dashboard calls FastAPI. SQLAlchemy handles persistence in PostgreSQL and Prometheus collects API metrics."],
+    description: ["J’ai associé un tableau de bord de suivi des incidents à une API FastAPI et à un pipeline Jenkins. Les équipes peuvent prioriser les incidents pendant que le pipeline contrôle la sécurité des nouvelles versions.", "I paired an incident dashboard with a FastAPI service and a Jenkins pipeline. Teams can prioritise incidents while the pipeline checks new releases for security issues."],
+    goals: [
+      ["Filtrer les incidents par service, gravité et statut pour repérer les urgences.", "Filter incidents by service, severity and status to identify urgent cases."],
+      ["Conserver les incidents dans PostgreSQL et exposer les métriques à Prometheus.", "Store incident records in PostgreSQL and expose metrics to Prometheus."],
+      ["Détecter les secrets et les vulnérabilités avant la publication de l’image Docker.", "Detect exposed secrets and vulnerabilities before publishing the Docker image."],
+    ],
     flow: [["Tableau de bord", "Dashboard"], ["FastAPI", "FastAPI"], ["SQLAlchemy", "SQLAlchemy"], ["PostgreSQL", "PostgreSQL"]],
     paths: [
       { label: ["Pipeline", "Pipeline"], steps: [["Jenkins", "Jenkins"], ["Gitleaks · pip-audit", "Gitleaks · pip-audit"], ["Trivy", "Trivy"], ["GHCR", "GHCR"]] },
@@ -66,8 +84,12 @@ const details: Record<string, Detail> = {
     technologies: ["Python", "FastAPI", "SQLAlchemy", "PostgreSQL", "pytest", "Docker Compose", "Jenkins", "Gitleaks", "pip-audit", "Trivy", "GHCR", "Prometheus"],
   },
   "gitops-delivery-platform": {
-    description: ["Une nouvelle version de l’API d’incidents se déploie en changeant sa référence dans Git. Argo CD synchronise le cluster Kubernetes avec cette configuration.", "A new incident API release starts with an image reference change in Git. Argo CD synchronises the Kubernetes cluster with that configuration."],
-    architecture: ["Jenkins met à jour la référence de l’image GHCR dans Git. Kustomize adapte les manifestes au cluster kind. Argo CD synchronise l’API, PostgreSQL et les ressources de supervision. Prometheus collecte les métriques que Grafana affiche.", "Jenkins updates the GHCR image reference in Git. Kustomize adapts the manifests for the kind cluster. Argo CD synchronises the API, PostgreSQL and monitoring resources. Prometheus collects the metrics displayed in Grafana."],
+    description: ["J’ai conçu un déploiement GitOps pour l’API d’incidents. Une modification de la version de l’image dans Git suffit à déclencher la synchronisation du cluster par Argo CD.", "I designed a GitOps workflow for the incident API. Updating the image version in Git triggers cluster synchronisation through Argo CD."],
+    goals: [
+      ["Adapter les manifestes Kubernetes au cluster kind avec Kustomize.", "Adapt Kubernetes manifests to the kind cluster using Kustomize."],
+      ["Déployer l’API avec un volume persistant pour PostgreSQL.", "Deploy the API with persistent storage for PostgreSQL."],
+      ["Collecter les métriques de l’API dans Prometheus et les visualiser dans Grafana.", "Collect API metrics in Prometheus and display them in Grafana."],
+    ],
     flow: [["Git", "Git"], ["Kustomize", "Kustomize"], ["Argo CD", "Argo CD"], ["Kubernetes", "Kubernetes"]],
     paths: [
       { label: ["Livraison", "Delivery"], steps: [["Jenkins", "Jenkins"], ["GHCR", "GHCR"], ["Git", "Git"], ["Argo CD", "Argo CD"]] },
@@ -76,8 +98,12 @@ const details: Record<string, Detail> = {
     technologies: ["Git", "Jenkins", "GHCR", "Kustomize", "Argo CD", "Kubernetes", "kind", "PostgreSQL", "PVC", "Prometheus", "Grafana"],
   },
   "openstack-heat-infrastructure": {
-    description: ["J’ai décrit un laboratoire OpenStack dans un modèle Heat réutilisable. Il sépare le réseau frontal du réseau interne et prévoit quatre machines virtuelles et deux volumes.", "I defined a reusable OpenStack lab in a Heat template. It separates frontend and internal networks and provisions four virtual machines and two volumes."],
-    architecture: ["Heat orchestre réseaux et sous-réseaux Neutron, routeur, instances Nova, volumes Cinder, floating IPs et groupes de sécurité. Les paramètres d’environnement adaptent le template au cloud cible.", "Heat orchestrates Neutron networks/subnets, a router, Nova instances, Cinder volumes, floating IPs and security groups. Environment parameters adapt the template to the target cloud."],
+    description: ["J’ai décrit un laboratoire OpenStack dans un modèle Heat réutilisable. Il réunit le réseau, les machines virtuelles et le stockage dans une configuration versionnée.", "I defined an OpenStack lab in a reusable Heat template. The network, virtual machines and storage share a single versioned configuration."],
+    goals: [
+      ["Séparer le réseau frontal du réseau interne avec Neutron.", "Separate the frontend and internal networks with Neutron."],
+      ["Définir quatre instances Nova et deux volumes Cinder de 10 Go.", "Define four Nova instances and two 10 GB Cinder volumes."],
+      ["Restreindre les accès d’administration avec des groupes de sécurité.", "Restrict administrative access using security groups."],
+    ],
     flow: [["YAML", "YAML"], ["Heat", "Heat"], ["Neutron", "Neutron"], ["Nova · Cinder", "Nova · Cinder"]],
     paths: [
       { label: ["Réseau frontal", "Frontend network"], steps: [["Neutron", "Neutron"], ["Nova", "Nova"], ["Cinder", "Cinder"]] },
@@ -85,8 +111,12 @@ const details: Record<string, Detail> = {
     ],
   },
   "k8s-cluster-automation": {
-    description: ["Avec l’équipe SkySync, j’ai automatisé la création d’un cluster Kubernetes sur OpenStack. Ansible configure les trois nœuds et installe la supervision.", "With the SkySync team, I automated Kubernetes cluster setup on OpenStack. Ansible configures all three nodes and installs monitoring."],
-    architecture: ["Heat prépare une machine pour le plan de contrôle et deux pour les applications. Ansible configure containerd et utilise kubeadm pour réunir les trois nœuds. Calico relie les pods. Prometheus surveille le CPU et la mémoire, Grafana affiche les métriques et Alertmanager relaie les alertes par e-mail.", "Heat provisions one control plane and two workers. Ansible configures containerd and uses kubeadm to join the three nodes. Calico connects the pods. Prometheus monitors CPU and memory, Grafana displays metrics and Alertmanager routes email alerts."],
+    description: ["Avec l’équipe SkySync, j’ai automatisé la création d’un cluster Kubernetes à trois nœuds sur OpenStack. Les playbooks Ansible couvrent sa configuration et la supervision des ressources.", "With the SkySync team, I automated the setup of a three-node Kubernetes cluster on OpenStack. Ansible playbooks cover configuration and resource monitoring."],
+    goals: [
+      ["Créer les machines virtuelles et le réseau privé avec Heat.", "Provision virtual machines and a private network with Heat."],
+      ["Configurer le plan de contrôle et deux nœuds de travail avec kubeadm et Calico.", "Configure the control plane and two workers with kubeadm and Calico."],
+      ["Surveiller le CPU et la mémoire et envoyer des alertes par e-mail.", "Monitor CPU and memory usage and send email alerts."],
+    ],
     flow: [["Heat", "Heat"], ["Ansible · containerd", "Ansible · containerd"], ["kubeadm", "kubeadm"], ["Kubernetes · Calico", "Kubernetes · Calico"]],
     paths: [
       { label: ["Supervision", "Monitoring"], steps: [["Kubernetes", "Kubernetes"], ["Prometheus", "Prometheus"], ["Grafana", "Grafana"]] },
@@ -95,8 +125,12 @@ const details: Record<string, Detail> = {
     technologies: ["OpenStack", "Heat", "Ansible", "containerd", "kubeadm", "Kubernetes", "Calico", "Helm", "Prometheus", "Grafana", "Alertmanager"],
   },
   "kubernetes-anomaly-detection-openstack": {
-    description: ["Quels pods montrent un comportement inhabituel ? Mon API croise les mesures de CPU, de mémoire et de redémarrages pour signaler les anomalies sur Kubernetes.", "Which pods are behaving unusually? My API combines CPU, memory and restart metrics to flag anomalies on Kubernetes."],
-    architecture: ["FastAPI interroge Prometheus, normalise l’historique avec StandardScaler et entraîne Isolation Forest. Les endpoints /detect et /metrics exposent les résultats et la télémétrie du service.", "FastAPI queries Prometheus, normalises historical metrics with StandardScaler and trains Isolation Forest. The /detect and /metrics endpoints expose results and service telemetry."],
+    description: ["J’ai développé un service qui repère les pods Kubernetes au comportement inhabituel. Il combine les métriques de Prometheus pour attribuer un score d’anomalie à chaque pod.", "I built a service that flags unusual behaviour in Kubernetes pods. It combines Prometheus metrics to assign an anomaly score to each pod."],
+    goals: [
+      ["Collecter l’utilisation du CPU, de la mémoire et le nombre de redémarrages.", "Collect CPU usage, memory consumption and restart counts."],
+      ["Normaliser les mesures et détecter les écarts avec Isolation Forest.", "Scale the measurements and detect outliers with Isolation Forest."],
+      ["Exposer les scores par pod avec FastAPI pour faciliter le diagnostic.", "Expose per-pod scores through FastAPI to help investigate issues."],
+    ],
     flow: [["Prometheus", "Prometheus"], ["StandardScaler", "StandardScaler"], ["Isolation Forest", "Isolation Forest"], ["FastAPI · scores", "FastAPI · scores"]],
     paths: [
       { label: ["Collecte", "Collection"], steps: [["Kubernetes", "Kubernetes"], ["Prometheus", "Prometheus"], ["CPU · RAM · redémarrages", "CPU · RAM · restarts"]] },
@@ -104,8 +138,12 @@ const details: Record<string, Detail> = {
     technologies: ["Python", "FastAPI", "Prometheus", "scikit-learn", "Isolation Forest", "Docker", "Kubernetes", "OpenStack"],
   },
   "flask-azure-devops-pipeline": {
-    description: ["J’ai construit une chaîne CI/CD pour une application Flask, des tests automatiques à la livraison sur une VM Azure. Un tableau de bord Grafana permet de suivre le trafic et la santé du serveur.", "I built a CI/CD pipeline for a Flask app, from automated testing to delivery on an Azure VM. A Grafana dashboard tracks traffic and server health."],
-    architecture: ["GitHub Actions lance pytest et construit l’image Docker. Terraform décrit la VM Linux sur Azure. Prometheus collecte les métriques de l’application, de la machine et des conteneurs. Grafana affiche la latence et le trafic, et Alertmanager relaie les alertes.", "GitHub Actions runs pytest and builds the Docker image. Terraform defines the Azure Linux VM. Prometheus collects metrics from the app, host and containers. Grafana shows latency and traffic, and Alertmanager routes alerts."],
+    description: ["J’ai construit une chaîne CI/CD pour livrer une application Flask sur une VM Azure. Elle automatise les tests et la construction de l’image, puis laisse à l’équipe le choix du moment de la mise en ligne.", "I built a CI/CD pipeline for a Flask application on an Azure VM. It automates testing and image builds while letting the team choose when to release."],
+    goals: [
+      ["Tester l’application avec pytest et construire l’image Docker dans GitHub Actions.", "Test the application with pytest and build the Docker image in GitHub Actions."],
+      ["Décrire la VM Azure avec Terraform et contrôler le déclenchement du déploiement.", "Define the Azure VM with Terraform and control when deployment starts."],
+      ["Suivre le trafic et la santé du serveur avec Prometheus, Grafana et Alertmanager.", "Track traffic and server health with Prometheus, Grafana and Alertmanager."],
+    ],
     flow: [["GitHub", "GitHub"], ["GitHub Actions", "GitHub Actions"], ["pytest", "pytest"], ["Docker", "Docker"]],
     paths: [
       { label: ["Livraison", "Delivery"], steps: [["GitHub Actions", "GitHub Actions"], ["Docker Hub", "Docker Hub"], ["Azure", "Azure"]] },
@@ -115,8 +153,12 @@ const details: Record<string, Detail> = {
     technologies: ["Python", "Flask", "pytest", "Docker", "Docker Compose", "GitHub Actions", "Terraform", "Azure", "Linux", "Prometheus", "Grafana", "Alertmanager"],
   },
   "alif-app": {
-    description: ["Avec l’équipe SkySync, j’ai développé Alif pour relier refuges, donateurs et vétérinaires. Les associations peuvent suivre les dons, anticiper leurs besoins en nourriture et organiser les rendez-vous.", "With the SkySync team, I built Alif to connect shelters, donors and vets. Organisations can track donations, forecast food needs and schedule appointments."],
-    architecture: ["L’interface Angular passe par une passerelle Spring Cloud qui vérifie les jetons d’accès. Eureka localise les microservices Spring Boot. MySQL conserve les données des associations et un service Python recommande des produits selon les stocks.", "The Angular frontend calls a Spring Cloud gateway that checks access tokens. Eureka locates the Spring Boot services. MySQL stores organisation data, and a Python service recommends products based on stock levels."],
+    description: ["Avec l’équipe SkySync, j’ai développé Alif pour faciliter la coordination entre refuges, donateurs et vétérinaires. Les associations y gèrent les ressources et les soins de leurs animaux.", "With the SkySync team, I built Alif to help shelters, donors and vets coordinate animal care and manage resources."],
+    goals: [
+      ["Suivre les dons financiers et matériels à chaque étape.", "Track monetary and material donations from pledge to receipt."],
+      ["Anticiper les besoins alimentaires à partir des stocks disponibles.", "Forecast food requirements using available inventory."],
+      ["Planifier les visites vétérinaires et rapprocher les signalements d’animaux perdus.", "Schedule veterinary appointments and match lost animal reports."],
+    ],
     flow: [["Angular", "Angular"], ["API Gateway · Eureka", "API Gateway · Eureka"], ["Spring Boot", "Spring Boot"], ["MySQL", "MySQL"]],
     paths: [
       { label: ["Recommandations", "Recommendations"], steps: [["Stocks", "Inventory"], ["Python", "Python"], ["Produits suggérés", "Suggested products"]] },
@@ -124,8 +166,12 @@ const details: Record<string, Detail> = {
     technologies: ["Angular", "Java", "Spring Boot", "Spring Cloud", "Eureka", "API Gateway", "MySQL", "Python", "Docker"],
   },
   "Alif.tn-App-k8s": {
-    description: ["J’ai préparé les manifestes Kubernetes pour héberger Alif sur un cloud privé. MetalLB attribue une adresse à l’interface web et la passerelle dirige les requêtes vers les services métier.", "I prepared Kubernetes manifests for hosting Alif on a private cloud. MetalLB assigns an address to the web frontend and the gateway routes requests to the application services."],
-    architecture: ["Deployments et Services décrivent les composants Alif et MySQL. MetalLB fournit un chemin d’exposition adapté à un cluster sans load balancer cloud managé.", "Deployments and Services describe Alif components and MySQL. MetalLB provides an exposure path for a cluster without a managed cloud load balancer."],
+    description: ["J’ai préparé les manifestes Kubernetes pour héberger Alif sur un cloud privé. Ils décrivent les services de l’application et le chemin des requêtes jusqu’à la base MySQL.", "I prepared Kubernetes manifests for hosting Alif on a private cloud. They define the application services and how requests reach the MySQL database."],
+    goals: [
+      ["Regrouper les composants d’Alif dans un espace de noms dédié.", "Group Alif components in a dedicated namespace."],
+      ["Attribuer une adresse à l’interface web avec MetalLB.", "Assign an address to the web frontend with MetalLB."],
+      ["Relier la passerelle aux services métier et à leur base MySQL.", "Connect the gateway to application services and their MySQL database."],
+    ],
     flow: [["MetalLB", "MetalLB"], ["Service HTTP", "HTTP service"], ["Angular", "Angular"], ["API Gateway", "API Gateway"]],
     paths: [
       { label: ["Services", "Services"], steps: [["API Gateway", "API Gateway"], ["Spring Boot", "Spring Boot"], ["MySQL", "MySQL"]] },
@@ -133,33 +179,57 @@ const details: Record<string, Detail> = {
     technologies: ["Kubernetes", "MetalLB", "YAML", "Docker", "Angular", "API Gateway", "MySQL"],
   },
   "Application-Airport-Management": {
-    description: ["Cette application C# permet de retrouver les vols par destination et de calculer le nombre de départs sur une semaine.", "This C# application finds flights by destination and counts departures over a week."],
-    architecture: ["Application C#/.NET organisée en couches pour séparer modèles métier, services et accès aux données.", "A layered C#/.NET application separating domain models, services and data access."],
+    description: ["Cette application .NET aide à organiser les opérations d’un aéroport. Elle réunit les données de vol et les informations sur les passagers dans une interface en ligne de commande.", "This .NET application helps coordinate airport operations. It brings flight and passenger information together in a command-line interface."],
+    goals: [
+      ["Rechercher les vols à destination d’une ville donnée.", "Find flights to a specific destination."],
+      ["Calculer le nombre de départs prévus sur une semaine.", "Count departures scheduled for a given week."],
+      ["Séparer la gestion des vols et des passagers de l’accès aux données.", "Keep flight and passenger management separate from data access."],
+    ],
     flow: [["Console .NET", ".NET console"], ["FlightService", "FlightService"], ["Modèles C#", "C# models"], ["Entity Framework", "Entity Framework"]],
   },
   "wefarm-smart-agriculture-platform": {
-    description: ["WeFarm regroupe la gestion des parcelles, des équipements et des événements agricoles dans une application Java.", "WeFarm brings land, equipment and event management together in a Java application."],
-    architecture: ["Les vues JavaFX décrites en FXML sont reliées à des contrôleurs Java. Les services métier organisent les données agricoles dans MySQL.", "JavaFX views defined in FXML connect to Java controllers. Domain services organise agricultural data in MySQL."],
+    description: ["WeFarm centralise les activités d’une exploitation agricole dans une application Java. Les équipes peuvent y suivre leurs parcelles, leur matériel et les événements de la ferme.", "WeFarm brings farm operations into one Java application. Teams can track their plots, equipment and farm events in one place."],
+    goals: [
+      ["Organiser les parcelles et les événements du calendrier agricole.", "Organise land plots and events on the farm calendar."],
+      ["Suivre les équipements et les stocks de produits.", "Track equipment and product inventory."],
+      ["Centraliser les offres d’emploi et les activités des intervenants.", "Coordinate job listings and the work of farm contributors."],
+    ],
     flow: [["Interface JavaFX", "JavaFX interface"], ["Contrôleurs", "Controllers"], ["Services Java", "Java services"], ["MySQL", "MySQL"]],
   },
   "QuantumEscape-Game-2D-SDL": {
-    description: ["Dans ce jeu 2D en C et SDL, le joueur évite les ennemis, résout des énigmes et peut reprendre sa partie après une sauvegarde.", "In this 2D game built with C and SDL, players avoid enemies, solve puzzles and resume saved games."],
-    architecture: ["Une boucle de jeu SDL gère événements, état et affichage. Les modules prennent en charge niveaux, ennemis, énigmes, son et sauvegarde/chargement.", "An SDL game loop handles events, state and rendering. Modules cover levels, enemies, puzzles, sound and save/load functionality."],
+    description: ["J’ai développé un jeu d’action en C avec SDL. Pour s’échapper, le joueur traverse plusieurs niveaux, évite les ennemis et résout des énigmes.", "I built a 2D action game in C using SDL. Players navigate levels, dodge enemies and solve puzzles to escape."],
+    goals: [
+      ["Gérer les déplacements et les interactions avec les obstacles et les ennemis.", "Handle movement and interactions with obstacles and enemies."],
+      ["Intégrer les énigmes, les animations et les effets sonores aux niveaux.", "Integrate puzzles, animations and sound effects into each level."],
+      ["Sauvegarder la progression pour reprendre une partie interrompue.", "Save progress so players can resume a game later."],
+    ],
     flow: [["Événements SDL", "SDL events"], ["État du jeu", "Game state"], ["Logique des niveaux", "Level logic"], ["Rendu · audio", "Rendering · audio"]],
   },
   "SmartFarm-Desktop-Application": {
-    description: ["Cette application de bureau en C++ et Qt gère les stocks, les ventes et les fournisseurs d’une exploitation agricole.", "This C++ and Qt desktop application manages a farm’s inventory, sales and suppliers."],
-    architecture: ["C++ et Qt portent l’interface et les modules de gestion : stocks, ventes, fournisseurs, équipements et événements. Arduino complète les interactions matérielles prévues par le projet.", "C++ and Qt provide the interface and management modules for stock, sales, suppliers, equipment and events. Arduino supports the project's hardware interactions."],
+    description: ["SmartFarm est une application de bureau en C++ et Qt qui rassemble les opérations quotidiennes d’une ferme, des achats auprès des fournisseurs au suivi des ventes.", "SmartFarm is a C++ and Qt desktop application that brings daily farm operations together, from supplier purchases to sales tracking."],
+    goals: [
+      ["Gérer les produits, les stocks et les ventes depuis une interface Qt.", "Manage products, inventory and sales through a Qt interface."],
+      ["Tenir à jour les fiches fournisseurs et le calendrier des événements.", "Maintain supplier records and the farm calendar."],
+      ["Expérimenter des automatismes simples avec Arduino.", "Explore basic automation with Arduino."],
+    ],
     flow: [["Interface Qt", "Qt interface"], ["Modules C++", "C++ modules"], ["Gestion des stocks", "Inventory"], ["Suivi des fournisseurs", "Suppliers"]],
   },
   "CryptoCurrency-Project": {
-    description: ["J’ai regroupé les cryptomonnaies selon leurs variations de prix et comparé plusieurs modèles de prédiction dans Jupyter.", "I grouped cryptocurrencies by price movements and compared prediction models in Jupyter."],
-    architecture: ["Des notebooks Python/Jupyter organisent l’exploration, la préparation des données, l’entraînement et la comparaison de modèles.", "Python/Jupyter notebooks organise exploration, data preparation, training and model comparison."],
+    description: ["J’ai créé un notebook Jupyter pour explorer les variations du marché des cryptomonnaies et comparer plusieurs méthodes de prédiction sur des données historiques.", "I created a Jupyter notebook to explore cryptocurrency price movements and compare prediction methods on historical data."],
+    goals: [
+      ["Analyser les corrélations entre les variables du marché.", "Explore correlations between market variables."],
+      ["Regrouper les actifs selon leurs variations de prix à court terme.", "Group assets by short-term price movements."],
+      ["Comparer les modèles de classification et de régression à partir de leurs résultats.", "Compare classification and regression models using their evaluation results."],
+    ],
     flow: [["Données de marché", "Market data"], ["Préparation", "Preparation"], ["Modèles ML", "ML models"], ["Analyse notebook", "Notebook analysis"]],
   },
   "CampusIdeas-SPA": {
-    description: ["Cette application Angular permet aux étudiants de proposer, modifier et filtrer des idées pour la vie du campus.", "This Angular app lets students submit, edit and filter ideas for campus life."],
-    architecture: ["Angular 18 organise une SPA TypeScript avec routage différé, formulaires réactifs et services REST. Bootstrap structure l’interface ; JSON Server soutient le développement local.", "Angular 18 provides a TypeScript SPA with lazy routing, reactive forms and REST services. Bootstrap structures the interface; JSON Server supports local development."],
+    description: ["J’ai développé une application Angular qui permet aux étudiants et au personnel de proposer des améliorations pour le campus et de suivre le traitement de leurs idées.", "I built an Angular application where students and staff can suggest campus improvements and follow the progress of their ideas."],
+    goals: [
+      ["Vérifier le titre, la description et la catégorie avant l’envoi d’une suggestion.", "Validate the title, description and category before submission."],
+      ["Retrouver les idées par titre ou catégorie et consulter leur détail.", "Find ideas by title or category and view their details."],
+      ["Permettre aux responsables de modifier, valider ou rejeter une proposition.", "Let coordinators edit, approve or reject a proposal."],
+    ],
     flow: [["Formulaire Angular", "Angular form"], ["Validation", "Validation"], ["Services REST", "REST services"], ["JSON Server", "JSON Server"]],
   },
 };
@@ -175,7 +245,9 @@ export const caseStudies = identities.map((project) => {
   const media = projectMedia[project.slug];
   if (!media) throw new Error(`Missing project media: ${project.slug}`);
   return {
-    ...project,
+    name: project.name,
+    slug: project.slug,
+    repository: project.repository,
     ...content,
     media,
     technologies: content.technologies ?? project.technologies,

@@ -6,11 +6,11 @@ Production: [farah-me.vercel.app](https://farah-me.vercel.app)
 
 ## What This Portfolio Shows
 
-- Concise bilingual home pages at `/` and `/en`, with a keyboard-accessible project terminal with three pages of six projects, six featured projects, twelve expandable project links, skills, education, experience and credentials
+- Concise bilingual home pages at `/` and `/en`, with a keyboard-accessible terminal with three project shortcuts, six featured projects, twelve expandable project links, skills, education, experience and credentials
 - Dedicated FR/EN project catalogs at `/projects` and `/en/projects`, grouped by AI and MLOps, Cloud and DevSecOps, web applications and other projects
 - Dedicated FR/EN profile pages at `/profile` and `/en/profile`, separating experience, expandable skills, education and credentials
 - Fifteen main projects and three companion links keep all 18 repository case studies accessible. OpenStack Heat and Kubernetes Cluster Automation share one card with explicit infrastructure/cluster links. DevoRecruiter and Alif retain their deployment repositories as companion links.
-- Dedicated FR/EN project pages with a short description, a GitHub code link, a technology stack and an architecture diagram. Nine pages link to LinkedIn videos, three have an inline video and seven show screenshots
+- Dedicated FR/EN project pages with a short description, three project goals, a GitHub code link, a technology stack and an architecture diagram. Nine pages link to LinkedIn videos, three have an inline video and seven show screenshots
 - professional experience at Devoteam, Ooredoo, and Tunisie Telecom, each with its own verified tool stack
 - separate education chronology (ESIGELEC, ESPRIT preparatory and engineering cycles, and the 2022 scientific baccalaureate) and technical skills section on the profile page
 - Nine skills categories covering project and internship technologies, with links to supporting case studies; inventory and scope are documented in `SKILLS_EVIDENCE.md` and maintained in `lib/skills.ts`
@@ -81,7 +81,6 @@ The source script requires ReportLab, pypdf, and Pillow. PDF previews in `public
 - `public/resumes/` - downloadable sanitized PDFs
 - `public/resume-previews/` - lazy-loaded WebP previews
 - `public/project-media/` - short videos and screenshots
-- `public/architecture/` - full-size project diagrams
 - `scripts/` - PDF generation and link/resource validation
 
 ## Deployment
