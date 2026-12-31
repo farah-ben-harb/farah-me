@@ -61,9 +61,9 @@ export const education = [
     detail: ["Deux années de formation préparatoire à l’ingénierie.", "Two years of preparatory engineering studies."],
   },
   {
-    school: "Lycée Rue El Attarien · Tunis, Tunisie",
+    school: "Lycée Rue El Attarine · Tunis, Tunisie",
     title: ["Baccalauréat scientifique", "Scientific baccalaureate"],
-    period: "2022",
+    period: "2021–2022",
   },
 ] as const;
 

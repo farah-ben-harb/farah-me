@@ -79,18 +79,25 @@ const featured = [
   { slug: "kubernetes-anomaly-detection-openstack", icon: Pulse, domain: ["Observabilité", "Observability"], tools: "Prometheus · Isolation Forest" },
 ] as const;
 
+const remaining = categories.flatMap(({ entries }) => entries.flatMap(({ slug, companion }) =>
+  companion ? [slug, companion.slug] : [slug]
+)).filter(slug => !featured.some(item => item.slug === slug));
+
 export function terminalProjects(locale: Locale) {
-  return ["devorecruiter", "footballmatch-ai-platform-mlops", "crm-intelligence-mlops"].map(slug => ({
-    name: slug === "footballmatch-ai-platform-mlops" ? "FootballMatch AI" : project(slug).name,
-    href: projectPath(locale, slug),
-  }));
+  const order = [...featured.map(item => item.slug), ...remaining];
+  return order.map(slug => {
+    const detail = project(slug);
+    const highlight = featured.find(item => item.slug === slug);
+    return {
+      name: slug === "footballmatch-ai-platform-mlops" ? "FootballMatch AI" : detail.name,
+      href: projectPath(locale, slug),
+      tools: highlight?.tools ?? detail.technologies.slice(0, 3).join(" · "),
+    };
+  });
 }
 
 export function HomeProjects({ locale }: { locale: Locale }) {
   const t = (fr: string, en: string) => tr(locale, [fr, en]);
-  const remaining = categories.flatMap(({ entries }) => entries.flatMap(({ slug, companion }) =>
-    companion ? [slug, companion.slug] : [slug]
-  )).filter(slug => !featured.some(item => item.slug === slug));
 
   return (
     <section className="section home-collection" id="projects" aria-labelledby="projects-title">

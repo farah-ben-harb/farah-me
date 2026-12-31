@@ -77,12 +77,15 @@ for (const locale of ["fr", "en"]) {
   const education = profile.split('id="education"')[1]?.split('</section>')[0] ?? "";
   assert.ok(education.includes('<ol class="education-list">'), `${locale}: ordered education timeline`);
   const periods = [...education.matchAll(/class="education-period">([^<]+)<\/p>/g)].map(match => match[1]);
-  assert.deepEqual(periods, ["2026–2027", "2024–2027", "2022–2024", "2022"], `${locale}: education dates`);
+  assert.deepEqual(periods, ["2026–2027", "2024–2027", "2022–2024", "2021–2022"], `${locale}: education dates`);
+  assert.ok(education.includes("Lycée Rue El Attarine"), `${locale}: high school name`);
+  assert.ok(credentials.includes('href="https://www.linkedin.com/in/farah-ben-harb-b26845313/details/certifications/"'), `${locale}: LinkedIn credentials`);
   const expectedEducation = locale === "fr"
     ? ["Cycle d’ingénieur en informatique", "Spécialisation Architecture IT et Cloud Computing.", "Semestre d’échange en dernière année", "Spécialisation Réseaux et Télécommunications."]
     : ["Engineering degree in Computer Science", "Specialization in IT Architecture and Cloud Computing.", "Final-year exchange semester", "Specialization in Networks and Telecommunications."];
   for (const text of expectedEducation) assert.ok(education.includes(text), `${locale}: education includes ${text}`);
   const header = home.split('class="site-header"')[1]?.split('</header>')[0] ?? "";
+  assert.ok(header.includes('aria-hidden="true">&gt;_</span>Farah Ben Harb'), `${locale}: terminal wordmark`);
   const contact = home.split('id="contact"')[1]?.split('</section>')[0] ?? "";
   assert.ok(contact.includes('aria-label="Contact"'), `${locale}: named contact section`);
   for (const href of ['mailto:benharbfarah85@gmail.com', 'tel:+33775691867', 'https://www.linkedin.com/in/farah-ben-harb-b26845313/', 'https://github.com/farah-ben-harb']) {
@@ -165,8 +168,13 @@ for (const locale of ["fr", "en"]) {
     const screenshots = [...main.matchAll(/src="(\/project-media\/[^"]+\.webp)"/g)];
     assert.equal(Boolean(screenshots.length), !video && !localVideo, `${route}: screenshots only when there is no video`);
     for (const match of screenshots) captures.add(match[1]);
-    assert.deepEqual([...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]),
+    assert.ok(html.includes(`href="${prefix}/projects"`), `${route}: return to catalog`);
+    assert.deepEqual([...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]).filter(href => !href.startsWith("/architecture/")),
       [video, `https://github.com/farah-ben-harb/${slug}`].filter(Boolean), `${route}: video and code actions`);
+    if (slug === "devorecruiter") {
+      assert.ok(main.includes('href="/architecture/devorecruiter.png"'), `${route}: full diagram`);
+      assets.add("/architecture/devorecruiter.png");
+    }
     assert.ok(html.includes(`href="/projects/${slug}"`) && html.includes(`href="/en/projects/${slug}"`), `${route}: FR/EN switch`);
     for (const match of html.matchAll(/src="(\/tool-icons\/[^" ]+\.svg)"/g)) assets.add(match[1]);
     console.log(`OK ${locale} ${route}`);
