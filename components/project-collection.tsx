@@ -73,9 +73,9 @@ function project(slug: string) {
 const featured = [
   { slug: "devorecruiter", icon: Brain, domain: ["IA générative", "Generative AI"], tools: "Angular · FastAPI · RAG" },
   { slug: "k8s-cluster-automation", icon: Cloud, domain: ["Cloud privé", "Private cloud"], tools: "OpenStack · Ansible · Kubernetes" },
-  { slug: "footballmatch-ai-platform-mlops", icon: SoccerBall, domain: ["Vision par ordinateur", "Computer vision"], tools: "YOLO11 · MLflow · Azure" },
+  { slug: "footballmatch-ai-platform-mlops", icon: SoccerBall, domain: ["Vision par ordinateur", "Computer vision"], tools: "YOLO11 · ByteTrack · MLflow" },
   { slug: "crm-intelligence-mlops", icon: ChartLineUp, domain: ["MLOps", "MLOps"], tools: "Kubeflow · MLflow · AWS" },
-  { slug: "devsecops-incident-platform", icon: ShieldCheck, domain: ["DevSecOps", "DevSecOps"], tools: "FastAPI · Gitleaks · Trivy" },
+  { slug: "devsecops-incident-platform", icon: ShieldCheck, domain: ["DevSecOps", "DevSecOps"], tools: "FastAPI · Jenkins · Trivy" },
   { slug: "kubernetes-anomaly-detection-openstack", icon: Pulse, domain: ["Observabilité", "Observability"], tools: "Prometheus · Isolation Forest" },
 ] as const;
 
@@ -108,9 +108,6 @@ export function HomeProjects({ locale }: { locale: Locale }) {
               </h3>
               <p>{tr(locale, detail.description)}</p>
               <span className="feature-tools">{tools}</span>
-              {detail.liveDemo && <a className="text-link collection-demo" href={detail.liveDemo}>
-                {t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" />
-              </a>}
             </article>
           );
         })}
@@ -157,9 +154,6 @@ export function ProjectCollection({ locale }: { locale: Locale }) {
                   {entry.slug === "crm-intelligence-mlops" && <span id="ai-projects" />}
                   <h3>{link}</h3>
                   <p className="collection-summary">{tr(locale, detail.description)}</p>
-                  {detail.liveDemo && <a className="text-link collection-demo" href={detail.liveDemo}>
-                    {t("Tester l’API", "Try the API")}<ArrowUpRight aria-hidden="true" />
-                  </a>}
                   {entry.companion && <div className="collection-links">
                     <Link className="companion-link" id={entry.companion.slug} href={projectPath(locale, entry.companion.slug)} prefetch={false}>
                       <GitBranch aria-hidden="true" />{tr(locale, entry.companion.label)}<ArrowUpRight aria-hidden="true" />

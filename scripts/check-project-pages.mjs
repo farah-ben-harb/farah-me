@@ -4,7 +4,20 @@ const base = process.env.SITE_URL ?? "http://127.0.0.1:3100";
 const assets = new Set();
 const pages = new Set();
 const linkedInVideos = new Set();
-const media = new Set();
+const videoGroups = [
+  ["footballmatch-ai-platform-mlops"],
+  ["devsecops-incident-platform", "gitops-delivery-platform"],
+  ["openstack-heat-infrastructure", "k8s-cluster-automation"],
+  ["alif-app", "Alif.tn-App-k8s", "kubernetes-anomaly-detection-openstack"],
+  ["flask-azure-devops-pipeline"],
+];
+const videoByProject = new Map();
+const localVideos = {
+  "devsecops-incident-platform": "incidents.mp4",
+  "crm-intelligence-mlops": "mini-crm.mp4",
+  devorecruiter: "devorecruiter.mp4",
+};
+const captures = new Set();
 const normalizeTool = (tool) => ({
   "angular 18": "angular", kubeflow: "kubeflow pipelines", routage: "routing",
   "régression logistique": "logistic regression",
@@ -27,8 +40,9 @@ for (const locale of ["fr", "en"]) {
   const selected = [...home.split('id="projects"')[1].split('</section>')[0].matchAll(/href="((?:\/en)?\/projects\/[^"#?]+)"/g)].map(match => match[1]);
   assert.ok(home.includes('class="home-intro"') && home.includes('Cloud · DevSecOps · MLOps'), `${locale}: introduction before featured projects`);
   assert.ok(home.includes('<h1>Farah <span>Ben Harb</span></h1>'), `${locale}: personal headline`);
-  const demo = home.match(/class="text-link collection-demo" href="([^"]+)"/)?.[1];
-  assert.ok(demo && catalog.includes(`href="${demo}"`), `${locale}: home links to the verified football demo`);
+  for (const html of [home, catalog]) {
+    assert.doesNotMatch(html, /Tester l’API|Try the API|azurecontainerapps\.io\/docs/, `${locale}: no API demo link`);
+  }
   assert.ok(home.includes('class="section home-collection" id="projects"'), `${locale}: home project section`);
   for (const id of ["projects", "skills", "education", "certifications", "contact"]) {
     assert.ok(home.includes(`href="#${id}"`) && home.includes(`id="${id}"`), `${locale}: homepage section ${id}`);
@@ -126,40 +140,48 @@ for (const locale of ["fr", "en"]) {
     pages.add(route);
     assert.match(html, new RegExp(`<html[^>]+lang="${locale}"`));
     assert.equal([...html.matchAll(/<h1[ >]/g)].length, 1, route);
-    assert.ok(html.includes('class="project-media"') && html.includes('class="project-lead"'), `${route}: visual and summary`);
+    assert.ok(html.includes('class="project-lead"') && html.includes('id="stack-title"'), `${route}: summary and stack`);
+    assert.doesNotMatch(html, /Tester l’API|Try the API|azurecontainerapps\.io\/docs|poster="/, `${route}: no API demo or video poster`);
     assert.ok(html.includes('class="architecture-flow"') && toolTags(html).length > 0, `${route}: architecture and stack`);
-    const visuals = [...html.matchAll(/(?:src|poster)="(\/project-media\/[^"]+)"/g)];
-    assert.ok(visuals.length, `${route}: local visual`);
-    for (const match of visuals) media.add(match[1]);
-    assert.ok(!html.includes('class="limits-card"'), `${route}: no limitations panel`);
-    assert.ok(html.includes(`aria-label="${locale === "fr" ? "Ressources du projet" : "Project resources"}"`), `${route}: resource-only sidebar`);
-    assert.doesNotMatch(html, /<h[2-6][^>]*>[^<]*(?:Limites actuelles|Current limitations|Périmètre|Scope)[^<]*<\/h[2-6]>/i, `${route}: no scope or limitations headings`);
-    for (const section of ["architecture-title", "features-title", "deployment-title", "validation-title"]) assert.ok(html.includes(`id="${section}"`), `${route}: ${section}`);
+    const main = html.split('<main id="project-content">')[1].split("</main>")[0];
+    assert.deepEqual([...main.matchAll(/<h2 id="([^"]+)"/g)].map(match => match[1]),
+      ["stack-title", "architecture-title"], `${route}: only stack and architecture headings`);
+    assert.doesNotMatch(main, /<aside|<details|project-next|resource-card|project-sidebar|project-body/, `${route}: no extra panels`);
     assert.ok(html.includes(`rel="canonical" href="https://farah-me.vercel.app${route}"`), `${route}: canonical`);
     assert.ok(html.includes(`property="og:url" content="https://farah-me.vercel.app${route}"`), `${route}: Open Graph URL`);
     assert.ok(html.includes('property="og:image" content="https://farah-me.vercel.app/opengraph-image"'), `${route}: Open Graph image`);
     const slug = route.split("/").at(-1);
     const video = html.match(/class="action action-primary linkedin-video" href="(https:\/\/www\.linkedin\.com\/feed\/update\/urn:li:activity:\d+\/)"/)?.[1];
-    if (video) linkedInVideos.add(video);
-    const relatedSlug = { 'k8s-cluster-automation': 'openstack-heat-infrastructure', 'openstack-heat-infrastructure': 'k8s-cluster-automation' }[slug];
-    if (relatedSlug) {
-      const sidebar = html.split('class="project-sidebar"')[1]?.split('</aside>')[0] ?? '';
-      assert.ok(sidebar.includes(`href="${locale === 'en' ? '/en' : ''}/projects/${relatedSlug}"`), `${route}: reciprocal infrastructure/cluster link`);
+    assert.equal(Boolean(video), videoGroups.flat().includes(slug), `${route}: LinkedIn video availability`);
+    if (video) {
+      linkedInVideos.add(video);
+      assert.equal(video, videoByProject.get(slug) ?? video, `${route}: same post in both languages`);
+      videoByProject.set(slug, video);
+      assert.ok(html.includes(`href="${video}" target="_blank" rel="noopener noreferrer"`), `${route}: safe external link`);
     }
-    assert.ok(html.includes(`href="https://github.com/farah-ben-harb/${slug}"`), `${route}: GitHub`);
+    const localVideo = localVideos[slug];
+    assert.equal(main.includes("<video"), Boolean(localVideo), `${route}: inline video availability`);
+    if (localVideo) assert.ok(main.includes(`src="/project-media/${localVideo}"`), `${route}: correct video`);
+    const screenshots = [...main.matchAll(/src="(\/project-media\/[^"]+\.webp)"/g)];
+    assert.equal(Boolean(screenshots.length), !video && !localVideo, `${route}: screenshots only when there is no video`);
+    for (const match of screenshots) captures.add(match[1]);
+    assert.deepEqual([...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]),
+      [video, `https://github.com/farah-ben-harb/${slug}`].filter(Boolean), `${route}: video and code actions`);
     assert.ok(html.includes(`href="/projects/${slug}"`) && html.includes(`href="/en/projects/${slug}"`), `${route}: FR/EN switch`);
-    assert.equal(html.includes('class="action action-outline demo-link"'), slug === "footballmatch-ai-platform-mlops", `${route}: demo must be evidenced`);
     for (const match of html.matchAll(/src="(\/tool-icons\/[^" ]+\.svg)"/g)) assets.add(match[1]);
     console.log(`OK ${locale} ${route}`);
   }
 }
 assert.equal(linkedInVideos.size, 5, "Five distinct LinkedIn videos");
 for (const asset of assets) await get(asset);
-for (const file of media) {
+for (const group of videoGroups) {
+  assert.equal(new Set(group.map(slug => videoByProject.get(slug))).size, 1, `${group}: shared video`);
+}
+for (const file of [...captures, ...Object.values(localVideos).map(name => `/project-media/${name}`)]) {
   const response = await fetch(new URL(file, base));
   assert.equal(response.status, 200, file);
-  assert.match(response.headers.get("content-type") ?? "", /^(image\/webp|video\/mp4)/, file);
-  await response.arrayBuffer();
+  assert.match(response.headers.get("content-type") ?? "", file.endsWith(".mp4") ? /^video\/mp4/ : /^image\/webp/);
+  assert.ok((await response.arrayBuffer()).byteLength > 0, file);
 }
 const sitemap = await get("/sitemap.xml");
 for (const route of pages) assert.ok(sitemap.includes(`https://farah-me.vercel.app${route}</loc>`), `Missing sitemap: ${route}`);
@@ -167,4 +189,4 @@ for (const route of ["/projects", "/profile", "/en/projects", "/en/profile"]) as
 for (const route of ["/projects/not-a-project", "/en/projects/not-a-project"]) {
   assert.equal((await fetch(new URL(route, base))).status, 404, `${route}: should be 404`);
 }
-console.log(`Validated ${pages.size} bilingual pages, ${assets.size} local logos, ${media.size} project visuals, sitemap, demos, locale switches and unknown-project 404s.`);
+console.log(`Validated ${pages.size} bilingual pages, ${assets.size} local logos, ${linkedInVideos.size} LinkedIn videos, ${Object.keys(localVideos).length} local videos, ${captures.size} screenshot previews, sitemap, locale switches and unknown-project 404s.`);

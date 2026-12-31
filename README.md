@@ -9,8 +9,8 @@ Production: [farah-me.vercel.app](https://farah-me.vercel.app)
 - Concise bilingual home pages at `/` and `/en`, with a keyboard-accessible project terminal, six featured projects, twelve expandable project links, skills, education, experience and credentials
 - Dedicated FR/EN project catalogs at `/projects` and `/en/projects`, grouped by AI and MLOps, Cloud and DevSecOps, web applications and other projects
 - Dedicated FR/EN profile pages at `/profile` and `/en/profile`, separating experience, expandable skills, education and credentials
-- Fifteen main projects and three companion links keep all 18 repository case studies accessible. OpenStack Heat and Kubernetes Cluster Automation share one card with explicit infrastructure/cluster links and reciprocal links between their detail pages. DevoRecruiter and Alif retain their deployment repositories as companion links.
-- Dedicated FR/EN project pages with a video or screenshots, architecture diagrams, visible technology stacks, implementation details and related repositories
+- Fifteen main projects and three companion links keep all 18 repository case studies accessible. OpenStack Heat and Kubernetes Cluster Automation share one card with explicit infrastructure/cluster links. DevoRecruiter and Alif retain their deployment repositories as companion links.
+- Dedicated FR/EN project pages with a short description, a GitHub code link, a technology stack and an architecture diagram. Nine pages link to LinkedIn videos, three have an inline video and seven show screenshots
 - professional experience at Devoteam, Ooredoo, and Tunisie Telecom, each with its own verified tool stack
 - separate education chronology (ESIGELEC, ESPRIT preparatory and engineering cycles, and the 2022 scientific baccalaureate) and technical skills section on the profile page
 - Nine skills categories covering project and internship technologies, with links to supporting case studies; inventory and scope are documented in `SKILLS_EVIDENCE.md` and maintained in `lib/skills.ts`
@@ -18,7 +18,7 @@ Production: [farah-me.vercel.app](https://farah-me.vercel.app)
 - The CV link in the navigation opens the matching Cloud Engineering PDF in a new tab, with no separate resume section
 - The contact section contains the email, click-to-call phone and LinkedIn and GitHub links
 
-The content follows an evidence-first rule: a deployment or test is described as successful only when a repository, public workflow, validation report, or reachable endpoint supports it. A live-demo button is shown only for a verified public endpoint.
+The content follows an evidence-first rule: a deployment or test is described as successful only when a repository, public workflow, validation report, or reachable endpoint supports it.
 
 ## Technology
 
@@ -28,7 +28,7 @@ The content follows an evidence-first rule: a deployment or test is described as
 - Tailwind CSS 4
 - Vercel hosting
 
-Both language versions, both catalogs, both profile pages and all 36 project pages are statically rendered. Repository identities stay in `lib/portfolio-data.ts`, project editorial content in `lib/project-details.ts`, and shared case studies in `components/project-detail.tsx`. `components/portfolio.tsx` keeps the home focused, `components/project-collection.tsx` presents every project in the catalog, and `components/profile.tsx` holds the full skills inventory and credentials. Project language switches preserve the current project. Only the verified FootballMatch API has a live-demo button; other projects link to their code and documentation, without placeholder demo links.
+Both language versions, both catalogs, both profile pages and all 36 project pages are statically rendered. Repository identities stay in `lib/portfolio-data.ts`, project editorial content in `lib/project-details.ts`, and shared case studies in `components/project-detail.tsx`. `components/portfolio.tsx` keeps the home focused, `components/project-collection.tsx` presents every project in the catalog, and `components/profile.tsx` holds the full skills inventory and credentials. Project language switches preserve the current project. Video links, inline videos and screenshot galleries are defined in `lib/project-media.ts`.
 
 ## Local Development
 
@@ -53,7 +53,7 @@ npm run build
 
 With the production server running at `http://127.0.0.1:3100`, run `npm run test:projects` to check all 36 case-study pages, their language switches, canonical URLs, source links, sitemap, local logos and unknown-project 404s. Override `SITE_URL` for another local or public origin. Browser checks in `scripts/capture-visual-qa.mjs` cover desktop/mobile layouts and interactions via CDP.
 
-`check:links` verifies the portfolio's local PDF/media resources, all listed GitHub repositories, and the public FootballMatch API demo. LinkedIn is intentionally excluded because it blocks automated requests.
+`check:links` verifies the portfolio's local PDFs, project media and all listed GitHub repositories. LinkedIn is intentionally excluded because it blocks automated requests.
 
 ## Public Resumes
 
@@ -80,7 +80,7 @@ The source script requires ReportLab, pypdf, and Pillow. PDF previews in `public
 - `lib/site.ts` - canonical identity, domain, social links, and SEO keywords
 - `public/resumes/` - downloadable sanitized PDFs
 - `public/resume-previews/` - lazy-loaded WebP previews
-- `public/project-media/` - repository-sourced, optimized media
+- `public/project-media/` - short videos and screenshots
 - `scripts/` - PDF generation and link/resource validation
 
 ## Deployment
@@ -89,7 +89,7 @@ The GitHub repository is connected to Vercel. Pushes to the production branch ca
 
 ## Content Rules
 
-- Do not add a live-demo link without verifying that it responds.
+- Use the original LinkedIn post when available and a project preview for the remaining pages.
 - Distinguish configured pipelines from publicly executed pipelines.
 - Distinguish infrastructure definitions from a running cloud environment.
 - Preserve audit context in the editorial source data, without rendering dedicated scope or limitations panels. Keep deployment and validation descriptions factual; do not imply unverified production readiness.
