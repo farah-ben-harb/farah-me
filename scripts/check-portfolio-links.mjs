@@ -10,6 +10,7 @@ const repositoryNames = [
 ].map((match) => match[1]);
 
 const localFiles = [
+  "public/architecture/devorecruiter.png",
   ...[...media.matchAll(/src: "(\/project-media\/[^"]+)"/g)].map(match => `public${match[1]}`),
   ...[...media.matchAll(/capture\("([^"]+)"/g)].map(match => `public/project-media/${match[1]}.webp`),
   ...["cloud-engineering", "infrastructure-devops", "mlops"].flatMap((track) =>

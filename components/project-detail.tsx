@@ -1,8 +1,9 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowLeft, GithubLogo, ArrowRight, PlayCircle } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, GithubLogo, ArrowRight, PlayCircle, ArrowsOut } from "@phosphor-icons/react/dist/ssr";
 import { ProjectGallery } from "./project-gallery";
-import { TechStack } from "./tech-stack";
+import { TechStack, ToolIcon } from "./tech-stack";
 import { ThemeToggle } from "./theme-toggle";
 import { tr, type Locale } from "@/lib/portfolio-copy";
 import { projectPath, type CaseStudy } from "@/lib/project-details";
@@ -25,12 +26,18 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
   const home = locale === "fr" ? "/" : "/en";
   const { linkedIn, video, captures } = project.media;
   const hasPreview = Boolean(video || captures);
+  const paths = [
+    { label: ["Flux principal", "Main flow"] as const, steps: project.flow },
+    ...(project.paths ?? []),
+  ];
   return (
     <div className="shell" id="top">
       <a className="skip-link" href="#project-content">{t("Aller au contenu", "Skip to content")}</a>
       <header className="site-header detail-header">
-        <Link className="wordmark" href={home}>Farah Ben Harb</Link>
-        <Link className="text-link back-to-projects" href={`${locale === "fr" ? "" : "/en"}/projects`}><ArrowLeft aria-hidden="true" />{t("Tous les projets", "All projects")}</Link>
+        <Link className="wordmark" href={home}><span aria-hidden="true">&gt;_</span>Farah Ben Harb</Link>
+        <Link className="back-to-projects" href={`${home === "/" ? "" : home}/projects`}>
+          <ArrowLeft aria-hidden="true" />{t("Retour aux projets", "Back to projects")}
+        </Link>
         <nav className="language-nav" aria-label={t("Langue", "Language")}>
           <ThemeToggle locale={locale} />
           <Link aria-current={locale === "fr" ? "page" : undefined} href={projectPath("fr", project.slug)} hrefLang="fr" lang="fr" aria-label="Français">FR</Link>
@@ -66,15 +73,33 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
 
         <section className="project-architecture" id="architecture" aria-labelledby="architecture-title">
           <h2 id="architecture-title">Architecture</h2>
-          <ol className="architecture-flow" aria-label={t("Schéma d’architecture", "Architecture diagram")}>
-            {project.flow.map((step, index) => (
-              <li key={step[1]}>
-                <strong>{tr(locale, step)}</strong>
-                {index < project.flow.length - 1 && <ArrowRight aria-hidden="true" />}
-              </li>
+          <div className="architecture-map" role="group" aria-label={t("Schéma d’architecture", "Architecture diagram")}>
+            {paths.map(({ label, steps }) => (
+              <div className="architecture-path" key={label[1]}>
+                {paths.length > 1 && <h3>{tr(locale, label)}</h3>}
+                <ol className="architecture-flow">
+                  {steps.map((step, index) => (
+                    <li key={step[1]}>
+                      <span className="architecture-icons" aria-hidden="true">
+                        {step[1].split(" · ").map(tool => <ToolIcon key={tool} tool={tool} fallback={false} />)}
+                      </span>
+                      <strong>{tr(locale, step)}</strong>
+                      {index < steps.length - 1 && <ArrowRight className="flow-arrow" aria-hidden="true" />}
+                    </li>
+                  ))}
+                </ol>
+              </div>
             ))}
-          </ol>
+          </div>
           <p>{tr(locale, project.architecture)}</p>
+          {project.diagram && (
+            <a className="architecture-detail" href={project.diagram} target="_blank" rel="noopener noreferrer"
+              aria-label={t("Agrandir le schéma complet de DevoRecruiter", "Enlarge the full DevoRecruiter diagram")}>
+              <Image src={project.diagram} width={1672} height={941} unoptimized
+                alt={t("Pipeline CI/CD, cluster K3s sur Azure et supervision Dynatrace", "CI/CD pipeline, K3s cluster on Azure and Dynatrace monitoring")} />
+              <ArrowsOut aria-hidden="true" />
+            </a>
+          )}
         </section>
       </main>
       <footer className="footer"><p>© 2026 {siteConfig.name}</p></footer>

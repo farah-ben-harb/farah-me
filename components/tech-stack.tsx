@@ -52,7 +52,8 @@ const symbols: Record<string, typeof BracketsCurly> = {
   MCP: Plug,
 };
 
-function ToolIcon({ tool }: { tool: string }) {
+export function ToolIcon({ tool, fallback = true }: { tool: string; fallback?: boolean }) {
+  if (!fallback && !logos[tool] && !symbols[tool]) return null;
   const logo = logos[tool];
   if (logo) return <Image className="tool-logo" src={`/tool-icons/${logo}.svg`} width={21} height={21} alt="" aria-hidden="true" unoptimized />;
   const Icon = symbols[tool] ?? BracketsCurly;
