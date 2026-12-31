@@ -12,7 +12,7 @@ export function ProjectGallery({ captures, locale }: { captures: NonNullable<Pro
   const capture = captures[index];
   const caption = tr(locale, capture.caption);
   const t = (fr: string, en: string) => tr(locale, [fr, en]);
-  const enlarge = t("Agrandir la capture", "Enlarge screenshot");
+  const enlarge = t("Agrandir le visuel", "Enlarge preview");
 
   function move(step: number) {
     setIndex(current => (current + step + captures.length) % captures.length);
@@ -20,11 +20,11 @@ export function ProjectGallery({ captures, locale }: { captures: NonNullable<Pro
 
   const controls = captures.length > 1 && (
     <div className="gallery-controls">
-      <button type="button" aria-label={t("Capture précédente", "Previous screenshot")} onClick={() => move(-1)}>
+      <button type="button" aria-label={t("Visuel précédent", "Previous preview")} onClick={() => move(-1)}>
         <ArrowLeft aria-hidden="true" />
       </button>
       <span>{index + 1} / {captures.length}</span>
-      <button type="button" aria-label={t("Capture suivante", "Next screenshot")} onClick={() => move(1)}>
+      <button type="button" aria-label={t("Visuel suivant", "Next preview")} onClick={() => move(1)}>
         <ArrowRight aria-hidden="true" />
       </button>
     </div>
@@ -40,7 +40,7 @@ export function ProjectGallery({ captures, locale }: { captures: NonNullable<Pro
         <span aria-live="polite">{caption}</span>
         {controls}
       </figcaption>
-      <dialog ref={dialog} className="gallery-dialog" aria-label={t("Captures du projet", "Project screenshots")}
+      <dialog ref={dialog} className="gallery-dialog" aria-label={t("Visuels du projet", "Project previews")}
         onKeyDown={event => {
           if (event.key === "ArrowLeft") move(-1);
           if (event.key === "ArrowRight") move(1);

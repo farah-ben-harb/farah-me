@@ -9,7 +9,7 @@ export const experience = [
   {
     company: "Devoteam",
     role: ["Stage Cloud & DevOps", "Cloud & DevOps internship"],
-    period: ["Juil. – août 2026", "Jul – Aug 2026"],
+    period: ["Juin – août 2026", "Jun – Aug 2026"],
     summary: [
       "J’ai automatisé l’infrastructure Azure avec Terraform et la livraison sur K3s avec Helm et Argo CD. J’ai configuré Dynatrace et intégré un serveur MCP à Claude Desktop pour diagnostiquer le cluster.",
       "I automated Azure infrastructure with Terraform and delivery to K3s with Helm and Argo CD. I configured Dynatrace and integrated an MCP server with Claude Desktop for cluster diagnostics.",
@@ -40,7 +40,7 @@ export const experience = [
 
 export const education = [
   {
-    school: "Rouen",
+    school: "ESIGELEC · Rouen, France",
     title: ["Semestre d’échange en dernière année", "Final-year exchange semester"],
     period: "2026–2027",
     detail: ["Spécialisation Réseaux et Télécommunications.", "Specialization in Networks and Telecommunications."],

@@ -49,39 +49,39 @@ export const projectMedia: Record<string, ProjectMedia> = {
   },
   "devorecruiter-gitops": {
     captures: [
-      capture("devo-gitops", "Le manifeste Argo CD associe le chart Helm du frontend aux valeurs de développement.", "The Argo CD manifest pairs the frontend Helm chart with development values."),
+      capture("gitops-services", "Les cinq applications Argo CD et leurs fichiers Helm, d’après les manifestes de développement.", "Five Argo CD applications and their Helm files, based on the development manifests."),
     ],
   },
   "Application-Airport-Management": {
     captures: [
-      capture("airport", "Exécution locale du service C# avec quatre vols fictifs. Trois sont programmés sur la semaine sélectionnée.", "Local C# service run with four sample flights. Three fall within the selected week."),
+      capture("airport-departures", "Résultat de FlightService sur quatre vols fictifs vers Paris. Trois départs sont prévus du 1ᵉʳ au 7 juin.", "FlightService results for four sample flights to Paris. Three depart between 1 and 7 June."),
     ],
   },
   "wefarm-smart-agriculture-platform": {
     captures: [
-      capture("wefarm", "Aperçu de l’écran de connexion WeFarm rendu à partir de la vue JavaFX.", "WeFarm sign-in screen rendered from the JavaFX view."),
+      capture("wefarm-plots", "Aperçu de la liste des terrains avec les photos de WeFarm et trois parcelles fictives.", "Land listings using WeFarm’s photos and three sample plots."),
     ],
   },
   "QuantumEscape-Game-2D-SDL": {
     captures: [
-      capture("quantum", "Menu reconstitué à partir des sprites et des coordonnées du jeu SDL.", "Menu reconstructed from the SDL game’s sprites and coordinates."),
+      capture("quantum-cover", "Décor du menu et vaisseau issus des fichiers du jeu.", "Menu artwork and spacecraft from the game assets."),
+      capture("quantum-level", "Vue du premier niveau à partir du décor utilisé par SDL.", "First level using the background loaded by SDL."),
     ],
   },
   "SmartFarm-Desktop-Application": {
     captures: [
-      capture("qt0", "Formulaire d’ajout de fournisseur dans l’interface Qt.", "The supplier form in the Qt interface."),
-      capture("qt3", "Calendrier des événements et commandes de gestion.", "The event calendar and management controls."),
+      capture("smartfarm-events", "Calendrier Qt de SmartFarm avec quatre événements fictifs liés aux fournisseurs.", "SmartFarm’s Qt calendar with four sample supplier events."),
     ],
   },
   "CryptoCurrency-Project": {
     captures: [
-      capture("chart68", "Graphique du notebook Jupyter comparant les variations sur 24 heures et 7 jours après regroupement par K-Means.", "Jupyter notebook plot comparing 24-hour and 7-day changes after K-Means clustering."),
-      capture("chart15", "Matrice de corrélation des variables du marché dans le notebook.", "Market variable correlation matrix from the notebook."),
+      capture("crypto-btc", "Cours moyen journalier du bitcoin calculé à partir de 4 885 relevés du jeu de données.", "Daily average Bitcoin price calculated from 4,885 records in the dataset."),
+      capture("crypto-market", "Variations sur 24 heures et 7 jours pour les huit actifs du dernier relevé.", "One-day and seven-day price changes for the eight assets in the final snapshot."),
     ],
   },
   "CampusIdeas-SPA": {
     captures: [
-      capture("campus-form", "Une proposition de potager illustre la validation des champs du formulaire Angular.", "A campus garden proposal illustrates Angular form validation."),
+      capture("campus-suggestion", "Fiche Angular d’une suggestion fictive de potager partagé sur le campus.", "Angular detail view for a sample campus garden proposal."),
     ],
   },
 };

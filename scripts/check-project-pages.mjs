@@ -79,6 +79,10 @@ for (const locale of ["fr", "en"]) {
   const periods = [...education.matchAll(/class="education-period">([^<]+)<\/p>/g)].map(match => match[1]);
   assert.deepEqual(periods, ["2026–2027", "2024–2027", "2022–2024", "2021–2022"], `${locale}: education dates`);
   assert.ok(education.includes("Lycée Rue El Attarine"), `${locale}: high school name`);
+  assert.ok(education.includes("ESIGELEC · Rouen, France"), `${locale}: exchange school`);
+  assert.ok(internships.includes(locale === "fr" ? "Juin – août 2026" : "Jun – Aug 2026"), `${locale}: Devoteam dates`);
+  const certificateLinks = [...credentials.matchAll(/href="https:\/\/www\.linkedin\.com\/search\/results\/content\/\?keywords=([^"]+)"/g)];
+  assert.equal(new Set(certificateLinks.map(match => match[1])).size, 10, `${locale}: targeted LinkedIn searches`);
   assert.ok(credentials.includes('href="https://www.linkedin.com/in/farah-ben-harb-b26845313/details/certifications/"'), `${locale}: LinkedIn credentials`);
   const expectedEducation = locale === "fr"
     ? ["Cycle d’ingénieur en informatique", "Spécialisation Architecture IT et Cloud Computing.", "Semestre d’échange en dernière année", "Spécialisation Réseaux et Télécommunications."]
@@ -169,9 +173,9 @@ for (const locale of ["fr", "en"]) {
     const localVideo = localVideos[slug];
     assert.equal(main.includes("<video"), Boolean(localVideo), `${route}: inline video availability`);
     if (localVideo) assert.ok(main.includes(`src="/project-media/${localVideo}"`), `${route}: correct video`);
-    const screenshots = [...main.matchAll(/src="(\/project-media\/[^"]+\.webp)"/g)];
-    assert.equal(Boolean(screenshots.length), !video && !localVideo, `${route}: screenshots only when there is no video`);
-    for (const match of screenshots) captures.add(match[1]);
+    const previews = [...main.matchAll(/src="(\/project-media\/[^"]+\.webp)"/g)];
+    assert.equal(Boolean(previews.length), !video && !localVideo, `${route}: project previews only when there is no video`);
+    for (const match of previews) captures.add(match[1]);
     assert.ok(html.includes(`href="${prefix}/projects"`), `${route}: return to catalog`);
     assert.deepEqual([...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]),
       [video, `https://github.com/farah-ben-harb/${slug}`].filter(Boolean), `${route}: video and code actions`);
@@ -197,4 +201,4 @@ for (const route of ["/projects", "/profile", "/en/projects", "/en/profile"]) as
 for (const route of ["/projects/not-a-project", "/en/projects/not-a-project"]) {
   assert.equal((await fetch(new URL(route, base))).status, 404, `${route}: should be 404`);
 }
-console.log(`Validated ${pages.size} bilingual pages, ${assets.size} local logos, ${linkedInVideos.size} LinkedIn videos, ${Object.keys(localVideos).length} local videos, ${captures.size} screenshot previews, sitemap, locale switches and unknown-project 404s.`);
+console.log(`Validated ${pages.size} bilingual pages, ${assets.size} local logos, ${linkedInVideos.size} LinkedIn videos, ${Object.keys(localVideos).length} local videos, ${captures.size} project previews, sitemap, locale switches and unknown-project 404s.`);

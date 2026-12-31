@@ -322,6 +322,9 @@ section, article, details { scroll-margin-top: 1rem; }
 .credential-card ul { list-style: none; padding: 0; }
 .credential-card li { padding-block: .85rem; border-top: 1px solid var(--line); }
 .credential-card li p { font-size: .86rem; }
+.credential-actions { display: flex; flex-wrap: wrap; gap: .4rem 1.2rem; }
+.credential-actions .text-link { font-size: .84rem; }
+.credential-actions .text-link svg:first-child { font-size: 1.05rem; }
 .credential-card h3 svg { vertical-align: -.1em; color: var(--accent); }
 .skills-card { min-width: 0; padding: clamp(1.15rem, 2.8vw, 2rem); border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .skills-card h3 { margin: .6rem 0 .72rem; font-size: clamp(1.45rem, 2.55vw, 2.2rem); }
@@ -545,6 +548,8 @@ section, article, details { scroll-margin-top: 1rem; }
   width: 2.3rem;
   height: 2.3rem;
 }
+.project-media-frame svg { opacity: 0; }
+.project-media-frame:is(:hover, :focus-visible) svg { opacity: 1; }
 .project-media-frame:hover svg, .gallery-close:hover { background: var(--accent); color: var(--button-text); }
 .project-media figcaption, .gallery-footer {
   display: flex;
