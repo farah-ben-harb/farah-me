@@ -57,7 +57,8 @@ async function capture(spec) {
       const prefix = locale === "en" ? "/en" : "";
       const valid = await evaluate(`(() => {
         return document.querySelector(".home-intro h1").textContent === "Farah Ben Harb"
-          && document.querySelectorAll(".project-terminal a").length === 6
+          && document.querySelectorAll(".project-terminal a").length === 3
+          && !document.querySelector(".project-terminal button, .project-terminal svg")
           && document.querySelector("#footballmatch-ai-platform-mlops .project-details-link").pathname === "${prefix}/projects/footballmatch-ai-platform-mlops"
           && !document.querySelector(".home-collection .collection-demo")
           && document.querySelector(".nav-links a[href='#projects']") !== null;
@@ -67,16 +68,10 @@ async function capture(spec) {
     if (spec.name.startsWith("home")) {
       const prefix = spec.route === "/en" ? "/en" : "";
       const paths = await evaluate('[...document.querySelectorAll(".project-terminal a")].map(link => link.pathname)');
-      const all = new Set(paths);
-      for (let i = 0; i < 3; i++) {
-        await evaluate('document.querySelector(".terminal-pages button:last-child").click()');
-        await sleep(180);
-        const current = await evaluate('[...document.querySelectorAll(".project-terminal a")].map(link => link.pathname)');
-        for (const path of current) all.add(path);
-      }
-      if (all.size !== 18 || !paths.every(path => path.startsWith(`${prefix}/projects/`))) throw new Error("Terminal project links failed");
+      const expected = ["devorecruiter", "footballmatch-ai-platform-mlops", "crm-intelligence-mlops"];
+      if (!expected.every((slug, index) => paths[index] === `${prefix}/projects/${slug}`)) throw new Error("Terminal project links failed");
       await evaluate('document.querySelector(".project-terminal a").focus()');
-      for (const [key, index] of [["ArrowDown", 1], ["ArrowUp", 0], ["ArrowUp", 5]]) {
+      for (const [key, index] of [["ArrowDown", 1], ["ArrowUp", 0], ["ArrowUp", 2]]) {
         await send("Input.dispatchKeyEvent", { type: "keyDown", key, code: key, windowsVirtualKeyCode: key === "ArrowDown" ? 40 : 38 });
         if (await evaluate("document.activeElement.pathname") !== paths[index]) throw new Error("Terminal keyboard navigation failed");
       }

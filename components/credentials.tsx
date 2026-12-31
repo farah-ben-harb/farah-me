@@ -91,7 +91,7 @@ export function Credentials({ locale }: { locale: Locale }) {
     <div className="education-grid">
       <a className="credential-link" href={`${siteConfig.linkedin}details/certifications/`} target="_blank" rel="noopener noreferrer">
         <LinkedinLogo aria-hidden="true" />
-        {tr(locale, ["Certifications sur LinkedIn", "Certifications on LinkedIn"])}
+        {tr(locale, ["Voir mes certifications sur LinkedIn", "View my certifications on LinkedIn"])}
         <ArrowUpRight aria-hidden="true" />
       </a>
       {groups.map(([fr, en, entries]) => (
@@ -102,7 +102,15 @@ export function Credentials({ locale }: { locale: Locale }) {
               <li key={name}>
                 <strong>{name}</strong>
                 <p className="education-detail">{year} · {tr(locale, [kindFr, kindEn])}</p>
-                {url && <a className="text-link" href={url} aria-label={tr(locale, [`Voir le badge ${name}`, `View ${name} badge`])}>Credly <ArrowUpRight aria-hidden="true" /></a>}
+                <div className="credential-actions">
+                  <a className="text-link"
+                    href={`https://www.linkedin.com/search/results/content/?keywords=${encodeURIComponent(`${siteConfig.name} ${name}`)}`}
+                    target="_blank" rel="noopener noreferrer"
+                    aria-label={tr(locale, [`Rechercher ${name} sur LinkedIn`, `Search LinkedIn for ${name}`])}>
+                    <LinkedinLogo aria-hidden="true" /> {tr(locale, ["Chercher sur LinkedIn", "Search LinkedIn"])} <ArrowUpRight aria-hidden="true" />
+                  </a>
+                  {url && <a className="text-link" href={url} aria-label={tr(locale, [`Voir le badge ${name}`, `View ${name} badge`])}>Credly <ArrowUpRight aria-hidden="true" /></a>}
+                </div>
               </li>
             ))}
           </ul>

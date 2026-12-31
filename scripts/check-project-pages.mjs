@@ -79,13 +79,17 @@ for (const locale of ["fr", "en"]) {
   const periods = [...education.matchAll(/class="education-period">([^<]+)<\/p>/g)].map(match => match[1]);
   assert.deepEqual(periods, ["2026–2027", "2024–2027", "2022–2024", "2021–2022"], `${locale}: education dates`);
   assert.ok(education.includes("Lycée Rue El Attarine"), `${locale}: high school name`);
+  assert.ok(education.includes("ESIGELEC · Rouen, France"), `${locale}: exchange school`);
+  assert.ok(internships.includes(locale === "fr" ? "Juin – août 2026" : "Jun – Aug 2026"), `${locale}: Devoteam dates`);
+  const certificateLinks = [...credentials.matchAll(/href="https:\/\/www\.linkedin\.com\/search\/results\/content\/\?keywords=([^"]+)"/g)];
+  assert.equal(new Set(certificateLinks.map(match => match[1])).size, 10, `${locale}: targeted LinkedIn searches`);
   assert.ok(credentials.includes('href="https://www.linkedin.com/in/farah-ben-harb-b26845313/details/certifications/"'), `${locale}: LinkedIn credentials`);
   const expectedEducation = locale === "fr"
     ? ["Cycle d’ingénieur en informatique", "Spécialisation Architecture IT et Cloud Computing.", "Semestre d’échange en dernière année", "Spécialisation Réseaux et Télécommunications."]
     : ["Engineering degree in Computer Science", "Specialization in IT Architecture and Cloud Computing.", "Final-year exchange semester", "Specialization in Networks and Telecommunications."];
   for (const text of expectedEducation) assert.ok(education.includes(text), `${locale}: education includes ${text}`);
   const header = home.split('class="site-header"')[1]?.split('</header>')[0] ?? "";
-  assert.ok(header.includes('aria-hidden="true">&gt;_</span>Farah Ben Harb'), `${locale}: terminal wordmark`);
+  assert.ok(header.includes('aria-hidden="true">&gt;_</span>') && !header.includes('</span>Farah Ben Harb'), `${locale}: terminal wordmark`);
   const contact = home.split('id="contact"')[1]?.split('</section>')[0] ?? "";
   assert.ok(contact.includes('aria-label="Contact"'), `${locale}: named contact section`);
   for (const href of ['mailto:benharbfarah85@gmail.com', 'tel:+33775691867', 'https://www.linkedin.com/in/farah-ben-harb-b26845313/', 'https://github.com/farah-ben-harb']) {
@@ -148,7 +152,11 @@ for (const locale of ["fr", "en"]) {
     assert.ok(html.includes('class="architecture-flow"') && toolTags(html).length > 0, `${route}: architecture and stack`);
     const main = html.split('<main id="project-content">')[1].split("</main>")[0];
     assert.deepEqual([...main.matchAll(/<h2 id="([^"]+)"/g)].map(match => match[1]),
-      ["stack-title", "architecture-title"], `${route}: only stack and architecture headings`);
+      ["goals-title", "stack-title", "architecture-title"], `${route}: goals, stack and architecture headings`);
+    const goals = main.split('aria-labelledby="goals-title"')[1].split("</ul>")[0];
+    assert.equal([...goals.matchAll(/<li>/g)].length, 3, `${route}: three project goals`);
+    const architecture = main.split('id="architecture"')[1].split("</section>")[0];
+    assert.doesNotMatch(architecture, /<p>|<img[^>]*src="\/architecture\/|architecture-detail/, `${route}: diagram only`);
     assert.doesNotMatch(main, /<aside|<details|project-next|resource-card|project-sidebar|project-body/, `${route}: no extra panels`);
     assert.ok(html.includes(`rel="canonical" href="https://farah-me.vercel.app${route}"`), `${route}: canonical`);
     assert.ok(html.includes(`property="og:url" content="https://farah-me.vercel.app${route}"`), `${route}: Open Graph URL`);
@@ -165,16 +173,12 @@ for (const locale of ["fr", "en"]) {
     const localVideo = localVideos[slug];
     assert.equal(main.includes("<video"), Boolean(localVideo), `${route}: inline video availability`);
     if (localVideo) assert.ok(main.includes(`src="/project-media/${localVideo}"`), `${route}: correct video`);
-    const screenshots = [...main.matchAll(/src="(\/project-media\/[^"]+\.webp)"/g)];
-    assert.equal(Boolean(screenshots.length), !video && !localVideo, `${route}: screenshots only when there is no video`);
-    for (const match of screenshots) captures.add(match[1]);
+    const previews = [...main.matchAll(/src="(\/project-media\/[^"]+\.webp)"/g)];
+    assert.equal(Boolean(previews.length), !video && !localVideo, `${route}: project previews only when there is no video`);
+    for (const match of previews) captures.add(match[1]);
     assert.ok(html.includes(`href="${prefix}/projects"`), `${route}: return to catalog`);
-    assert.deepEqual([...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]).filter(href => !href.startsWith("/architecture/")),
+    assert.deepEqual([...main.matchAll(/<a [^>]*href="([^"]+)"/g)].map(match => match[1]),
       [video, `https://github.com/farah-ben-harb/${slug}`].filter(Boolean), `${route}: video and code actions`);
-    if (slug === "devorecruiter") {
-      assert.ok(main.includes('href="/architecture/devorecruiter.png"'), `${route}: full diagram`);
-      assets.add("/architecture/devorecruiter.png");
-    }
     assert.ok(html.includes(`href="/projects/${slug}"`) && html.includes(`href="/en/projects/${slug}"`), `${route}: FR/EN switch`);
     for (const match of html.matchAll(/src="(\/tool-icons\/[^" ]+\.svg)"/g)) assets.add(match[1]);
     console.log(`OK ${locale} ${route}`);
@@ -197,4 +201,4 @@ for (const route of ["/projects", "/profile", "/en/projects", "/en/profile"]) as
 for (const route of ["/projects/not-a-project", "/en/projects/not-a-project"]) {
   assert.equal((await fetch(new URL(route, base))).status, 404, `${route}: should be 404`);
 }
-console.log(`Validated ${pages.size} bilingual pages, ${assets.size} local logos, ${linkedInVideos.size} LinkedIn videos, ${Object.keys(localVideos).length} local videos, ${captures.size} screenshot previews, sitemap, locale switches and unknown-project 404s.`);
+console.log(`Validated ${pages.size} bilingual pages, ${assets.size} local logos, ${linkedInVideos.size} LinkedIn videos, ${Object.keys(localVideos).length} local videos, ${captures.size} project previews, sitemap, locale switches and unknown-project 404s.`);

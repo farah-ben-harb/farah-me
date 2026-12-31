@@ -43,7 +43,7 @@ def experience(language: str) -> list[dict[str, str | list[str]]]:
         return [
             {
                 "title": "Stagiaire Cloud & DevOps | Devoteam",
-                "date": "juil. - août 2026",
+                "date": "juin - août 2026",
                 "bullets": [
                     "Provisionnement d'infrastructure Azure automatisé avec Terraform.",
                     "CI/CD GitHub Actions : tests, publication d'images Docker et contrôles de sécurité.",
@@ -70,7 +70,7 @@ def experience(language: str) -> list[dict[str, str | list[str]]]:
     return [
         {
             "title": "Cloud & DevOps Intern | Devoteam",
-            "date": "Jul - Aug 2026",
+            "date": "Jun - Aug 2026",
             "bullets": [
                 "Automated Azure infrastructure provisioning with Terraform.",
                 "Built GitHub Actions delivery workflows for tests, Docker publishing and security checks.",
@@ -340,9 +340,9 @@ def draw_resume(path: Path, track: str, language: str, data: dict[str, object]) 
 
     y = section(c, headings["education"], left_x, start_y, left_w)
     education = (
-        "<b>ESIGELEC, Rouen</b> | 2026-2027<br/>Échange académique en dernière année du cycle ingénieur."
+        "<b>ESIGELEC, Rouen, France</b> | 2026-2027<br/>Échange académique en dernière année du cycle ingénieur."
         if language == "fr"
-        else "<b>ESIGELEC, Rouen</b> | 2026-2027<br/>Academic exchange in the final year of the engineering program."
+        else "<b>ESIGELEC, Rouen, France</b> | 2026-2027<br/>Academic exchange in the final year of the engineering program."
     )
     y = paragraph(c, education, left_x + 3, y, left_w - 6, "body") - 3
     education = (

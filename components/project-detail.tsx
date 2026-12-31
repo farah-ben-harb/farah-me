@@ -1,7 +1,6 @@
 import Link from "next/link";
-import Image from "next/image";
 import type { Metadata } from "next";
-import { ArrowLeft, GithubLogo, ArrowRight, PlayCircle, ArrowsOut } from "@phosphor-icons/react/dist/ssr";
+import { ArrowLeft, GithubLogo, ArrowRight, PlayCircle, CheckCircle } from "@phosphor-icons/react/dist/ssr";
 import { ProjectGallery } from "./project-gallery";
 import { TechStack, ToolIcon } from "./tech-stack";
 import { ThemeToggle } from "./theme-toggle";
@@ -46,9 +45,17 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
       </header>
       <main id="project-content">
         <section className={hasPreview ? "project-hero with-preview" : "project-hero"} aria-labelledby="project-title">
-          <div>
+          <div className="project-summary">
             <h1 id="project-title">{project.name}</h1>
             <p className="project-lead">{tr(locale, project.description)}</p>
+            <div className="project-goals">
+              <h2 id="goals-title">{t("Objectifs du projet", "Project goals")}</h2>
+              <ul aria-labelledby="goals-title">
+                {project.goals.map(goal => (
+                  <li key={goal[1]}><CheckCircle aria-hidden="true" />{tr(locale, goal)}</li>
+                ))}
+              </ul>
+            </div>
             <div className="actions">
               {linkedIn && (
                 <a className="action action-primary linkedin-video" href={linkedIn.url}
@@ -91,15 +98,6 @@ export function ProjectDetail({ project, locale }: { project: CaseStudy; locale:
               </div>
             ))}
           </div>
-          <p>{tr(locale, project.architecture)}</p>
-          {project.diagram && (
-            <a className="architecture-detail" href={project.diagram} target="_blank" rel="noopener noreferrer"
-              aria-label={t("Agrandir le schéma complet de DevoRecruiter", "Enlarge the full DevoRecruiter diagram")}>
-              <Image src={project.diagram} width={1672} height={941} unoptimized
-                alt={t("Pipeline CI/CD, cluster K3s sur Azure et supervision Dynatrace", "CI/CD pipeline, K3s cluster on Azure and Dynatrace monitoring")} />
-              <ArrowsOut aria-hidden="true" />
-            </a>
-          )}
         </section>
       </main>
       <footer className="footer"><p>© 2026 {siteConfig.name}</p></footer>
