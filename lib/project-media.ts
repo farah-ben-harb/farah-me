@@ -50,38 +50,50 @@ export const projectMedia: Record<string, ProjectMedia> = {
   "devorecruiter-gitops": {
     captures: [
       capture("gitops-services", "Les cinq applications Argo CD et leurs fichiers Helm, d’après les manifestes de développement.", "Five Argo CD applications and their Helm files, based on the development manifests."),
+      capture("gitops-bootstrap", "Le manifeste Kustomize regroupe le projet Argo CD et les cinq applications de développement.", "Kustomize groups the Argo CD project and its five development applications."),
+      capture("gitops-frontend", "Configuration Helm du frontend en développement, avec le service Kubernetes et les deux sondes de santé.", "Development Helm settings for the frontend, including its Kubernetes service and both health probes."),
     ],
   },
   "Application-Airport-Management": {
     captures: [
       capture("airport-departures", "Résultat de FlightService sur quatre vols fictifs vers Paris. Trois départs sont prévus du 1ᵉʳ au 7 juin.", "FlightService results for four sample flights to Paris. Three depart between 1 and 7 June."),
+      capture("airport-plane", "Planning de trois vols fictifs affectés au même Boeing dans FlightService.", "Three sample flights assigned to the same Boeing in FlightService."),
+      capture("airport-delay", "Sur le vol Tunis–Paris de l’exemple C#, GetDelay calcule 30 minutes de retard à l’arrivée.", "GetDelay calculates a 30-minute arrival delay for the sample Tunis–Paris flight in the C# console."),
     ],
   },
   "wefarm-smart-agriculture-platform": {
     captures: [
       capture("wefarm-plots", "Aperçu de la liste des terrains avec les photos de WeFarm et trois parcelles fictives.", "Land listings using WeFarm’s photos and three sample plots."),
+      capture("wefarm-equipment", "Exemple de fiche d’équipement avec une photo de WeFarm, un stock et un prix fictifs.", "Sample equipment listing with a WeFarm photo and illustrative stock and pricing."),
+      capture("wefarm-events", "Aperçu de la réservation d’un atelier fictif à partir de la vue des événements de WeFarm.", "Sample workshop booking based on WeFarm’s events view."),
     ],
   },
   "QuantumEscape-Game-2D-SDL": {
     captures: [
       capture("quantum-cover", "Décor du menu et vaisseau issus des fichiers du jeu.", "Menu artwork and spacecraft from the game assets."),
       capture("quantum-level", "Vue du premier niveau à partir du décor utilisé par SDL.", "First level using the background loaded by SDL."),
+      capture("quantum-passed", "Écran de réussite chargé par SDL à partir du fichier passed.png du jeu.", "Success screen loaded by SDL from the game’s passed.png asset."),
     ],
   },
   "SmartFarm-Desktop-Application": {
     captures: [
       capture("smartfarm-events", "Calendrier Qt de SmartFarm avec quatre événements fictifs liés aux fournisseurs.", "SmartFarm’s Qt calendar with four sample supplier events."),
+      capture("smartfarm-entry", "Formulaire Qt de création d’un fournisseur avec des coordonnées fictives.", "Qt form for adding a supplier with sample contact details."),
+      capture("smartfarm-suppliers", "Liste Qt de quatre fournisseurs fictifs avec recherche par nom et tri par produit.", "Qt list of four sample suppliers with name search and product sorting."),
     ],
   },
   "CryptoCurrency-Project": {
     captures: [
       capture("crypto-btc", "Cours moyen journalier du bitcoin calculé à partir de 4 885 relevés du jeu de données.", "Daily average Bitcoin price calculated from 4,885 records in the dataset."),
       capture("crypto-market", "Variations sur 24 heures et 7 jours pour les huit actifs du dernier relevé.", "One-day and seven-day price changes for the eight assets in the final snapshot."),
+      capture("crypto-comparison", "Comparaison des cours moyens de BTC, ETH et SOL sur 194 jours communs, en base 100 au premier jour.", "Average BTC, ETH and SOL prices across 194 shared dates, indexed to 100 on the first day."),
     ],
   },
   "CampusIdeas-SPA": {
     captures: [
       capture("campus-suggestion", "Fiche Angular d’une suggestion fictive de potager partagé sur le campus.", "Angular detail view for a sample campus garden proposal."),
+      capture("campus-list", "Liste Angular de trois suggestions fictives avec leur statut et leurs votes.", "Angular list of three sample suggestions showing their status and votes."),
+      capture("campus-entry", "Saisie d’une idée de potager dans le formulaire Angular avec validation des champs obligatoires.", "A campus garden proposal in the Angular form with required fields validated."),
     ],
   },
 };
